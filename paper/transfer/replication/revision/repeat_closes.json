@@ -1,0 +1,22 @@
+{
+  "observed_2017_25": 2258,
+  "missing_weekday_session_close": [
+    "2018-12-03",
+    "2019-02-20",
+    "2019-07-05",
+    "2020-10-16"
+  ],
+  "repeat_previous_session_2017_25": 11,
+  "ordinary_on_matched": {
+    "n": 2247,
+    "us_hits": 617,
+    "local_hits": 1254,
+    "gap_pp": 28.3489
+  },
+  "retrained_without_repeats": {
+    "n": 2247,
+    "us_hits": 616,
+    "local_hits": 1256,
+    "gap_pp": 28.4824
+  }
+}

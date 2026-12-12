@@ -1,0 +1,22 @@
+New-market replication after the median result on US indices, EEM and GLD.
+Select one previously unused market, EWZ, because its listed US options
+price a separate single-country Brazil equity portfolio, and an official
+30-day Cboe implied index exists. Before EWZ returns, coverage or losses
+were acquired or inspected, name the following predictions and freeze the
+method. No replacement market if these predictions fail.
+
+On matched US sessions compute x=30-calendar-day subsequent ETF realized
+variance divided by contemporaneous VXEWZ squared/10000. Transfer the
+median of the S&P ratios from the prior five calendar years to today's
+Brazil implied variance. Compare with the same rolling median of EWZ's
+own x on the same mature dates. Minimum 1000 per fit; strictly completed
+windows before each forecast. Use closing prices; check dividend-adjusted
+closes separately. Demand BOTH upper two-sided block-63 95% bound for
+Pr(actual<=transferred median) below .50 and lower bound above zero for
+mean reduction in normalized absolute error using the local median.
+Primary 2017-25; 2026 mature origins reported separately, plus nonoverlap.
+Apply prior bootstrap seed 1729 and 4999 draws. Report same-grid S&P
+self-coverage and Brazil local coverage. All new market numbers, favorable
+or adverse, will be reported. This is a fixed market test inside an
+exploratory research program. Its US trading dates, and part of EEM's
+country exposure, overlap the discovery series.

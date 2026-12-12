@@ -1,163 +1,209 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.82in,bottom=0.82in]{geometry}
+\usepackage[margin=0.93in,top=0.84in,bottom=0.85in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
 \usepackage[colorlinks=true,linkcolor=teal!55!black,urlcolor=teal!55!black,citecolor=teal!55!black]{hyperref}
-\hypersetup{pdftitle={Transferring an Option-Based Variance Forecast from the S\&P 500 to Brazilian Equities},pdfauthor={Venelin Mirchev and Aleksandar Slavov}}
-\setlength{\parindent}{1.1em}
-\setlength{\parskip}{3pt plus 1pt}
-\setlength{\belowcaptionskip}{4pt}
+\hypersetup{pdftitle={Transferring an S\&P 500 Variance Calibration to EWZ},pdfauthor={Venelin Mirchev and Aleksandar Slavov}}
+\setlength{\parskip}{2pt plus 1pt}
 \setlength{\emergencystretch}{1.5em}
 \newcommand{\repo}{https://github.com/Slavov88/volatility-risk-premium/tree/dev/paper/transfer}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\source}[2]{\href{https://github.com/Slavov88/volatility-risk-premium/blob/dev/paper/transfer/replication/revision/#1}{#2}}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.86}
+\raggedbottom
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Transferring an Option-Based Variance Forecast\\[3pt]
-from the S\&P 500 to Brazilian Equities\par}
+{\LARGE\bfseries Transferring an S\&P 500 Variance Calibration to EWZ\par}
 \vspace{10pt}
 {\large Venelin Mirchev \qquad Aleksandar Slavov\par}
 \vspace{4pt}
-12 December 2026 \quad$\cdot$\quad \href{\repo}{Code and replication data}
+13 December 2026 \quad$\cdot$\quad \href{\repo}{Code and replication data}
 \end{center}
 \begin{abstract}
-Can a risk manager use S\&P 500 history to interpret today's option prices on a fund holding Brazilian equities? We compare median forecasts of 30-day realized variance on EWZ, holding the option input, forecast dates and underlying returns fixed. Across 2,262 forecast dates in 2017--2025, realized variance fell at or below the forecast on 27.5\% of dates with U.S. calibration and 55.9\% with EWZ calibration. The gap narrowed from 28.3 to 7.4 percentage points across 216 later dates in 2026. We ask how much of the historical gap comes from subsequent changes in realized risk and how much from option prices relative to prior risk. With fixed cash exposure per variance point, the option-price component accounts for 26.7 points. Holding initial physical risk exposure constant reduces that contribution to 7.5 points. Every original forecast and outcome remains the same. Reported swap trades illustrate what additional price and payoff information can establish. The forecast comparison identifies a calibration difference. Its attribution to the price of variance insurance depends on the exposure and information set.
+Can a risk manager substitute S\&P 500 history for the history of EWZ when using options to forecast the Brazilian equity fund's own 30-day realized variance? On 2,262 forecast dates in 2017--2025, the U.S.-trained median covered 27.5\% of outcomes and the EWZ-trained median covered 55.9\%. Their difference averaged 39.1 percentage points in 2017--2019, 28.3 in 2020--2022 and 17.6 in 2023--2025. By 2025 the gap was 8.0 points, close to the 7.4 observed through November 2026. The same U.S. rule covered 47.1\% of outcomes on EWZ's dollar benchmark. Attributing the share-level gap to option prices also requires a model for expected physical variance. The historical contribution associated with option prices averaged 26.7 points at fixed variance notional and 7.5 at fixed initial risk budget. In the latter case it turned negative in 2023--2025, and a block bootstrap that refits both stages gives a historical 95\% interval of $[-10.1,23.7]$ points. The traded share exhibits a calibration difference whose size varies over time. Its decomposition does not identify a Brazilian variance risk premium.
 \end{abstract}
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/transfer.pdf}
-\caption{One option signal, two calibration histories. Both forecasts use today's implied variance from U.S.-listed EWZ options. A well-calibrated median covers 50\% of outcomes (dashed line). Dates are paired within each period. The last 2026 forecast is November 10.}
+\noindent\textit{Keywords.} Implied variance, quantile forecasts, variance risk premium, exchange-traded funds. \quad \textit{JEL.} C53, G13, G15.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/transfer.pdf}
+\caption{Annual coverage and calibration thresholds. At left, the dashed line is the target for a calibrated median. At right, the ratio divides the EWZ-trained threshold by its U.S.-trained counterpart on each day before taking the annual median. The final observation in each panel covers a partial year.}
 \label{fig:transfer}\end{figure}
-\noindent\textit{Keywords.} Implied variance, forecast calibration, variance risk premium, exchange-traded funds. \quad \textit{JEL.} C53, G13, G15.
 
-\clearpage
 \section{A forecast that changes only its history}
-Suppose a risk desk observes today's options on EWZ, the U.S.-listed iShares MSCI Brazil ETF. It needs a threshold that the fund's realized variance over the next month should exceed about half the time. The S\&P 500 has a long history of option prices and subsequent returns. Applying the typical historical relationship from that market is an attractive shortcut. Figure~\ref{fig:transfer} asks what this choice costs when the desk already observes the target fund's own options. Local calibration here means the history of the traded EWZ share and its options. Domestic Ibovespa contracts enter separately in Section~\ref{sec:contracts}.
+A desk observing options on EWZ, the U.S.-listed iShares MSCI Brazil ETF, wants a threshold that the fund's realized variance over the next month should exceed half the time. Option prices embed risk compensation as well as expectations about future variance. This makes an unadjusted option indication a natural starting point, but an unlikely physical median. U.S. and international evidence documents variation in variance risk premia \cite{carrwu,btz,bmxz}. Separating expected physical variance from a premium requires a model even for the S\&P 500 \cite{bh}. Cross-market evidence on volatility forecasts \cite{kourtis} and work on Brazilian option prices \cite{astorino} suggest a narrower empirical question. What happens when we keep today's option signal and the future security fixed, and change only the market from which the historical calibration is learned?
 
-The U.S. evidence motivates the adjustment. In the project's 1990--2025 S\&P 500 reference study, option-implied variance exceeded subsequent realized variance by 0.01135 annualized decimal variance units on average (9,064 origins, overlap-robust 95\% interval 0.00723--0.01547). VIX also contained predictive information conditional on a recursively estimated GARCH forecast. The authors of that reference study classified its results as provisional pending independent review. The period, calendar correction and incomplete original acquisition record are documented in the \href{https://github.com/Slavov88/volatility-risk-premium/tree/bcb67b5ef96c0eba2034e8a86b68a5b6dea4d247/paper/integration}{U.S. reference study}. The U.S. average establishes a reason to consider a historical adjustment. A median relationship that transfers across markets would be a further empirical finding.
-
-\paragraph{Design.} For asset $j$, let $Q_{j,t}=(I_{j,t}/100)^2$ denote annualized option-implied variance at the close, from VIX for the S\&P 500 and VXEWZ for EWZ. Both indices target 30 calendar days. With daily close-to-close log return $r_{j,d}$, the outcome and the forecast are
+Let $Q_{j,t}=(I_{j,t}/100)^2$ denote annualized option-implied variance at the close, from VIX for the S\&P 500 ($U$) and VXEWZ for EWZ ($E$). Both indices target 30 calendar days. With daily close-to-close log return $r_{j,d}$, the outcome and the forecast are
 \[
  R_{j,t}=\frac{365}{30}\sum_{t<d\le t+30}r_{j,d}^{\,2},
  \qquad
  F_{j\to E,t}=Q_{E,t}\operatorname{median}_{s\in\mathcal H_t}
            \left(\frac{R_{j,s}}{Q_{j,s}}\right).
 \]
-Here $E$ denotes EWZ. Both donors use the same eligible dates in the preceding five calendar years, at least 1,000 observations, and $s+30<t$. A horizon ending on a nontrading day includes only returns observed by that date. Coverage is the share of origins with $R_{E,t}\le F_{j\to E,t}$. Normalized absolute error measures the distance between forecast and outcome after both are divided by $Q_{E,t}$. This second score distinguishes a forecast that barely misses from one that misses by a wide margin.
+Each pair uses the same dates in the preceding five calendar years, at least 1,000 observations, and $s+30<t$. A horizon ending on a nontrading day includes only returns observed by that date. Coverage is the share of origins with $R_{E,t}\le F_{j\to E,t}$. Mean absolute error (MAE) is the average of $|R_{E,t}-F_{j\to E,t}|/Q_{E,t}$. The comparison evaluates substitution of one calibration history for another. The incremental value of adding U.S. information to an EWZ-trained forecast would require a joint forecasting rule.
 
-\paragraph{Choice of market and prior work.} We pursued the Brazilian case after seeing EWZ's unusually low coverage. Each forecast uses a chronological information set. The choice to investigate this discrepancy and the subsequent mechanism tests were retrospective. Carr and Wu \cite{carrwu} relate option prices to variance-swap payoffs. Bams, Blanchard and Lehnert \cite{bams} examine volatility measures in risk forecasts. Kourtis, Markellos and Symeonidis \cite{kourtis} compare implied and historical forecasts across markets. Astorino et al.\ \cite{astorino} construct a domestic Brazilian volatility index and compare it with VXEWZ. We change the history used to interpret a given EWZ option indication, then measure how the economic interpretation depends on the investor's cash exposure.
+\paragraph{Why EWZ?} The \source{original_market_design.txt}{archived design} names one previously unused market before acquisition of its returns and implied-volatility data. EWZ gave access to a single-country portfolio and a published 30-day option index after discovery work on the Nasdaq, Dow, Russell, EEM and GLD. The design ruled out replacing EWZ if the predictions failed. This was an internal, dated research sequence without external preregistration. The original criteria were U.S. coverage below 50\% and lower MAE under local calibration, each judged by a paired-calendar block procedure. The underlying U.S. study estimated that S\&P implied variance exceeded subsequent variance by 0.01135 annualized variance units on average over 1990--2025. Its \href{https://github.com/Slavov88/volatility-risk-premium/tree/dev/paper/integration}{companion manuscript and audit} document the historical data limitations. For the present median rule, S\&P self-coverage on the EWZ forecast dates was 50.1\%. Appendix~\ref{sec:markets} reports the other markets, including ones with larger gaps in a subsequent comparison. We chose to investigate the mechanism after seeing EWZ's result.
 
-\clearpage
-\section{The historical shortfall and its later contraction}
-The EWZ option signal is identical in each pair. A historical median estimated on the S\&P 500 covered 623 of the 2,262 EWZ outcomes. The EWZ-trained median covered 1,264. Their paired difference is 28.34 percentage points (95\% circular-block interval 22.63--34.31). Mean absolute error in units of current EWZ implied variance fell from 0.5270 to 0.4941. Both criteria favor local calibration on the traded share. Its 55.9\% coverage also shows that local calibration can overshoot the nominal median.
+\section{Coverage on the traded share}
+Table~\ref{tab:coverage} starts with the unadjusted option indication. It exceeded realized variance on 81.6\% of historical dates, far above the target median. U.S. calibration put the threshold below the local threshold on all 2,262 dates and covered only 623 outcomes. EWZ calibration covered 1,264. The 641 additional hits are the observations between the two thresholds. Absolute error uses distances to those same thresholds and is a related diagnostic. The original design's 63-session block intervals were 21.8--33.4\% for U.S. coverage and 0.0093--0.0577 for the reduction in MAE.
 
-\begin{table}[h!]\centering
-\caption{Forecast coverage on paired origins. The same donor thresholds are scored on the indicated future paths. A hit means realized variance was at or below its forecast.}
+\begin{table}[htbp]\centering
+\caption{Forecasts for the traded EWZ share. The historical period contains 2,262 daily origins. The 2026 extension contains 216. MAE is in units of current EWZ implied variance.}
 \label{tab:coverage}
-\small\begin{tabular}{lrrrr}\toprule
-Outcome and period & Origins & U.S. hits & EWZ hits & Gap (pp)\\\midrule
-EWZ share, 2017--2025 & 2,262 & 623 & 1,264 & 28.34\\
-\quad Nonoverlapping windows & 108 & 32 & 65 & 30.56\\
-EWZ share, 2026 & 216 & 67 & 83 & 7.41\\
-\quad Nonoverlapping windows & 11 & 4 & 4 & 0.00\\\addlinespace
-EWZ with distributions, 2017--2025 & 2,262 & 680 & 1,308 & 27.76\\
-EWZ issuer NAV, 2017--2025 & 2,262 & 873 & 1,410 & 23.74\\
-MSCI benchmark, 2017--2025 & 2,262 & 1,065 & 1,618 & 24.45\\\bottomrule
+\small\begin{tabular}{l rrr rrr}\toprule
+&\multicolumn{3}{c}{2017--2025}&\multicolumn{3}{c}{2026 through November 10}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Forecast & Hits & Coverage (\%) & MAE & Hits & Coverage (\%) & MAE\\\midrule
+Unadjusted $Q_{E,t}$ & 1,846 & 81.6 & 0.628 & 148 & 68.5 & 0.527\\
+U.S. calibration & 623 & 27.5 & 0.527 & 67 & 31.0 & 0.498\\
+EWZ calibration & 1,264 & 55.9 & 0.494 & 83 & 38.4 & 0.478\\\bottomrule
 \end{tabular}\end{table}
 
-\paragraph{How much travels into 2026?} On the later 216 dates, coverage was 31.0\% with U.S. history and 38.4\% with EWZ history. Both forecasts undershot the median. Adjacent forecasts share almost a month of returns, and the 216 daily observations contain only 11 windows in our nonoverlapping sequence. Both forecasts covered four of those 11. The later data preserve the daily ordering but provide little independent evidence for the original magnitude. We label 2026 a chronological extension because some of its results had already been examined during the project.
+The historical paired gap of 28.34 percentage points has a 95\% circular-block interval of [22.63, 34.31] at 126 sessions. Changing the block to 21 or 504 sessions gives [24.05, 32.58] or [19.58, 37.36], respectively. These intervals describe the pooled average. At 126 sessions the interval for local coverage in excess of 50\% is $[-0.13,12.12]$ points. On 108 nonoverlapping windows, the numbers of hits were 32 and 65. In 2026 both rules covered four of eleven disjoint windows, and the 63-session interval for the MAE reduction was $[-0.018,0.054]$. This extension includes outcomes observed through December 10 and had already been partly examined during the project.
 
-\paragraph{Which Brazilian return is being forecast?} The ETF share, its net asset value (NAV) and the official MSCI Brazil 25/50 net USD benchmark are different price series. Holding the U.S. forecast fixed, coverage rises from 27.54\% on the exchange price to 47.08\% on the benchmark. The index falls under the threshold when the share exceeds it on 472 dates. The opposite switch occurs just 30 times. Accounting for distributions on the share changes its coverage by only 2.52 points. The traded security therefore matters even when the investment mandate names a specific index. Option holders on EWZ have exposure to the fund share.
 
-The choice also changes the ordering under absolute loss. Replacing U.S. with EWZ calibration reduces average normalized absolute error by 0.03294 on the share and raises it by 0.03243 on the benchmark. In both comparisons, the local rule still learns from EWZ share returns. A forecast trained on the index itself would answer a different question.
 
-We can isolate part of this difference by changing only the currency valuation time. On 693 complete paths with synchronized observations, the same U.S. forecast covered 357 published benchmark outcomes, 280 after moving the currency mark to the New York close, and 240 on the traded share. The clock adjustment accounted for 11.11 percentage points of the 16.88-point benchmark--share gap on those paths. Data coverage limits this estimate to the measured subset.
+\paragraph{When did the gap narrow?} Figure~\ref{fig:transfer} shows that the two thresholds were already converging before 2026. Their median ratio was 1.55 in 2018, 1.53 in 2019, 1.14 in 2024 and 1.13 in 2025. Coverage also depends on how many realized outcomes fall between the thresholds, so it need not move in step each year. Table~\ref{tab:years} shows a 17.1-point gap in 2024 and an 8.0-point gap in 2025. A comparison of 2026 with the full historical average obscures this timing.
 
-\clearpage
-\section{What accounts for the gap?}
-Let $B_{j,s}>0$ be a baseline for physical variance known at historical origin $s$. The identity $R/Q=(R/B)(B/Q)$ splits the history into a subsequent realized-risk change and the baseline relative to the option indication. We can replace either factor with its EWZ counterpart on the same historical day, then take the median of the products. The two genuine donor series reproduce the original forecasts for any positive $B$. The two crossed series show how one substitution changes the forecast under a specified baseline.
+\begin{table}[htbp]\centering
+\caption{Annual and subperiod results on EWZ. The ratio is the median local/U.S. threshold. The last two columns give the option contribution in percentage points at the fitted scale. Subtracting either contribution from its row's gap gives the corresponding realized-risk contribution.}
+\label{tab:years}
+\small\begin{tabular}{lrrrrrrr}\toprule
+& &\multicolumn{2}{c}{Coverage (\%)}&&&\multicolumn{2}{c}{Option component (pp)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+Period & Dates & U.S. & EWZ & Gap (pp) & Ratio & Fixed notional & Fixed budget\\\midrule
+2017 & 251 & 37.8 & 67.3 & 29.5 & 1.42 & 23.7 & 9.6\\
+2018 & 251 & 6.8 & 47.0 & 40.2 & 1.55 & 38.2 & 20.9\\
+2019 & 252 & 27.4 & 75.0 & 47.6 & 1.53 & 41.7 & 19.6\\
+2020 & 253 & 22.5 & 50.2 & 27.7 & 1.46 & 29.8 & 12.1\\
+2021 & 252 & 19.4 & 54.0 & 34.5 & 1.48 & 36.1 & 17.7\\
+2022 & 251 & 13.9 & 36.7 & 22.7 & 1.34 & 25.9 & 7.6\\
+2023 & 250 & 40.0 & 67.6 & 27.6 & 1.17 & 24.2 & $-5.8$\\
+2024 & 252 & 38.9 & 56.0 & 17.1 & 1.14 & 14.5 & $-7.1$\\
+2025 & 250 & 41.2 & 49.2 & 8.0 & 1.13 & 5.8 & $-7.0$\\
+2026 & 216 & 31.0 & 38.4 & 7.4 & 1.13 & 6.0 & $-3.5$\\
+\midrule
+2017--19 & 754 & 24.0 & 63.1 & 39.1 & 1.51 & 34.5 & 16.7\\
+2020--22 & 756 & 18.7 & 47.0 & 28.3 & 1.46 & 30.6 & 12.4\\
+2023--25 & 752 & 40.0 & 57.6 & 17.6 & 1.14 & 14.8 & $-6.6$\\
+2017--25 & 2,262 & 27.5 & 55.9 & 28.3 & 1.42 & 26.7 & 7.5\\
+\bottomrule\end{tabular}\end{table}
 
-A choice of baseline has an economic interpretation. Let $b$ be trailing 30-day variance and $N$ the cash exposure per unit of variance, chosen at the start of the position. A forecast $B=kb$ balances the cash-weighted historical errors when $k=\sum NR/\sum Nb$, estimated only from matured observations. Constant $N$ assigns the same cash value to a unit of variance at every origin. Taking $N=1/b$ holds the starting risk budget $Nb$ constant. A fourfold rise from a quiet market then carries as much relative weight as a fourfold rise from a turbulent market. Figure~\ref{fig:attribution} shows the consequence for the same 28.34-point gap.
+\paragraph{Which history matters?} Forecasts made in 2017 still learn from the Brazilian market's 2015--2016 episode. Those dates rotate out of the five-year window during 2020--2021. Dates from the 2020 shock enter only after their returns mature and rotate out during 2025. To measure their influence we remove historical windows intersecting each episode from both markets, refit the medians and keep subsequent evaluation outcomes unchanged. Requiring 1,000 remaining training dates gives 1,243 matched forecasts for the 2015--2016 deletion and 1,230 for the 2020 deletion. Their gaps change from 22.1 to 21.8 and from 30.4 to 29.9 points, respectively. Lowering the minimum to 500 preserves all 2,262 evaluation dates. Against the 28.3-point original gap, the deletions then give 27.2 and 27.0 points. Neither episode alone accounts for the pooled result.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/attribution.pdf}
-\caption{Attribution across 2,262 common dates. The points in each row sum to 28.34 percentage points before rounding. Whiskers are marginal 95\% intervals from paired circular blocks of 126 origins, conditional on the fitted forecasts. Appendix~\ref{sec:details} gives the substitution formula and intermediate hit counts.}
+The length of the estimation history matters more. Requiring 200 observations per year and a full calendar window gives 1,206 dates eligible for three-, five- and ten-year fits. On those identical dates the gaps are 16.0, 21.6 and 31.4 points, respectively. Shorter windows give the more recent convergence greater weight. These exercises document sensitivity to the information set and provide no test for a structural break.
+
+\section{How much of the difference can be attributed to options?}
+For a positive physical-variance baseline $B$ known at a historical forecast date, write $R/Q=(R/B)(B/Q)$. The first factor measures subsequent realized risk relative to its baseline. The second compares that baseline with the option market's assessment. On each historical day we can take either factor from either market. We then take the median of each series of products, forecast today's EWZ outcome and score each forecast. Averaging the change when a factor is replaced first and when it is replaced second gives its contribution to the coverage gap. We call the contribution attached to $B/Q$ the \emph{option component}. It depends on both the physical model and the option measure.
+
+\paragraph{From cash exposure to weights.} Let $b_s$ be trailing 30-calendar-day variance. Consider a position whose cash exposure per variance unit at inception is $N_s=b_s^{-\alpha}$, up to a constant. Choosing $B_s=kb_s$ to balance mean historical cash forecast errors gives
+\[
+ \sum_s N_s(R_s-kb_s)=0
+ \quad\Longrightarrow\quad
+ k_\alpha=\frac{\sum_s b_s^{1-\alpha}(R_s/b_s)}
+                 {\sum_s b_s^{1-\alpha}}.
+\]
+At $\alpha=0$ a unit of variance has the same cash value on every date, giving a ratio of means. At $\alpha=1$ the initial risk budget $N_s b_s$ is constant, giving a mean of ratios. Each historical baseline uses a coefficient fitted only on outcomes that had matured before that date. The mean restriction defines the scale of $B$. The forecast target remains a median, estimated on a second rolling window. Multiplying EWZ's $B$ by a constant leaves its own product $R/Q$ unchanged but moves the two crossed products in opposite directions.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/attribution.pdf}
+\caption{Sensitivity of the option component to the exposure convention and the level of the EWZ baseline. Each curve covers the same 2,262 forecasts. The scale multiplies EWZ's fitted $B$ before crossing factors. The grid uses increments of 0.05 in $\alpha$.}
 \label{fig:attribution}\end{figure}
 
-Under fixed variance notional, the realized-risk factor accounts for 1.66 points and the option-relative factor for 26.68. Equalizing the starting risk budget changes the split to 20.82 and 7.52. Large relative surprises were more frequent in the U.S. history. Subsequent variance reached at least four times trailing variance on 165 U.S. dates and 57 EWZ dates. The corresponding disjoint counts were six and two. The few independent episodes limit an explanation based solely on exceptional U.S. crashes.
+At the fitted scale the option contribution averages 26.7 points for fixed notional and 7.5 for fixed budget. Their corresponding realized-risk contributions are 1.7 and 20.8. The option component at fixed budget was 16.7 points in 2017--2019, 12.4 in 2020--2022 and $-6.6$ in 2023--2025 (Table~\ref{tab:years}). A negative contribution means that replacing the option factor reduced coverage on average across the two substitution orders. Figure~\ref{fig:attribution} shows the change across intermediate exposures and across baseline scales. With scale 0.8 the two endpoint contributions are 3.7 and $-11.3$ points. With scale 1.2 they are 40.6 and 26.3. Contributions may exceed the total when the other factor offsets them. The 20\% perturbations measure sensitivity and do not estimate the error in $B$.
 
-The last two rows use a return-only forecast. Exponentiating predicted log variance produces a geometric center. Applying a historical retransformation adjustment \cite{duan} gives large positive forecast errors more weight in estimating the arithmetic mean. This raises the realized-risk contribution from 3.71 to 16.53 points. A mean conditional on past returns need not recover the mean conditional on information available to option traders.
+\paragraph{Uncertainty in the fitted histories.} We refit both markets' rolling cash coefficients and all four historical medians in each of 999 draws. Common block weights preserve the calendar alignment of the two markets and are also used to score their forecasts (Appendix~\ref{sec:methods}). The 95\% intervals for the option component are [14.4, 35.6] points for fixed notional and $[-10.1,23.7]$ for fixed budget. Their paired difference is 19.2 points, with interval [5.7, 31.2]. Estimates using the mean of $R/b$ can depend heavily on exceptional observations. Realized variance was at least four times trailing variance on 165 U.S. dates and 57 EWZ dates, corresponding to only six and two disjoint episodes. Inference remains conditional on the specified models and markets.
 
-\clearpage
-\section{Evidence from actual contracts}\label{sec:contracts}
-Three comparisons place different restrictions on an insurance-price interpretation. The first tracks contracts on a Brazilian index through their reported lifecycle. The second isolates two U.S. payoff moments at a common maturity. The third identifies an investor holding opposite volatility exposures on U.S. and emerging-market equities.
 
-\paragraph{Brazilian variance swaps.} Three Ibovespa swaps were reported on their 2026 execution dates with original December 16 maturity and USD settlement (Figure~\ref{fig:life}). We matched notices by original dissemination identifier across products through December 11. The April contract terminated October 29 and the September contract December 2. The October contract had no linked termination in that search. For the two terminated contracts we stop the accrued-risk calculation at the last full close before the recorded event. Original identifiers and report links are in the replication file \href{https://github.com/Slavov88/volatility-risk-premium/blob/dev/paper/transfer/replication/ibov_notices.csv}{\texttt{ibov\_notices.csv}}.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/contracts.pdf}
-\caption{Ibovespa variance swaps, 2026. A filled point marks execution, a cross marks reported early termination and an open point marks the December 11 archive cutoff. Strike and accrued floor are annualized volatility points. The floor scales the observed squared returns by the original scheduled count (174, 57 and 43 respectively). The last closes used are October 28, December 1 and December 11.}\label{fig:life}\end{figure}
+A related question concerns the thresholds themselves. Applying the same order averaging to daily \emph{log thresholds} gives a mean log gap of 0.298. Across the six baselines in Appendix~\ref{sec:methods}, the option component accounts for 30--93\% of that log gap. This is a range across specific models, on a different scale from the percentage-point changes in coverage. Neither range identifies a unique price of variance insurance.
 
-The ordinary Ibovespa close fell 13.88\% on October 26, the first trading day after the election runoff. That single squared return exhausted the September and October contracts' original variance budgets under the close-to-close convention. Both contracts were then outstanding. Their common exposure to one event limits statistical inference. Payment depends on contractual fixings, caps, interruption terms and currency conversion. The public reports identify strikes and terminations, while final cash proceeds remain unobserved.
+\section{Which security and which option measure?}
+Moving from the traded share to an issuer valuation or to the tracked index changes the return that enters realized variance. Holding each threshold fixed on the original 2,262 dates, the numbers of hits under U.S. and EWZ-share calibration are 680 and 1,308 on the distribution-adjusted share, 873 and 1,410 on issuer net asset value, and 1,065 and 1,618 on the MSCI Brazil 25/50 net USD benchmark. For the U.S. rule, benchmark coverage is 47.1\%, close to 50\%. There are 472 origins on which the rule covers the index but misses the share, against 30 that switch the other way.
 
-A separate search illustrates the difficulty of obtaining a genuinely matched monthly price. In the specified 27--33-calendar-day band, both identified Brazilian trades lacked a reported strike. An exploratory widening to 26--35 days yielded three usable strikes (16.25, 16.10 and 16.10) in 2025, two with the same July expiry. On June 20 the Brazilian strike was 16.10 and a U.S. bilateral strike was 20.00. The U.S. execution came over four hours later and its maturity was two days later. The underlying, hours and contract periods all matter when comparing these observations to a 30-day forecast on EWZ. See the \href{https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2025_06_20.zip}{June 20 public transaction file} and the \href{https://www.cftc.gov/media/9921/Part43_45TechnicalSpecification12132023CLEAN/download}{CFTC field definitions}.
+Differences in the timing of the dollar conversion explain part of the divergence. On 693 complete paths the same U.S. rule covered 357 published benchmark outcomes, 280 after moving the exchange-rate mark to the New York close, and 240 on the traded share. Revaluing the currency accounts for 11.1 of the 16.9 percentage points separating index and share coverage on this subset.
 
-\clearpage
-\paragraph{Two prices for the same U.S. underlying.}
-On July 30, 2026, an S\&P 500 variance swap with a 20.80 volatility-point strike and a volatility swap at 17.80 traded twelve seconds apart. Both reported the same start, November 20 expiry and USD settlement \cite{dtcc}. If the contracts share an uncapped floating leg, discounting and zero inception value, and $X$ is annualized realized volatility in points, a common pricing distribution must satisfy
-\[
-  \mathbb{E}^{*}X=17.80,\qquad
-  \mathbb{E}^{*}X^2=20.80^2,\qquad
-  \operatorname{Var}^{*}(X)=115.80.
-\]
-At the required mean, the 1,174 completed 80-session paths in the preceding five years can support variance of at most 98.02 squared points under \emph{any} nonnegative weights. The 2,432 ten-year paths can fit both prices. At least 1.32\% of pricing probability must then lie outside the five-year range, but the minimum above its upper endpoint is zero, as is the minimum below its lower endpoint. Different distributions attain the two minima. The pair identifies dispersion subject to contractual assumptions and leaves the direction of extreme-state pricing unresolved. A 0.226-point movement of each strike toward the other also restores five-year feasibility. Appendix~\ref{sec:bounds} gives the finite-support test.
+We also train the local median on the benchmark's own future variance divided by contemporaneous EWZ option-implied variance. From March 3, 2017, 2,221 dates have sufficient history since the benchmark change. Scored on the index, the U.S. rule covers 1,048 outcomes (47.2\%) and the index-trained rule covers 1,280 (57.6\%). U.S. minus index-trained MAE is $-0.0059$, with 126-session interval $[-0.0267,0.0126]$. The U.S. rule is closer to nominal coverage on the index. Both rules still use options on the ETF share.
 
-\paragraph{A fund holding the cross-market spread.}
-Global Opportunities Portfolio disclosed a receive-volatility swap on EEM at 23.00 points and a pay-volatility swap on the S\&P 500 at 21.50. Both named Citibank, specified USD 170,000 per point and matured September 18, 2020 \cite{secfund}. Taken together, the contractual payoff equals the difference between their realized volatilities less 1.50 points, times USD 170,000. The portfolio marked the pair at $-\$98,384.44$ on April 30 and $-\$227,563.02$ on July 31. The second report became public after expiry. The USD 129,178.58 decline measures the change in reported fair value. The filings do not identify inception dates or final proceeds. These are linear volatility contracts on a diversified emerging-market fund and a U.S. index. They establish that an investor held cross-market volatility-spread risk, while leaving its compensation and the price of Brazilian variance open.
+\paragraph{How is VXEWZ measured?} Cboe applies a VIX-style calculation to listed EWZ options. Eligible out-of-the-money strikes enter a weighted sum of option midquotes, and eligible expiries supply a constant-maturity indication. A finite set of strikes, bid filters and wide or stale quotes can affect an estimate \cite{jiang}. EWZ is a dividend-paying ETF with American-style options, while the SPX strip uses European-style index options. The two markets can also have different strike coverage and liquidity. Such differences enter $B/Q$ directly. The \href{https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Selected_Broad_Based_Index_Equity_and_ETF_Volatility_Indices.pdf}{Cboe methodology} documents the construction.
+
+We repeat the forecast on 1,510 common dates in 2017--2022 using \href{https://www.vilkov.net/data-code.html}{Vilkov's published option-based variance measures} for both markets. With Cboe inputs, U.S. and local coverage are 21.3\% and 55.0\%, a 33.7-point gap. Using model-free log-return variance gives 36.0\% and 62.8\%, a 26.8-point gap. Simple model-free variance gives 36.3\% and 61.9\%, a 25.6-point gap. All three train on common matured dates. The alternatives use related option quotes and different payoff definitions. They measure sensitivity to construction without establishing a sign or size for bias in VXEWZ. As a basic staleness screen, 11 of the 2,258 available historical Cboe closes exactly repeat the preceding session. Omitting repeats from training and scoring leaves 2,247 common dates and changes the coverage gap from 28.35 to 28.48 points. Daily closes cannot reveal the age of individual option quotes.
 
 \section{Conclusion}
-A desk could use today's EWZ options and still set its median threshold too low simply by choosing a U.S. calibration history. In 2017--2025 the choice of local history moved a net 641 additional outcomes under the threshold. In 2026 it moved 16. For a manager evaluating risk limits, those counts answer a practical question. For an investor pricing variance protection, the relevant questions are how cash exposure is set, which security determines the payoff, and how extreme states enter its price. Changing the exposure convention materially changes the attribution while preserving every original forecast. Even matched transactions with known strikes require further information about the floating legs and the investor's physical expectation before they can identify expected compensation.
+The average historical shortfall from substituting S\&P 500 history for EWZ history is large on the traded ETF share and reproducible from newly downloaded prices. The forecasts have been closer together since 2023, and both under-cover in the partial 2026 sample. For the dollar benchmark, the U.S. rule already comes close to median coverage. A desk evaluating a share-level risk limit can measure the effect of replacing the calibration directly. Assigning that difference to the price of variance insurance requires additional assumptions about the physical variance baseline, exposure and option measurement. The estimated option contribution can even switch sign while the forecasts being compared stay fixed.
 
-\clearpage
 \appendix
-\section{Forecast construction and paired inference}\label{sec:details}
-The forecast-origin sample runs from January 3, 2017 through December 31, 2025. The later sample covers January 2 through November 10, 2026, using completed outcomes through December 10. Forecasts at the end of 2025 can have outcomes in January 2026. The two cohorts are chronological by origin and share returns at their boundary. For disjoint checks we start with the first eligible date inside each cohort and take the next eligible origin at least 30 calendar days later. An origin can share a price endpoint with the preceding window but the return intervals are disjoint.
+\section{Market selection and independent price replay}\label{sec:markets}
+Table~\ref{tab:markets} distinguishes the markets from the initial research sequence from a later comparison of publicly available ETF volatility indices. The discovery markets share trading dates with EWZ, and EEM has overlapping country exposure. EWZ has the largest historical gap in the original comparison, although GLD has fewer U.S. hits on the same number of dates. In the later eight-ETF comparison EWZ ranks second by coverage gap and fourth by lowest U.S. coverage. Adding FXE, SLV and TLT on the same dates puts EWZ third by gap. VXSMH begins in September 2025 and supplies insufficient matured history. These ranks describe the named comparisons, conditional on their common dates.
 
-For each historical day $s$, take $A_j=R_j/B_j$ and $D_j=B_j/Q_j$. The four products are $A_U D_U$, $A_E D_U$, $A_U D_E$, and $A_E D_E$. Match the markets by day \emph{before} computing each historical median. Denote the resulting EWZ coverage rates by $h_{UU},h_{EU},h_{UE},h_{EE}$. The average marginal contribution from each substitution order is
+\begin{table}[htbp]\centering
+\caption{Coverage gaps in percentage points. At left, each original market is evaluated on its own eligible dates in 2017--2025. At right, ETFs use the same 1,284 dates from January 2017 to February 2022. The bottom three right-hand rows extend the eight-ETF comparison.}
+\label{tab:markets}
+\small\begin{tabular}{lrr@{\hspace{2em}}lrr}\toprule
+Original comparison & Dates & Gap & Later comparison & U.S. hits & Gap\\\midrule
+EWZ & 2,262 & 28.3 & GDX (gold miners) & 216 & 45.2\\
+GLD & 2,262 & 21.5 & EWZ (Brazil) & 303 & 35.6\\
+Russell & 2,196 & 17.8 & XLE (energy) & 244 & 29.4\\
+EEM & 2,262 & 16.6 & FXI (China) & 237 & 27.1\\
+Nasdaq & 2,196 & 14.1 & GLD (gold) & 328 & 27.0\\
+Dow & 2,196 & $-0.05$ & USO (oil) & 404 & 21.3\\
+&&& EEM (emerging markets) & 389 & 21.3\\
+&&& EFA (developed markets) & 473 & 14.6\\\cmidrule{4-6}
+&&& TLT (long Treasuries) & 215 & 39.1\\
+&&& FXE (euro) & 167 & 32.9\\
+&&& SLV (silver) & 394 & 24.8\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Fresh daily data.} We downloaded a separate vintage of Cboe SPX, VIX and VXEWZ closes and unadjusted Yahoo Finance EWZ closes, and rebuilt realized variance, rolling coefficients, thresholds and hits. Current VXEWZ history omits four archived dates (December 3, 2018, February 20 and July 5, 2019, and October 16, 2020). On the other 2,258 dates, two U.S. and three local hit decisions change. Historical matched counts move from 622 and 1,263 to 620 and 1,260. The fresh-data gap is 28.34 points. All 216 later dates are available, with unchanged U.S. and local hit counts and decisions. The \source{market_sources.json}{source manifest} gives URLs and file hashes, and the \source{fresh_replay.json}{comparison report} also reports changes for the crossed forecasts. The original acquisition record for the earlier U.S. price archive remains incomplete.
+
+\section{Factor substitution and sampling uncertainty}\label{sec:methods}
+Let $A_j=R_j/B_j$ and $D_j=B_j/Q_j$. On each dated historical pair form $A_U D_U$, $A_E D_U$, $A_U D_E$ and $A_E D_E$. Match the markets before taking the four historical medians. Let $h_{UU},h_{EU},h_{UE},h_{EE}$ be the corresponding EWZ coverage rates. Expressed in the same units as those rates, the contributions are
 \begin{align*}
  C_{\rm physical}&=\tfrac12[(h_{EU}-h_{UU})+(h_{EE}-h_{UE})],\\
  C_{\rm option}&=\tfrac12[(h_{UE}-h_{UU})+(h_{EE}-h_{EU})].
 \end{align*}
-The two terms sum to the overall change. Multiplying one market's $B$ by a positive constant cancels in its own $AD$, while shifting the two crossed products in opposite directions. A claim about the price component therefore requires an economic justification for the chosen baseline.
+For the log-threshold exercise substitute the log median ratios for the hit indicators and average across origins. Table~\ref{tab:models} lists the six baselines. The return model uses trailing 5-, 22- and 66-session information. A rolling mean of exponentiated log residuals supplies the retransformation adjustment in the arithmetic specification \cite{duan}. The extreme-event counts use a first-eligible nonoverlapping sequence among qualifying dates. For the nonoverlapping forecast scores, take the first origin in each cohort and then the first at least 30 calendar days after the previous selection.
 
-\begin{table}[h!]\centering
-\caption{Intermediate forecast hits on 2,262 identical origins. The endpoints are always 623 and 1,264. The final columns give percentage-point contributions, with independent rounding.}
+\begin{table}[htbp]\centering
+\caption{Crossed forecast hits and two measures of attribution, 2017--2025. Both endpoints are fixed at 623 and 1,264 hits. The last column is a fraction of the mean log-threshold difference.}
+\label{tab:models}
 \small\begin{tabular}{lrrrr}\toprule
-Baseline & $EU$ hits & $UE$ hits & $C_{\rm physical}$ & $C_{\rm option}$\\\midrule
-Trailing 30-day variance & 744 & 1,320 & 1.44 & 26.90\\
-Fixed variance notional & 743 & 1,309 & 1.66 & 26.68\\
-Inverse trailing volatility & 948 & 1,121 & 10.34 & 17.99\\
-Fixed initial risk budget & 1,182 & 881 & 20.82 & 7.52\\
-Geometric return model & 712 & 1,185 & 3.71 & 24.62\\
-Arithmetic return model & 983 & 876 & 16.53 & 11.80\\\bottomrule
+Baseline & $EU$ hits & $UE$ hits & Option (pp) & Option share of log gap\\\midrule
+Trailing 30-day variance & 744 & 1,320 & 26.90 & 92.6\%\\
+Fixed variance notional & 743 & 1,309 & 26.68 & 92.4\%\\
+Inverse trailing volatility & 948 & 1,121 & 17.99 & 62.6\%\\
+Fixed initial risk budget & 1,182 & 881 & 7.52 & 30.0\%\\
+Geometric return model & 712 & 1,185 & 24.62 & 86.0\%\\
+Retransformed return model & 983 & 876 & 11.80 & 40.3\%\\\bottomrule
 \end{tabular}\end{table}
 
-The cash-balancing coefficient is fitted over five years of completed outcomes, before each historical forecast. If $Z=R/b$, the difference between equal-risk and fixed-notional coefficients is $E[Z]-E[bZ]/E[b]=-\operatorname{Cov}(b,Z)/E[b]$. The return model uses trailing 5-, 22- and 66-session information. A second rolling window of previously issued forecasts supplies the mean exponentiated log residual for retransformation. Pre-2011 prices supply the initial warm-up. For inference we draw 1,999 circular moving-block samples from the paired dated scores, recomputing the two contributions together. The final block is truncated to preserve the sample size. These intervals describe variation conditional on the historical forecast paths. They exclude uncertainty from selecting the market and the mechanism after the initial finding.
+For the original decision criteria the design used 4,999 circular-block samples of 63 sessions (seed 1729). For additional paired fixed-score intervals we use 1,999 circular-block samples (seed 4137), truncating the last block to the original sample size. Under this procedure the option-component intervals conditional on the fitted thresholds are [21.1, 32.3] and [2.4, 12.6] points for fixed notional and fixed budget at 126 sessions. Conditional intervals omit uncertainty in the fitted coefficients and threshold medians.
 
-\clearpage
-\section{What two swap prices identify}\label{sec:bounds}
-If the smallest and largest available $X$ are $m$ and $M$, then $(X-m)(M-X)\ge0$. At specified mean $\mu$, this implies $\operatorname{Var}^{*}(X)\le(\mu-m)(M-\mu)$. The upper bound is attained by placing weight on the two endpoints. The five-year rejection follows immediately at $\mu=17.80$. For the ten-year paths $x_i$, the archive supplies feasible weights and dual certificates for linear programs of the form
-\[
-\min_{p_i\ge0}\ \sum_i p_i\,1\{x_i\in A\}, \qquad
-\sum_i p_i=1,\quad \sum_i p_i x_i=17.80,\quad \sum_i p_i x_i^2=20.80^2.
-\]
-Maximization gives the upper bound. Requiring positive weight on every ten-year state, the smallest attainable ratio of the highest to lowest weight is 1.901. All 80 possible disjoint 80-session starting offsets also admit both prices, with minimum weight ratios from 1.790 to 2.529. Each such sample contains only 30 or 31 paths, and the offsets reuse dates across samples. These are price-compatible probabilities on specified historical support. They give no estimate of the physical probability of a crash.
+For the refitted estimates we partition the dated histories into blocks of 126 sessions with a uniformly drawn starting offset. Each block receives an independent unit-mean exponential weight shared across markets. We use these weights for every historical mean, every rolling median and the final average of paired hits. Unit weights reproduce all four published thresholds for $\alpha=0,0.5,1$. This block-weight bootstrap preserves dates, eligibility, observed returns and implied-variance inputs. It varies the weight of historical episodes throughout both estimation stages. It does not model new option surfaces or uncertainty about the choice of baseline. The scale and exposure grid instead reports how point estimates change across those choices.
 
-\section*{Data, code and research disclosures}
-The \href{\repo}{public replication directory} contains dated forecast ratios, crossed thresholds, valuation scores, swap identifiers, source links, pricing certificates and verification programs. With Python 3.10 or later, \texttt{python replication/verify.py} from the paper directory reproduces the reported coverage and attribution counts and checks the pricing certificates without network access. The \href{https://github.com/Slavov88/volatility-risk-premium/blob/dev/paper/transfer/README.md}{data and build guide} describes how to reconstruct the forecast from separately obtained daily closes. Cboe, fund, index-provider and vendor price histories are subject to their respective access terms. The public panels are author-computed research outputs. An original freeze of the separate U.S. reference study has unresolved provenance gaps described in that study's audit.
+\section{Contract evidence and its limits}\label{sec:contracts}
+These transactions concern other underlyings or maturities. They illustrate the difference between observing a strike and identifying the premium on EWZ. We checked eight reports against the \source{transaction_source_check.json}{seven original daily DTCC archives}. They comprise three Ibovespa executions, a correction, two early terminations and two S\&P 500 trades.
 
-The authors used OpenAI Codex to assist with code, data collection, numerical checks, figures and drafting. The archived replay records the checks that can be repeated independently. This manuscript is a preprint.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/contracts.pdf}
+\caption{Reported 2026 Ibovespa contracts. A dot marks execution, a cross an early termination and an open circle the December 11 cutoff. The accrued floor uses squared ordinary closing returns through the last full close before termination or through the cutoff, divided by the original scheduled observation count. Strike and floor are in annualized volatility points.}
+\label{fig:life}\end{figure}
 
-\begin{thebibliography}{9}\small
+\paragraph{Ibovespa.} Three USD-settled variance swaps shared a scheduled December 16 maturity (Figure~\ref{fig:life}). The April trade terminated October 29 and the September trade December 2. Our search through December 11 found no linked termination for the October trade. The October 26 index return of $-13.88\%$ alone exceeded the original variance budgets of the September and October trades under ordinary closing returns. Contractual fixings, caps and cash settlement remain unobserved. These trades do not directly price 30-day variance on EWZ.
+
+\paragraph{A matched pair of U.S. strikes.} On July 30 an S\&P 500 variance swap at 20.80 volatility points and a volatility swap at 17.80 traded twelve seconds apart with the same reported start, November 20 expiry and settlement currency \cite{dtcc}. The two contracts reference different moments \cite{carrlee}. Assuming the same uncapped floating leg, discounting and zero inception value, a common pricing distribution for realized volatility $X$ must satisfy $E^*X=17.80$ and $E^*X^2=20.80^2$. Its variance must then be 115.80 squared points. A distribution on $[m,M]$ with mean $\mu$ has variance at most $(\mu-m)(M-\mu)$. The preceding five years of 80-session paths allow at most 98.02 at this mean. Ten years of paths admit both prices, provided at least 1.32\% of pricing probability is assigned to values outside the five-year range. The data cannot tell which tail must carry this mass. Moving each strike just 0.226 volatility points toward the other restores five-year feasibility. The transaction files contain no contemporaneous two-sided quotes for the pair, so the economic significance of this distance relative to the executable spread remains unresolved.
+
+\paragraph{A disclosed cross-market position.} Global Opportunities Portfolio reported receiving EEM volatility at 23.00 and paying S\&P 500 volatility at 21.50, each at USD 170,000 per point and with September 18, 2020 expiry \cite{secfund}. The pair's reported fair value fell by USD 129,178.58 between April 30 and July 31. The filings establish the position and its interim marks. They do not give its final proceeds or a price for Brazilian variance insurance.
+
+\section*{Data, code and disclosures}
+The \href{\repo}{replication directory} contains dated forecast ratios, derived calibration histories, sensitivity tables, contract identifiers and price-bound certificates. The guide distinguishes offline arithmetic checks, re-estimation and replay from public daily sources. Vendor price histories are subject to their respective access terms. The authors used OpenAI Codex to assist with code, data collection, numerical checks, figures and drafting. This manuscript is a preprint.
+
+\begin{thebibliography}{99}\small
 \bibitem{astorino} Astorino, E. S., F. Chague, B. Giovannetti, and M. E. da Silva (2017).
 Variance premium and implied volatility in a low-liquidity option market.
 \emph{Revista Brasileira de Economia} 71(1), 3--28. \doi{10.5935/0034-7140.20170001}.
-\bibitem{bams} Bams, D., G. Blanchard, and T. Lehnert (2017).
-Volatility measures and Value-at-Risk. \emph{International Journal of Forecasting} 33, 848--863. \doi{10.1016/j.ijforecast.2017.04.004}.
+\bibitem{bh} Bekaert, G., and M. Hoerova (2014). The VIX, the variance premium and stock market volatility. \emph{Journal of Econometrics} 183, 181--192. \doi{10.1016/j.jeconom.2014.05.008}.
+\bibitem{btz} Bollerslev, T., G. Tauchen, and H. Zhou (2009). Expected stock returns and variance risk premia. \emph{Review of Financial Studies} 22, 4463--4492. \doi{10.1093/rfs/hhp008}.
+\bibitem{bmxz} Bollerslev, T., J. Marrone, L. Xu, and H. Zhou (2014). Stock return predictability and variance risk premia: Statistical inference and international evidence. \emph{Journal of Financial and Quantitative Analysis} 49, 633--661. \doi{10.1017/S0022109014000453}.
+\bibitem{carrlee} Carr, P., and R. Lee (2009). Volatility derivatives. \emph{Annual Review of Financial Economics} 1, 319--339. \doi{10.1146/annurev.financial.050808.114304}.
+\bibitem{jiang} Jiang, G. J., and Y. S. Tian (2007). Extracting model-free volatility from option prices: An examination of the VIX index. \emph{Journal of Derivatives} 14(3), 35--60. \doi{10.3905/jod.2007.681813}.
 \bibitem{carrwu} Carr, P., and L. Wu (2009). Variance risk premiums.
 \emph{Review of Financial Studies} 22, 1311--1341. \doi{10.1093/rfs/hhn038}.
 \bibitem{duan} Duan, N. (1983). Smearing estimate: A nonparametric retransformation method.

@@ -1,0 +1,224 @@
+{
+  "EWZ": {
+    "index": "VXEWZ",
+    "available": {
+      "n": 2258,
+      "us_hits": 620,
+      "local_hits": 1260,
+      "gap_pp": 28.3437
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 303,
+      "local_hits": 760,
+      "gap_pp": 35.5919
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "EEM": {
+    "index": "VXEEM",
+    "available": {
+      "n": 2258,
+      "us_hits": 736,
+      "local_hits": 1113,
+      "gap_pp": 16.6962
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 389,
+      "local_hits": 662,
+      "gap_pp": 21.2617
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "EFA": {
+    "index": "VXEFA",
+    "available": {
+      "n": 2258,
+      "us_hits": 813,
+      "local_hits": 1142,
+      "gap_pp": 14.5704
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 473,
+      "local_hits": 661,
+      "gap_pp": 14.6417
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "FXI": {
+    "index": "VXFXI",
+    "available": {
+      "n": 1284,
+      "us_hits": 237,
+      "local_hits": 585,
+      "gap_pp": 27.1028
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 237,
+      "local_hits": 585,
+      "gap_pp": 27.1028
+    },
+    "first": "2017-01-03",
+    "last": "2022-02-11",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "GDX": {
+    "index": "VXGDX",
+    "available": {
+      "n": 1284,
+      "us_hits": 216,
+      "local_hits": 797,
+      "gap_pp": 45.2492
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 216,
+      "local_hits": 797,
+      "gap_pp": 45.2492
+    },
+    "first": "2017-01-03",
+    "last": "2022-02-11",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "XLE": {
+    "index": "VXXLE",
+    "available": {
+      "n": 1288,
+      "us_hits": 244,
+      "local_hits": 622,
+      "gap_pp": 29.3478
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 244,
+      "local_hits": 621,
+      "gap_pp": 29.3614
+    },
+    "first": "2017-01-03",
+    "last": "2022-02-11",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "GLD": {
+    "index": "GVZ",
+    "available": {
+      "n": 2258,
+      "us_hits": 591,
+      "local_hits": 1077,
+      "gap_pp": 21.5235
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 328,
+      "local_hits": 675,
+      "gap_pp": 27.0249
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "USO": {
+    "index": "OVX",
+    "available": {
+      "n": 2258,
+      "us_hits": 822,
+      "local_hits": 1202,
+      "gap_pp": 16.8291
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 404,
+      "local_hits": 678,
+      "gap_pp": 21.3396
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "FXE": {
+    "index": "EVZ",
+    "available": {
+      "n": 2058,
+      "us_hits": 316,
+      "local_hits": 942,
+      "gap_pp": 30.4179
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 167,
+      "local_hits": 590,
+      "gap_pp": 32.9439
+    },
+    "first": "2017-01-03",
+    "last": "2025-03-11",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "SLV": {
+    "index": "VXSLV",
+    "available": {
+      "n": 1284,
+      "us_hits": 394,
+      "local_hits": 712,
+      "gap_pp": 24.7664
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 394,
+      "local_hits": 712,
+      "gap_pp": 24.7664
+    },
+    "first": "2017-01-03",
+    "last": "2022-02-11",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "TLT": {
+    "index": "VXTLT",
+    "available": {
+      "n": 2258,
+      "us_hits": 523,
+      "local_hits": 1251,
+      "gap_pp": 32.2409
+    },
+    "common": {
+      "n": 1284,
+      "us_hits": 215,
+      "local_hits": 717,
+      "gap_pp": 39.0966
+    },
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "common_first": "2017-01-03",
+    "common_last": "2022-02-11"
+  },
+  "SMH": {
+    "index": "VXSMH",
+    "available": {
+      "n": 0
+    },
+    "common": {
+      "n": 0
+    },
+    "first": null,
+    "last": null,
+    "common_first": null,
+    "common_last": null
+  }
+}

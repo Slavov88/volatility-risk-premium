@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_04_07.zip",
+    "sha256": "01500eadc3a1b4f72641a3f128f4875d6cfcced1e173a4778b459fb64bfbfe1a",
+    "identifiers": [
+      "2640862474000000701"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_04_14.zip",
+    "sha256": "bc23497cf2cdbad2ac94421c89fb8bfbbbd5a82c91a087ef76760852504e190e",
+    "identifiers": [
+      "2720709137000000301"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_07_30.zip",
+    "sha256": "f61c7c9ac56886741d909f7c72aade19b36efea03e49429e2f4de01454546417",
+    "identifiers": [
+      "4488605235000000101",
+      "4488605236000000201"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_09_23.zip",
+    "sha256": "10074a4d8f834ab6249a7aed0709443170c68b7433ad136deda60e0c94ebd6dd",
+    "identifiers": [
+      "5452927175000005701"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_10_14.zip",
+    "sha256": "1bc7be634aa8934c9d3c8f572b7b9ec10f703fd7460b01219e449f1d3c799844",
+    "identifiers": [
+      "5770700966000000101"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_10_29.zip",
+    "sha256": "29720273a60e38011893162a08bff9af5af375f586e4d0f2cdc07ad4fa421049",
+    "identifiers": [
+      "6046243180000002601"
+    ]
+  },
+  {
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_12_02.zip",
+    "sha256": "1517bf93d6024304c12101243b3e5604807fb3c35a204878a364d61d3b9af671",
+    "identifiers": [
+      "6686280460000004701"
+    ]
+  }
+]

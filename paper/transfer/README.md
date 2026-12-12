@@ -1,10 +1,12 @@
-# Transferring an Option-Based Variance Forecast from the S&P 500 to Brazilian Equities
+# Transferring an S&P 500 Variance Calibration to EWZ
 
-Venelin Mirchev and Aleksandar Slavov, 12 December 2026.
+Venelin Mirchev and Aleksandar Slavov, 13 December 2026.
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Download the arXiv source package](arxiv-source.tar.gz)
 
 The article and technical appendices are in one PDF. The archive contains the manuscript and all three vector figures, with bibliography entries in the TeX source. It builds independently of the research code. All paths below are relative to this directory.
+
+The [revision and replication notes](REVISION.md) cover the annual results, market selection, refitted intervals, alternative option measures and the independent price replay. The earlier S&P study remains available as a [separate manuscript](../integration/manuscript.md).
 
 ## Reproduce the reported comparisons
 
@@ -32,7 +34,7 @@ Supply a CSV with the header `date,spx,vix,ewz,ewz_iv`. Include one row per New 
 python replication/from_prices.py daily.csv
 ```
 
-The program derives both realized-variance histories and the first-stage cash-balancing coefficients, applies the five-year windows and strict maturity cutoff, reconstructs the mixed medians, and validates every threshold and hit for four baseline conventions on 2,478 origins. Revisions, rounding, corporate-action treatment and holiday rows can change a close replay. The HAR comparisons start from the published geometric and retransformed forecast scores in the offline replay.
+The program derives both realized-variance histories and the first-stage cash-balancing coefficients, applies the five-year windows and strict maturity cutoff, reconstructs the mixed medians, and, in exact-vintage mode, validates every threshold and hit for four baseline conventions on 2,478 origins. Revisions, rounding, corporate-action treatment and holiday rows can change a close replay. The HAR comparisons start from the published geometric and retransformed forecast scores in the offline replay.
 
 | Series or record | Source and usage |
 | --- | --- |

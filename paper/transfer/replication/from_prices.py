@@ -1,10 +1,12 @@
 """Rebuild the four main forecast paths from a supplied daily market-close panel."""
 import argparse
 import csv
+import json
 from bisect import bisect_left, bisect_right
 from datetime import date, timedelta
 from math import isclose, log
 from statistics import median
+from pathlib import Path
 
 from verify import COLUMNS, scores
 
@@ -59,6 +61,7 @@ def market_history(panel, mark, quote):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("daily_csv", help="date,spx,vix,ewz,ewz_iv on the NY session grid")
+    parser.add_argument("--comparison", type=Path, help="report vintage differences instead of requiring exact equality")
     args = parser.parse_args()
     panel = {}
     with open(args.daily_csv, encoding="utf-8-sig", newline="") as stream:
@@ -72,6 +75,7 @@ def main():
     br = market_history(panel, "ewz", "ewz_iv")
     common = sorted(us.keys() & br.keys())
     targets = scores()
+    report = {}
     for model in ("trailing", "fixed_notional", "inverse_vol", "fixed_budget"):
         factors = []
         for day in common:
@@ -84,14 +88,33 @@ def main():
             day = date.fromisoformat(row["date"])
             left = bisect_left(common, five_years_before(day))
             right = bisect_left(common, day-HORIZON)
-            assert right-left >= 1000 and day in br
+            cohort = "historical" if day.year < 2026 else "2026"
+            summary = report.setdefault(model + "/" + cohort, {
+                "expected":0, "matched":0, "missing":[], "changed_hits":[0]*4,
+                "new_hits":[0]*4, "archive_hits_matched":[0]*4, "largest_threshold_revision":0.0})
+            summary["expected"] += 1
+            if right-left < 1000 or day not in br or day not in us:
+                if not args.comparison:
+                    raise ValueError(f"unavailable origin {day}")
+                summary["missing"].append(str(day))
+                continue
+            summary["matched"] += 1
             actual = br[day][0] / br[day][1]
-            assert isclose(actual, float(row["realized_ratio"]), rel_tol=3e-8)
-            for column, history in zip(COLUMNS, zip(*factors[left:right])):
+            if not args.comparison:
+                assert isclose(actual, float(row["realized_ratio"]), rel_tol=3e-8)
+            for idx, (column, history) in enumerate(zip(COLUMNS, zip(*factors[left:right]))):
                 value = median(history)
-                assert isclose(value, float(row[column]), rel_tol=3e-8), (day, model, column)
-                assert (actual <= value) == (float(row["realized_ratio"]) <= float(row[column]))
-        print(model, len(expected), "origins reproduced from daily prices")
+                archived = float(row[column])
+                hit, old_hit = actual <= value, float(row["realized_ratio"]) <= archived
+                summary["changed_hits"][idx] += hit != old_hit
+                summary["new_hits"][idx] += hit
+                summary["archive_hits_matched"][idx] += old_hit
+                summary["largest_threshold_revision"] = max(summary["largest_threshold_revision"],abs(value-archived))
+                if not args.comparison:
+                    assert isclose(value, archived, rel_tol=3e-8) and hit == old_hit, (day, model, column)
+        print(model, len(expected), "archived origins examined")
+    if args.comparison:
+        args.comparison.write_text(json.dumps(report,indent=2)+"\n")
 
 
 if __name__ == "__main__":

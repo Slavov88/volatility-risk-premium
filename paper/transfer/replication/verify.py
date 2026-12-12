@@ -1,15 +1,18 @@
 """Re-score the released forecast panel and check the paper's cash and pricing exhibits."""
 import csv
 import gzip
+import hashlib
 import json
 import subprocess
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal
-from math import sqrt
+from math import isclose, sqrt
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
+from bisect import bisect_left
+from market_tests import years_before
 
 HERE = Path(__file__).resolve().parent
 COLUMNS = ("us", "local_physical", "local_option", "local")
@@ -51,8 +54,51 @@ def contributions(counts, n):
             50 * (option - us + local - physical) / n)
 
 
+def check_revision(groups):
+    directory = HERE / "revision"
+    original_plan = (directory / "original_market_design.txt").read_bytes()
+    assert hashlib.sha256(original_plan).hexdigest() == "351f964b0b926a741f6dfbeb9533fbb7699a148677dede83893cc107d219a11b"
+    for report in read_rows("revision/periods.csv"):
+        first, _, end = report["period"].partition("-")
+        last = "20" + end if end else first
+        for model in ("fixed_budget", "fixed_notional"):
+            rows = [r for cohort in ("historical", "later") for r in groups[model, cohort]
+                    if first <= r["date"][:4] <= last]
+            counts = hits(rows)
+            assert (len(rows), counts[0], counts[3]) == tuple(int(report[k]) for k in ("n", "us", "local"))
+            assert isclose(contributions(counts, len(rows))[1], float(report[model + "_option"]))
+    for cohort in ("historical", "later"):
+        rows = groups["trailing", cohort]
+        actual = [float(r["realized_ratio"]) for r in rows]
+        naive = json.loads((directory / (cohort + "_loss.json")).read_text())["unadjusted_Q"]
+        assert sum(x <= 1 for x in actual) == naive[0] and isclose(mean(abs(x - 1) for x in actual), naive[1])
+    index = {date.fromisoformat(r["date"]): float(r["realized_over_ewz_implied"])
+             for r in read_rows("revision/index_training_ratios.csv.gz")}
+    dates = sorted(index)
+    forecast_by_day = {r["date"]: r for r in read_rows("revision/index_forecasts.csv.gz")}
+    rebuilt = 0
+    for row in groups["trailing", "historical"]:
+        day = date.fromisoformat(row["date"])
+        start = bisect_left(dates, years_before(day, 5))
+        end = bisect_left(dates, day - timedelta(days=30))
+        if end - start < 1000:
+            assert row["date"] not in forecast_by_day
+            continue
+        reference = forecast_by_day[row["date"]]
+        assert isclose(index[day], float(reference["actual"]))
+        assert isclose(float(row["us"]), float(reference["us"]))
+        fitted = median(index[s] for s in dates[start:end])
+        assert isclose(fitted, float(reference["index_local"]))
+        rebuilt += 1
+    assert rebuilt == len(forecast_by_day) == 2221
+    assert [sum(float(r["actual"]) <= float(r[key]) for r in forecast_by_day.values())
+            for key in ("us", "index_local")] == [1048, 1280]
+    print("Annual decompositions, naive forecasts and 2,221 index-trained medians verified.")
+
+
 def main():
     groups = scores()
+    check_revision(groups)
     expected = {"trailing": (744, 1320), "fixed_notional": (743, 1309),
                 "inverse_vol": (948, 1121), "fixed_budget": (1182, 881),
                 "geometric": (712, 1185), "smear": (983, 876)}
