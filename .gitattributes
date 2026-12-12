@@ -1,4 +1,5 @@
 # Preserve byte-reproducible tracked scientific metadata across Windows/Linux.
+paper/transfer/main.tex text eol=lf
 data/manifests/*.json text eol=lf
 docs/tables/quant_failure/*.csv text eol=lf
 docs/h6_failure_analysis.md text eol=lf

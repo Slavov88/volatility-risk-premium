@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this research software, please cite the repository and the accompanying paper when available."
+message: "If you use this research, please cite the accompanying preprint."
 title: "Volatility Risk Premium"
 type: software
 authors:
@@ -9,3 +9,13 @@ authors:
     family-names: Slavov
 repository-code: "https://github.com/Slavov88/volatility-risk-premium"
 version: 0.1.0
+preferred-citation:
+  type: unpublished
+  title: "Transferring an Option-Based Variance Forecast from the S&P 500 to Brazilian Equities"
+  authors:
+    - given-names: Venelin
+      family-names: Mirchev
+    - given-names: Aleksandar
+      family-names: Slavov
+  year: 2026
+  url: "https://github.com/Slavov88/volatility-risk-premium/blob/dev/paper/transfer/main.pdf"

@@ -1,0 +1,46 @@
+[
+  {
+    "date": "2020-04-30",
+    "asset": "SPX",
+    "direction": "pay",
+    "strike": 21.5,
+    "notional": "170000.00000000",
+    "fair_value_usd": "-4217089.19000000",
+    "expiry": "2020-09-18",
+    "source": "https://www.sec.gov/Archives/edgar/data/1475712/000175272420123877/0001752724-20-123877.txt",
+    "source_sha256": "729197a93c1f0e792288cd6138c74e37e3ecb0cdfbb26ff16053ece9d3f47ecc"
+  },
+  {
+    "date": "2020-04-30",
+    "asset": "EEM",
+    "direction": "receive",
+    "strike": 23,
+    "notional": "170000.00000000",
+    "fair_value_usd": "4118704.75000000",
+    "expiry": "2020-09-18",
+    "source": "https://www.sec.gov/Archives/edgar/data/1475712/000175272420123877/0001752724-20-123877.txt",
+    "source_sha256": "729197a93c1f0e792288cd6138c74e37e3ecb0cdfbb26ff16053ece9d3f47ecc"
+  },
+  {
+    "date": "2020-07-31",
+    "asset": "EEM",
+    "direction": "receive",
+    "strike": 23,
+    "notional": "170000.00000000",
+    "fair_value_usd": "3566846.33000000",
+    "expiry": "2020-09-18",
+    "source": "https://www.sec.gov/Archives/edgar/data/1475712/000175272422132245/0001752724-22-132245.txt",
+    "source_sha256": "42df1279a511c4dcbe0873084c65d71598986c1b033b3a6a425058f94f0144a4"
+  },
+  {
+    "date": "2020-07-31",
+    "asset": "SPX",
+    "direction": "pay",
+    "strike": 21.5,
+    "notional": "170000.00000000",
+    "fair_value_usd": "-3794409.35000000",
+    "expiry": "2020-09-18",
+    "source": "https://www.sec.gov/Archives/edgar/data/1475712/000175272422132245/0001752724-22-132245.txt",
+    "source_sha256": "42df1279a511c4dcbe0873084c65d71598986c1b033b3a6a425058f94f0144a4"
+  }
+]
