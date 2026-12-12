@@ -6,9 +6,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
+import csv
 import numpy as np
-from verify import COLUMNS, hits, read_rows, scores
+from verify import read_rows
 
 OUT = Path(__file__).resolve().parents[1] / "figures"
 NAVY, TEAL, GREY = "#243D55", "#007A71", "#525E65"
@@ -31,64 +31,53 @@ def interval(values, block=126):
     return np.quantile(means, [.025, .975])
 
 
-def indicators(rows):
-    return np.array([[float(r["realized_ratio"]) <= float(r[c]) for c in COLUMNS]
-                     for r in rows], dtype=float).T
-
-
 def save(fig, name):
     fig.savefig(OUT / (name+".pdf"), metadata={"CreationDate":None, "ModDate":None})
     plt.close(fig)
 
 
-def transfer(groups):
-    fig, (design, ax) = plt.subplots(1, 2, figsize=(7.15, 2.64),
-        gridspec_kw={"width_ratios":[.85, 1.65]})
-    fig.subplots_adjust(left=.015,right=.92,bottom=.33,top=.81,wspace=.61)
-    design.axis("off")
-    design.set_title("A   Forecast inputs", loc="left", fontsize=11, weight="bold", pad=13)
-    for y, label, value in [(0.92,"Current option signal","EWZ options"),(.57,"Calibration history","S&P 500 or EWZ"),
-                           (.22,"Realized outcome","Next 30 days of EWZ")]:
-        design.text(0,y,label,size=9,color=GREY,transform=design.transAxes)
-        design.text(0,y-.14,value,size=10,weight="bold",transform=design.transAxes)
-    ax.set_title("B   Share of outcomes covered",loc="left",fontsize=11,weight="bold",pad=13)
-    ax.axvline(50,color="#777777",ls="--",lw=1)
-    for y, (cohort, label) in enumerate([("later","2026"),("historical","2017–25")]):
-        rows=groups["trailing",cohort]; us,_,_,local=hits(rows)
-        rates=[100*us/len(rows),100*local/len(rows)]
-        ax.plot(rates,[y,y],color="#bdc7c7",lw=2,zorder=1)
-        for rate,colour,marker,dy in zip(rates,[NAVY,TEAL],["o","D"],[-.19,.18]):
-            ax.plot(rate,y,marker=marker,color=colour,ms=6)
-            ax.text(rate,y+dy,f"{rate:.1f}%",ha="center",va="center",fontsize=9.6,color=colour)
-        d=indicators(rows);print(cohort, "gap 95% block interval (pp)",interval(100*(d[3]-d[0])))
-    ax.set_yticks([0,1],["2026","2017–25"]); ax.tick_params(axis="y",length=0)
-    ax.set_ylim(-.45,1.43);ax.set_xlim(20,65);ax.set_xticks([20,30,40,50,60]);ax.set_xlabel("Coverage (%)")
-    handles=[Line2D([],[],marker=m,linestyle="",color=c,label=l) for m,c,l in
-             [("o",NAVY,"US history"),("D",TEAL,"EWZ history")]]
-    fig.legend(handles=handles,ncol=2,loc="lower center",bbox_to_anchor=(.67,-.01),frameon=False,fontsize=9)
-    save(fig,"transfer")
+
+def transfer():
+    with (OUT.parent / "replication/revision/periods.csv").open() as stream:
+        annual = [row for row in csv.DictReader(stream) if row["period"].isdigit()]
+    years = np.array([int(row["period"]) for row in annual])
+    fig, (coverage, ratio) = plt.subplots(1, 2, figsize=(7.1, 2.45), layout="constrained")
+    coverage.axhline(50, color=GREY, ls="--", lw=.9)
+    for field, color, marker, label in [("local", TEAL, "D", "EWZ history"), ("us", NAVY, "o", "US history")]:
+        rates = [100 * int(r[field]) / int(r["n"]) for r in annual]
+        coverage.plot(years, rates, color=color, marker=marker, ms=3.8, lw=1.6, label=label)
+    coverage.set_title("A   Outcomes below forecast", loc="left", fontsize=10.4, weight="bold")
+    coverage.set_ylabel("Coverage (%)")
+    coverage.set_ylim(0, 83)
+    coverage.legend(ncol=2, loc="lower left", bbox_to_anchor=(-.05, -.39), frameon=False, fontsize=8.4)
+    ratio.plot(years, [float(r["median_ratio"]) for r in annual], color=TEAL, marker="o", ms=4)
+    ratio.set_title("B   Median threshold ratio", loc="left", fontsize=10.4, weight="bold")
+    ratio.set_ylabel("EWZ / US")
+    ratio.set_ylim(1, 1.65)
+    for ax in (coverage, ratio):
+        ax.set_xticks([2017, 2019, 2021, 2023, 2025, 2026], ["17", "19", "21", "23", "25", "26"])
+        ax.set_xlim(2016.6, 2026.45)
+        ax.axvspan(2025.5, 2026.45, color="#f0f3f3", zorder=-1)
+        ax.grid(axis="y", color="#e1e6e6")
+    save(fig, "transfer")
 
 
-def attribution(groups):
-    fig,ax=plt.subplots(figsize=(7.15,2.95))
-    fig.subplots_adjust(left=.33,right=.97,bottom=.32,top=.93)
-    policies=[("fixed_notional","Fixed variance notional"),("inverse_vol","Inverse trailing volatility"),
-              ("fixed_budget","Fixed initial risk budget"),("geometric","Geometric return model"),
-              ("smear","Arithmetic return model")]
-    ax.axvline(0,color="#a4b0b3",lw=1); ax.grid(axis="x",color="#e1e6e6")
-    for y,(policy,label) in enumerate(policies[::-1]):
-        rows=groups[policy,"historical"]; u,p,o,l=indicators(rows)
-        for vals,dy,colour,marker in [(50*(p-u+l-o),.13,NAVY,"o"),(50*(o-u+l-p),-.13,TEAL,"D")]:
-            val=np.mean(vals);low,high=interval(vals)
-            ax.errorbar(val,y+dy,xerr=[[val-low],[high-val]],fmt=marker,color=colour,
-                        ms=5,capsize=2,elinewidth=1.2)
-            print(policy, round(val,2),np.round([low,high],2))
-    ax.set_yticks(range(5),[name for _,name in policies[::-1]]);ax.tick_params(axis="y",length=0)
-    ax.set_ylim(-.55,4.55);ax.set_xlim(-6,35);ax.set_xlabel("Contribution to the coverage gap (percentage points)")
-    handles=[Line2D([],[],marker=m,linestyle="",color=c,label=l) for m,c,l in
-             [("o",NAVY,"Realized risk relative to baseline"),("D",TEAL,"Baseline relative to option price")]]
-    fig.legend(handles=handles,loc="lower center",ncol=2,frameon=False,fontsize=9)
-    save(fig,"attribution")
+def attribution():
+    with (OUT.parent / "replication/revision/exposure_grid.csv").open() as stream:
+        grid = list(csv.DictReader(stream))
+    fig, ax = plt.subplots(figsize=(7.1, 2.65), layout="constrained")
+    ax.axhline(0, lw=.9, color=GREY)
+    ax.axhline(28.3377542, ls=":", lw=1.2, color=GREY, label="Total coverage gap")
+    for scale, color, style in [(1.2, "#a85c27", "--"), (1., TEAL, "-"), (.8, NAVY, "-.")]:
+        rows = [r for r in grid if float(r["ewz_scale"]) == scale]
+        ax.plot([float(r["alpha"]) for r in rows], [float(r["option_pp"]) for r in rows],
+                lw=2, ls=style, color=color, label=f"EWZ scale {scale:.1f}")
+    ax.set_xticks([0., .25, .5, .75, 1.], ["0 (fixed notional)", "0.25", "0.50", "0.75", "1 (fixed budget)"])
+    ax.set_xlabel(r"Exposure exponent $\alpha$")
+    ax.set_ylabel("Option component (pp)")
+    ax.grid(axis="y", color="#e1e6e6")
+    ax.legend(loc="upper left", bbox_to_anchor=(1, 1), frameon=False, fontsize=8.7)
+    save(fig, "attribution")
 
 
 def lifecycle():
@@ -124,7 +113,6 @@ def lifecycle():
 
 
 if __name__ == "__main__":
-    data=scores()
-    transfer(data)
-    attribution(data)
+    transfer()
+    attribution()
     lifecycle()

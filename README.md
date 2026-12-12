@@ -1,6 +1,6 @@
 # Volatility Risk Premium
 
-The current preprint is **[Transferring an Option-Based Variance Forecast from the S&P 500 to Brazilian Equities](paper/transfer/main.pdf)**. The [replication and build guide](paper/transfer/README.md) includes the arXiv source package, the dated forecast comparisons and the contract evidence.
+The current preprint is **[Transferring an S&P 500 Variance Calibration to EWZ](paper/transfer/main.pdf)**. The [replication and build guide](paper/transfer/README.md) includes the arXiv source package, the dated forecast comparisons and the contract evidence.
 
 The [earlier U.S. reference study](paper/integration/README.md) and its original protocols and audit trail are preserved below.
 

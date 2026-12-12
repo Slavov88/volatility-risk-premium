@@ -1,0 +1,184 @@
+{
+  "SPX.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/SPX_History.csv",
+    "sha256": "c94f0f6930fdd84cc0d2de41231536186fd600753d8e70eb27422fcf74deba47",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5521
+  },
+  "VIX.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "sha256": "78d57dbee431ece410b33312b85854152107f072e2ccf743a3a12abe3112eb06",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5554
+  },
+  "VXEWZ.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXEWZ_History.csv",
+    "sha256": "3dfbb2e0f833c8469b437bdc6caac73c983ca29ae626150bad043eb7b307b506",
+    "first": "2011-03-16",
+    "last": "2026-12-10",
+    "rows": 3955
+  },
+  "VXEEM.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXEEM_History.csv",
+    "sha256": "01f6d06d8ea61b6444b3d8b627059955f544b6850aa2c9974a27b91886231a79",
+    "first": "2011-03-16",
+    "last": "2026-12-10",
+    "rows": 3955
+  },
+  "VXEFA.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXEFA_History.csv",
+    "sha256": "007710f473b5ee07322907251238fcb6738171ee76623f6ddafa58a646e9b331",
+    "first": "2008-01-02",
+    "last": "2026-12-10",
+    "rows": 4762
+  },
+  "VXFXI.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXFXI_History.csv",
+    "sha256": "802ecb79e0741e8d2f77fc9885f8731982605bc525fb4e0d235aceda9b1deba7",
+    "first": "2011-03-16",
+    "last": "2026-12-10",
+    "rows": 3056
+  },
+  "VXGDX.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXGDX_History.csv",
+    "sha256": "1b54ec8e667e2dbdcfd2e49b4a8fb0538e0dea932f4703655c42be99a7e1e673",
+    "first": "2011-03-16",
+    "last": "2026-12-10",
+    "rows": 3056
+  },
+  "VXXLE.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXXLECLS&cosd=2005-01-01&coed=2026-12-10",
+    "sha256": "60ffb146aa66951f40bf02dddd6fed5603bfb77897baa98417ee2a5bc5234ed0",
+    "first": "2011-03-16",
+    "last": "2022-02-11",
+    "rows": 2748
+  },
+  "GVZ.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv",
+    "sha256": "47dff3789ec2f503532ef2608fbc1c18765b5ab3cdc4e8252997d41313f949a4",
+    "first": "2009-09-18",
+    "last": "2026-12-10",
+    "rows": 4332
+  },
+  "OVX.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
+    "sha256": "e633d80c81557bff78e9f1db23c8245e15055b72eb370380495ad1ef0869d134",
+    "first": "2009-09-18",
+    "last": "2026-12-10",
+    "rows": 4332
+  },
+  "EVZ.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EVZCLS&cosd=2005-01-01&coed=2026-12-10",
+    "sha256": "63989d41d502661e9f7bc9276af6a33124d0d71ca0057214affb99725b75c420",
+    "first": "2007-11-01",
+    "last": "2025-03-11",
+    "rows": 4360
+  },
+  "VXSLV.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXSLV_History.csv",
+    "sha256": "f72addcae80bd69a91ec1f7e9492bf2e58578b02b39e809811ca92edcd828843",
+    "first": "2011-03-16",
+    "last": "2026-12-10",
+    "rows": 3140
+  },
+  "VXTLT.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXTLT_History.csv",
+    "sha256": "fbba42777684278d1f8307ab3bda8ef9c331138b0742ff68b0e5c79abd1d271b",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5508
+  },
+  "VXSMH.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXSMH_History.csv",
+    "sha256": "f9e048a24cf0538d97bd6f24b0d36bd7f19398ee54320af966583d922723860c",
+    "first": "2025-09-16",
+    "last": "2026-12-10",
+    "rows": 312
+  },
+  "EWZ.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWZ?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "c0ccb7117a375a124428c01339f9ac3c0a43da313c4dcd93869ece4cfa7aa0ba",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "EEM.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "84a766aa8a6b210f0b06c10ea65c330f05161d87317938f477c7c24b71367b36",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "EFA.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "8533a997d379450cb9f717f854466d2c7bcec70ecd904b45ec7ea09aacde2405",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "FXI.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FXI?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "473d52862e03c05d65e5e01cae141d8ff728cbf4969dc7865362fa07bb8fce78",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "GDX.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GDX?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "e749e6d328a19fbc303d391f25a5ec2ce635a2f542436e6fb58c7048ba365333",
+    "first": "2006-05-22",
+    "last": "2026-12-10",
+    "rows": 5172
+  },
+  "XLE.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "55cef163bcc3a6def3cc25fd54f51d4c28774bddb3f400fdd0776e8298aaf587",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "GLD.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "7897dbf9f8265b3a1fb9160cf005c8da62f113ec2112388781b2b72d9b72fa28",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "USO.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/USO?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "4d626297f77fbf232ff931db472911523b0a7ba81dcae0b0b32ab4c80cbf0ca9",
+    "first": "2006-04-10",
+    "last": "2026-12-10",
+    "rows": 5201
+  },
+  "FXE.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FXE?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "949a20fc6553ca76e424c24ae18179ba2fe89ffe3d5bd42680e1ab8d868ba292",
+    "first": "2005-12-12",
+    "last": "2026-12-10",
+    "rows": 5282
+  },
+  "SLV.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SLV?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "13dbc8b0cdb20cd9701a47717496a1f799f106b8d725514bec8cb2becf363a0c",
+    "first": "2006-04-28",
+    "last": "2026-12-10",
+    "rows": 5188
+  },
+  "TLT.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "6a4e06ff258646f320e32233e39e87345f76609fb5b28c6165b79ed4cd6bcdde",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  },
+  "SMH.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "e6c344e4a89e1b7bab884d5054becb7c7229874e2fb9e13b33e1cb054f8ef16e",
+    "first": "2005-01-03",
+    "last": "2026-12-10",
+    "rows": 5520
+  }
+}
