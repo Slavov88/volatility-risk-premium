@@ -25,5 +25,9 @@ jobs:
           python -m pip install -e . --no-deps --no-build-isolation
       - name: Test
         run: pytest
+      - name: Verify the transfer paper
+        run: |
+          python paper/transfer/replication/verify.py
+          python paper/transfer/package_source.py --check
       - name: Compile
         run: python -m compileall src tests

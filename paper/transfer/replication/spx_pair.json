@@ -1,0 +1,22 @@
+[
+  {
+    "payoff": "variance",
+    "id": "4488605235000000101",
+    "execution": "2026-07-30T14:58:21Z",
+    "effective": "2026-07-30",
+    "expiry": "2026-11-20",
+    "strike": "0.208",
+    "source": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_07_30.zip",
+    "source_sha256": "f61c7c9ac56886741d909f7c72aade19b36efea03e49429e2f4de01454546417"
+  },
+  {
+    "payoff": "volatility",
+    "id": "4488605236000000201",
+    "execution": "2026-07-30T14:58:33Z",
+    "effective": "2026-07-30",
+    "expiry": "2026-11-20",
+    "strike": "0.178",
+    "source": "https://kgc0418-tdw-data-0.s3.amazonaws.com/cftc/eod/CFTC_CUMULATIVE_EQUITIES_2026_07_30.zip",
+    "source_sha256": "f61c7c9ac56886741d909f7c72aade19b36efea03e49429e2f4de01454546417"
+  }
+]
