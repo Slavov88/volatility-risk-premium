@@ -54,6 +54,8 @@ def panel():
             local=l,
             gap_pp=100 * (l - u) / n,
             median_ratio=median(values(rows, "local") / values(rows, "us")),
+            median_us=median(values(rows, "us")),
+            median_local=median(values(rows, "local")),
         )
         for key in models[1:]:
             compare = [r for r in both[key] if lo <= int(r["date"][:4]) <= hi]
@@ -127,11 +129,20 @@ def histories():
         day = date.fromisoformat(r["origin"])
         u[day] = float(r["spx_rv_iv"])
         b[day] = float(r["target_rv_iv"])
-    originals = [
-        dict(market=market, **summarize(forecast(u, b, 5, 1000).values()))
-        for market, (u, b) in sorted(six.items())
-    ]
+    originals = []
+    market_periods = []
+    periods = [(str(year), year, year) for year in range(2017, 2026)]
+    periods.extend([("2017-19", 2017, 2019), ("2020-22", 2020, 2022), ("2023-25", 2023, 2025)])
+    for market, (us, local) in sorted(six.items()):
+        ledger = forecast(us, local, 5, 1000)
+        originals.append(dict(market=market, **summarize(ledger.values())))
+        for label, first, last in periods:
+            sample = [row for day, row in ledger.items() if first <= day.year <= last]
+            market_periods.append(dict(market=market, period=label, **summarize(sample),
+                                       median_us=median(row[1] for row in sample),
+                                       median_local=median(row[2] for row in sample)))
     write_table("original_markets.csv", originals)
+    write_table("market_periods.csv", market_periods)
     u, b = six["EWZ"]
     first_common = min(u.keys() & b.keys())
     series = {}

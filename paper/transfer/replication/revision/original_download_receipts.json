@@ -1,0 +1,20 @@
+[
+  {
+    "name": "EWZ.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWZ?period1=1104537600&period2=1796947200&interval=1d&events=div%2Csplits",
+    "sha256": "8e71ef84db4121b2285507df2944943297eebda180600b9efb83307a30e03981",
+    "bytes": 605127
+  },
+  {
+    "name": "VXEWZCLS.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXEWZCLS",
+    "sha256": "d49b9def218f7a5af6ef39844bd36b310d9206c34d41b1afee2b2ba055406585",
+    "bytes": 69103
+  },
+  {
+    "name": "VXEWZ_Cboe.csv",
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXEWZ_History.csv",
+    "sha256": "b6e38263da42f9f36f9c6bdf0852246c0571f6337ed5e6cea7525ae479e7dd7b",
+    "bytes": 201768
+  }
+]

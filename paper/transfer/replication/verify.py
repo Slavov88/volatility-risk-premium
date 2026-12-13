@@ -67,6 +67,8 @@ def check_revision(groups):
             counts = hits(rows)
             assert (len(rows), counts[0], counts[3]) == tuple(int(report[k]) for k in ("n", "us", "local"))
             assert isclose(contributions(counts, len(rows))[1], float(report[model + "_option"]))
+        for rule in ("us", "local"):
+            assert isclose(median(float(r[rule]) for r in rows), float(report["median_" + rule]))
     for cohort in ("historical", "later"):
         rows = groups["trailing", cohort]
         actual = [float(r["realized_ratio"]) for r in rows]

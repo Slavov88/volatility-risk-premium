@@ -41,20 +41,20 @@ def transfer():
     with (OUT.parent / "replication/revision/periods.csv").open() as stream:
         annual = [row for row in csv.DictReader(stream) if row["period"].isdigit()]
     years = np.array([int(row["period"]) for row in annual])
-    fig, (coverage, ratio) = plt.subplots(1, 2, figsize=(7.1, 2.45), layout="constrained")
+    fig, (coverage, thresholds) = plt.subplots(1, 2, figsize=(7.1, 2.45), layout="constrained")
     coverage.axhline(50, color=GREY, ls="--", lw=.9)
     for field, color, marker, label in [("local", TEAL, "D", "EWZ history"), ("us", NAVY, "o", "US history")]:
         rates = [100 * int(r[field]) / int(r["n"]) for r in annual]
         coverage.plot(years, rates, color=color, marker=marker, ms=3.8, lw=1.6, label=label)
+        thresholds.plot(years, [float(r["median_" + field]) for r in annual],
+                        color=color, marker=marker, ms=3.8, lw=1.6)
     coverage.set_title("A   Outcomes below forecast", loc="left", fontsize=10.4, weight="bold")
     coverage.set_ylabel("Coverage (%)")
     coverage.set_ylim(0, 83)
     coverage.legend(ncol=2, loc="lower left", bbox_to_anchor=(-.05, -.39), frameon=False, fontsize=8.4)
-    ratio.plot(years, [float(r["median_ratio"]) for r in annual], color=TEAL, marker="o", ms=4)
-    ratio.set_title("B   Median threshold ratio", loc="left", fontsize=10.4, weight="bold")
-    ratio.set_ylabel("EWZ / US")
-    ratio.set_ylim(1, 1.65)
-    for ax in (coverage, ratio):
+    thresholds.set_title("B   Median forecast multipliers", loc="left", fontsize=10.4, weight="bold")
+    thresholds.set_ylabel("Forecast / implied variance")
+    for ax in (coverage, thresholds):
         ax.set_xticks([2017, 2019, 2021, 2023, 2025, 2026], ["17", "19", "21", "23", "25", "26"])
         ax.set_xlim(2016.6, 2026.45)
         ax.axvspan(2025.5, 2026.45, color="#f0f3f3", zorder=-1)
