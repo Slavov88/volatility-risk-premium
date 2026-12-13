@@ -2,7 +2,7 @@
 
 Venelin Mirchev and Aleksandar Slavov, 13 December 2026.
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Download the arXiv source package](arxiv-source.tar.gz)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Download the arXiv source package](arxiv-source.tar.gz) · [Submission metadata](arxiv-metadata.txt)
 
 The article and technical appendices are in one PDF. The archive contains the manuscript and all three vector figures, with bibliography entries in the TeX source. It builds independently of the research code. All paths below are relative to this directory.
 

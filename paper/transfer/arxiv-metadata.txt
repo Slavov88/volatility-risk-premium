@@ -1,0 +1,17 @@
+Title
+Transferring an S&P 500 Variance Calibration to EWZ
+
+Authors
+Venelin Mirchev, Aleksandar Slavov
+
+Primary category
+q-fin.RM
+
+Cross-list
+q-fin.ST
+
+Comments
+9 pages, 3 figures, 4 tables. Code and data: https://github.com/Slavov88/volatility-risk-premium/tree/arxiv-v1/paper/transfer
+
+Abstract
+Can a risk manager use S&P 500 history to calibrate a median forecast of 30-day realized variance for EWZ, a U.S.-listed Brazilian equity fund? On 2,262 forecast dates in 2017-2025, the U.S.-trained rule covered 27.5% of EWZ outcomes and the EWZ-trained rule covered 55.9%. The gap averaged 39.1 percentage points in 2017-2019 and 17.6 in 2023-2025. It was 8.0 points in 2025 and 7.4 through November 2026. On 1,206 common dates, three-, five- and ten-year calibration windows gave gaps of 16.0, 21.6 and 31.4 points. The same U.S. rule covered 47.1% on the fund's dollar benchmark over the full historical sample. Attribution to option prices depends on the physical variance baseline. At fixed variance notional, scaling EWZ's fitted baseline by 0.8 or 1.2 moved the option contribution from 26.7 points to 3.7 or 40.6, respectively, with both original forecasts unchanged. At fixed initial risk budget the contribution averaged 7.5 points, with a refitted 95% block interval of [-10.1, 23.7]. The calibration difference is observable on the traded share. Its size alone cannot identify a Brazilian variance risk premium.
