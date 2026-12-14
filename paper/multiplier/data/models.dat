@@ -1,0 +1,6 @@
+y q95 q90 txt label
+0 1.5185 1.2749 1.52 {Heston}
+1 1.5343 1.2801 1.53 {Log-normal OU}
+2 1.6875 1.3754 1.69 {Rough volatility}
+3 1.6400 1.3277 1.64 {Rough + clustered jumps}
+4 1.8160 1.4418 1.82 {Rough + jumps}

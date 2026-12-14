@@ -1,0 +1,21 @@
+y p em ep group label
+23 93.7666 6.2400 3.2256 us {S\&P 500}
+22 96.3242 5.4408 2.2449 us {Brazil (EWZ)}
+21 95.2170 5.8192 2.6997 us {Emerging (EEM)}
+20 94.2870 6.1010 3.0456 us {Developed (EFA)}
+19 92.7152 8.9948 4.2077 us {China (FXI)}
+18 94.5548 8.4199 3.4265 us {Gold miners (GDX)}
+17 94.8184 5.9435 2.8515 us {Gold (GLD)}
+16 94.0402 8.2573 3.5937 us {Silver (SLV)}
+15 94.7298 5.9704 2.8845 us {Oil (USO)}
+14 97.3428 5.0375 1.7713 us {Treasuries (TLT)}
+12 92.6389 6.4470 3.5693 hold {Ten U.S. series, 2026}
+11 91.4089 24.6826 6.8505 hold {SMH, launched 2025}
+10 98.4921 3.0456 1.0190 hold {S\&P 500, 1990--2004}
+8 93.5767 3.8783 2.4824 intl {Euro area}
+7 94.3478 3.4899 2.2081 intl {Germany}
+6 95.2872 3.6092 2.0887 intl {India}
+5 93.7657 3.9312 2.4746 intl {Australia}
+4 93.7968 10.7198 4.1012 intl {Japan}
+3 93.5406 8.3905 3.7979 crypto {Bitcoin}
+2 87.8096 9.7677 5.7796 crypto {Ether}

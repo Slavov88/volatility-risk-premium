@@ -1,74 +1,313 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.80in,bottom=0.80in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
-\usepackage{cite,caption,fancyhdr,titlesec,placeins,array}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.75in,top=0.9in,bottom=0.9in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,booktabs,graphicx,xcolor,microtype,array}
+\usepackage[round,authoryear]{natbib}
+\usepackage{tikz,pgfplots,pgfplotstable}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{caption,titlesec,fancyhdr,enumitem,ragged2e}
 \definecolor{ink}{HTML}{213D50}
-\definecolor{sea}{HTML}{006C62}
+\definecolor{sea}{HTML}{007267}
+\definecolor{navy}{HTML}{284865}
+\definecolor{copper}{HTML}{99532C}
+\definecolor{gry}{HTML}{566771}
+\definecolor{grid}{HTML}{DCE4E6}
 \definecolor{wash}{HTML}{EFF5F4}
-\definecolor{rulegray}{HTML}{BDCDCF}
 \usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
-\hypersetup{pdftitle={A Cross-Asset Multiplier for Short-Volatility Tail Risk},pdfauthor={Venelin Mirchev and Aleksandar Slavov},bookmarksnumbered=true}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
-\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
-\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,singlelinecheck=false}
-\captionsetup[table]{position=top,skip=7pt}
-\captionsetup[figure]{position=bottom,skip=6pt}
-\setlength{\parskip}{2pt plus 1pt}
-\setlength{\headheight}{22pt}
-\addtolength{\topmargin}{-8pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink}Mirchev \& Slavov \quad\textcolor{gray}{Draft, not for circulation}}
-\fancyhead[R]{\footnotesize\sffamily\hyperref[sec:setup]{Setup}\quad
-  \hyperref[sec:results]{Results}\quad \hyperref[sec:mechanism]{Mechanism}\quad
-  \hyperref[sec:limits]{Limits}}
-\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height\headrulewidth\hfill}}
+\hypersetup{pdftitle={The Shared Variance Multiplier Hypothesis},pdfauthor={Venelin Mirchev and Aleksandar Slavov}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\footnotesize\itshape The Shared Variance Multiplier Hypothesis \quad (working draft, not for circulation)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\renewcommand{\topfraction}{.9}
-\renewcommand{\textfraction}{.08}
-\renewcommand{\floatpagefraction}{.86}
-\raggedbottom
+
+% Hypothesis boxes, in the manner of position papers
+\newtcolorbox{hypo}[1]{enhanced,colback=wash,colframe=sea!70!black,boxrule=0.6pt,arc=1.5pt,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,fonttitle=\bfseries\small,coltitle=white,
+  colbacktitle=sea!80!black,title={#1},before skip=6pt,after skip=6pt}
+
+% Common plot style
+\newcommand{\errdots}[5]{% color, file, x, y, dir
+\addplot[only marks,mark=none,#1,error bars/.cd,#5 dir=both,#5 explicit,error bar style={line width=0.9pt,#1!55},error mark=none]
+  table[x=#3,y=#4,#5 error minus=em,#5 error plus=ep] {#2};
+\addplot[only marks,mark=*,mark size=1.7pt,#1,mark options={fill=#1,draw=#1}] table[x=#3,y=#4] {#2};}
+\pgfplotsset{paper/.style={
+  axis line style={draw=gry!60}, tick style={draw=gry!60}, ticklabel style={font=\scriptsize,text=gry},
+  label style={font=\scriptsize,text=ink}, title style={font=\small\bfseries,text=ink},
+  major grid style={draw=grid}, legend style={font=\scriptsize,draw=none,fill=none},
+  axis x line*=bottom, axis y line*=left, every axis plot/.append style={line width=0.8pt}},
+  dot/.style={only marks,mark=*,mark size=1.6pt,error bars/error bar style={line width=0.9pt,opacity=.6},
+  error bars/error mark=none}}
+
+\input{data/hist_stats.tex}
+\input{data/models_empirical.tex}
+
 \begin{document}
-\thispagestyle{empty}
+\twocolumn[{%
 \begin{center}
-{\color{ink}\fontsize{25}{30}\selectfont\bfseries A Cross-Asset Multiplier for\\
-Short-Volatility Tail Risk\par}
-\vspace{9pt}
-{\large Venelin Mirchev \qquad Aleksandar Slavov\par}
+\noindent\rule{\textwidth}{1pt}\par\vspace{7pt}
+{\LARGE\bfseries The Shared Variance Multiplier Hypothesis\par}
 \vspace{6pt}
-{\small Working draft, 14 December 2026 \quad$\cdot$\quad Not for circulation}
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{8pt}
+{\normalsize\bfseries Venelin Mirchev \qquad Aleksandar Slavov}\par\vspace{2pt}
+{\small Working draft, 14 December 2026. Not for circulation.}\par\vspace{10pt}
 \end{center}
-\vspace{5pt}
-\begingroup\setlength{\fboxsep}{12pt}
-\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
-{\sffamily\bfseries\color{ink}Abstract\par}\vspace{3pt}
-\small\noindent
-How much can next month's realized variance exceed today's implied variance? The answer is the tail loss of a short variance swap, and it is needed every day by option writers, variance-swap dealers and exchanges that margin volatility products. We study the ratio of 30-day realized variance to the squared volatility index across the S\&P~500, nine U.S.-listed ETFs covering equities, commodities and Treasuries, five non-U.S. equity markets and two crypto assets. A single multiplier learned on U.S. data through November 2016, 1.785 times implied variance, gives 95\% limits whose coverage was 92.7--97.3\% per series in 2017--2025. Without re-estimation, it covered 92.6\% in 2026, 91.4\% in a volatility index launched in 2025, and 98.5\% for the S\&P~500 in 1990--2004. In the euro area, Germany, India, Australia and Japan the limit was exceeded in 5.2\% of 997 independent months. The fixed limit matches or beats rolling cross-market pools, extreme-value tails, regime-conditioned limits and regression forecasts. For a market with three to twelve months of history it lowers tail forecast loss by 12--17\% against the market's own data. The multiplier cannot be distinguished across equities (1.85), commodities (1.83) and Treasuries (1.74). A rough-volatility model with occasional variance jumps, calibrated only to the dispersion and persistence of realized variance, implies 1.82; Heston implies 1.52. The 90\% multiplier drifts across decades, expected shortfall was underestimated in 2020, and ether falls outside the rule.
-\end{minipage}}\endgroup
-
+\begin{center}
+\begin{tikzpicture}[
+  mk/.style={draw=navy!60,fill=white,rounded corners=2pt,font=\scriptsize,minimum width=2.7cm,minimum height=0.52cm,inner sep=2pt,align=center},
+  hub/.style={draw=sea,fill=wash,rounded corners=3pt,line width=0.9pt,font=\small,align=center,inner sep=6pt},
+  flow/.style={-{Stealth[length=4pt]},draw=gry!70,line width=0.6pt}]
+\node[font=\scriptsize\bfseries,text=ink] at (0,2.9) {Markets with a VIX-style index};
+\node[mk] (m1) at (0,2.25) {S\&P~500, 1990--2026};
+\node[mk] (m2) at (0,1.5) {Treasuries, gold, oil, silver};
+\node[mk] (m3) at (0,0.75) {Brazil, China, EM ETFs};
+\node[mk] (m4) at (0,0) {Euro area, Germany};
+\node[mk] (m5) at (0,-0.75) {India, Australia, Japan};
+\node[mk] (m6) at (0,-1.5) {SMH, launched 2025};
+\node[hub] (h) at (5.0,0.4) {$\displaystyle \Pr\!\left[\,R_{t\to t+30} \le 1.8\,Q_t\,\right]\approx 0.95$\\[3pt]
+{\scriptsize realized variance over the next month}\\[-1pt]{\scriptsize versus today's implied variance $Q_t$}};
+\foreach \i in {1,...,6} {\draw[flow] (m\i.east) to[out=0,in=180] (h.west);}
+\begin{axis}[paper, at={(7.9cm,-1.95cm)}, scale only axis, width=7.8cm, height=4.1cm, xmin=0, xmax=4, ymin=0, ymax=1.9,
+  xlabel={Realized / implied variance, $Y=R/Q$}, axis y line=none,
+  title={Pooled ratio, ten U.S. series, 2005--2026}, title style={font=\scriptsize\bfseries},
+  xtick={0,1,1.785,3,4}, xticklabels={0,1,{1.785},3,{$\ge$4}}]
+\addplot[ybar interval, fill=navy!25, draw=navy!45, line width=0.3pt] table[x=x,y=d] {data/hist.dat};
+\addplot[ybar interval, fill=copper!75, draw=copper, line width=0.3pt, restrict x to domain=1.79:4] table[x=x,y=d] {data/hist.dat};
+\draw[sea,line width=1pt,dashed] (axis cs:1.785,0) -- (axis cs:1.785,1.5) node[above,font=\scriptsize,text=sea] {frozen 1.785};
+\node[font=\scriptsize,text=copper,anchor=west,align=left] at (axis cs:2.05,0.45) {$Y>1.785$ in \HistAbove\% of\\ \HistN{} outcomes};
+\draw[gry,line width=0.6pt] (axis cs:0.674,0) -- (axis cs:0.674,1.5) node[above,font=\scriptsize,text=gry] {median 0.67};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\captionof{figure}{\textbf{The hypothesis in one picture.} Left: very different markets, each with an options-implied 30-day variance $Q_t$. Centre: the claim that one multiplier bounds next month's realized variance $R$ nineteen months in twenty in all of them. Right: the pooled distribution of $Y=R/Q$ for the S\&P~500 and nine U.S.-listed ETFs (0.1-wide bins; values of 4 and above in the last bin). The dashed line is the multiplier learned on data through November 2016 and frozen thereafter. The median is the variance risk premium; the tail beyond 1.785 is the loss of a short variance swap.}
+\label{fig:teaser}
 \vspace{10pt}
-{\small\noindent\textit{Keywords.} Variance swaps, value-at-risk, implied volatility, risk limits, new markets, rough volatility. \quad \textit{JEL.} C53, G13, G17, G32.\par}
+}]
 
-\section{Introduction}\label{sec:intro}
-Selling volatility earns a premium on average and loses heavily in a few months. A desk that writes options or sells variance swaps therefore needs a limit: a level that next month's realized variance should exceed only rarely, given what the option market implies today. Exchanges and clearing houses need the same number to margin volatility products. The number is hardest to set exactly where it matters most, in markets with little history. Examples are a newly listed ETF, a newly published volatility index, or a country or asset whose options have only recently become liquid.
+\begin{abstract}
+\noindent Markets differ in what they trade, where they trade and how long their options have existed. We argue that they nevertheless share one number: the multiple of today's implied variance that next month's realized variance exceeds only one month in twenty. This quantity is the 95\% value-at-risk of a short variance swap, measured in units of its strike. A multiplier of 1.785 learned on U.S. data through 2016 covered 92.7--97.3\% of outcomes per series in 2017--2025. It covered 92.6\% in 2026, 91.4\% in an index launched in 2025, and 98.5\% for the S\&P~500 in 1990--2004. In five non-U.S. equity markets it was exceeded in 5.2\% of 997 independent months. It is as accurate as any adaptive rule tested, cannot be distinguished across equities, commodities and Treasuries, and beats a new market's own history in its first years. A rough-volatility model with occasional variance jumps reproduces it; Heston does not. We discuss why the multiplier might be shared, what that implies for risk limits and new markets, and where it fails: at the 90\% level, in crypto, and in the severity of the 2020 crash.
+\end{abstract}
 
-Let $Q_t=(I_t/100)^2$ be implied variance from a VIX-style index and $R_t$ the realized variance of the underlying over the next 30 calendar days. A short variance swap struck at $Q_t$ loses $R_t-Q_t$ per unit of variance notional, or $Y_t-1$ per unit of strike, where $Y_t=R_t/Q_t$. The $q$-quantile of $Y_t$ is therefore the $q$-level value-at-risk of the position in units of its strike. The variance risk premium literature studies the mean of $Y$ or of $\log Y$ \cite{carrwu,btz,bh,ht}. The distribution of $Y$ for the S\&P~500 alone has been fitted in sample \cite{dms}. We study its upper tail as a forecasting object, across markets, out of sample.
+\section{Introduction}
+Every seller of volatility faces the same question each morning. How much can next month's realized variance exceed what the options market implies today? Option writers size positions with it, variance-swap dealers set limits with it, and clearing houses margin volatility products with it. Write $Q_t=(I_t/100)^2$ for implied variance from a VIX-style index \citep{cboe,ddkz}, $R_t$ for realized variance over the next 30 days, and $Y_t=R_t/Q_t$. A short variance swap struck at $Q_t$ loses $Y_t-1$ per unit of strike. The 95th percentile of $Y_t$ is therefore its 95\% value-at-risk.
 
-The main finding is that the 95th percentile of $Y$ is close to one number across markets and decades, about 1.8. A rule that sets the limit at a fixed multiple of current implied variance is as accurate as any adaptive method we tried. It transfers to markets never used to estimate it, and it is far better than a short local history. The finding parallels evidence that realized volatility shares common dynamics across asset classes \cite{bhhp}. The difference is that here the common object is the ratio to the option market's own forecast.
+The usual answer is local: estimate the tail from the market's own history. That fails exactly where the question is most pressing, in markets whose history is short. This paper argues for a stronger and simpler answer.
 
-Every test reported here was pre-registered before its statistics were computed: design, data, seed and decision rule. The research log, deviations and code are in the replication directory. Appendix~\ref{app:log} lists every test and its verdict, including those that failed.
+\begin{hypo}{The Shared Variance Multiplier Hypothesis}
+\itshape In liquid markets with a VIX-style volatility index, the upper tail of realized relative to implied variance is shared. One month in twenty, next month's realized variance exceeds about 1.8 times today's implied variance, whatever the asset class, the country or the age of the market.
+\end{hypo}
 
-\section{Data and setup}\label{sec:setup}
-\paragraph{Markets.} Table~\ref{tab:data} lists the series. U.S. data are Cboe index closes and unadjusted ETF closes, built with the same function as the companion EWZ study \cite{ewz}. Non-U.S. volatility indices come from STOXX (VSTOXX, VDAX-NEW), Nikkei (Nikkei Stock Average VI) and Yahoo Finance (India VIX, S\&P/ASX~200 VIX). Underlying index closes come from Yahoo Finance. Crypto volatility indices are Deribit's DVOL for bitcoin and ether. All volatility indices follow a VIX-style model-free construction on 30-day options \cite{cboe,ddkz}.
+The variance risk premium literature studies the mean of $Y$ or $\log Y$ \citep{carrwu,btz,bh,ht}. The S\&P~500 distribution of $Y$ has been fitted in sample \citep{dms}. Realized volatility is known to share dynamics across assets \citep{bhhp}. Our object is different: the upper tail of $Y$, forecast out of sample, across markets.
 
-\paragraph{Outcome.} For origin $t$, $R_t=\frac{365}{30}\sum r_d^2$ over daily close-to-close log returns in $(t,t+30]$ calendar days, and $Y_t=R_t/Q_t$. A forecast made at $t$ uses only origins $s$ with $s+30<t$.
+Section~\ref{sec:evidence} collects the evidence that the tail is shared. Section~\ref{sec:why} asks why. Section~\ref{sec:implications} draws the practical implications, and Section~\ref{sec:limits} lists the counterexamples. Every test was pre-registered before its statistics were computed; Appendix~\ref{app:log} lists all fifteen, including those that failed.
 
-\begin{table}[htbp]\centering
-\caption{Series. Origins are daily dates with a matured 30-day outcome. U.S. ETFs and the S\&P~500 form the estimation sample (to November 2016) and the main test (2017--2025). All other rows are used only as holdouts. U.S. ETF volatility indices are Cboe's.}\label{tab:data}
-\small
+\section{The tail of realized variance is shared}\label{sec:evidence}
+Throughout, FIXED denotes the frozen rule $c_q Q_t$. Its multipliers are pooled empirical quantiles of $Y$ over the S\&P~500 and nine U.S.-listed ETFs, origins up to 30~November 2016: $c_{0.90}=1.371$ and $c_{0.95}=1.785$. Methods are in Appendix~\ref{app:methods}.
+
+\subsection{Across asset classes and countries}
+Figure~\ref{fig:q95} shows each market's own 95th percentile of $Y$. The point estimates range from 1.60 (Treasuries) to 2.13 (Japan), and every interval except ether's contains 1.785. Estimated separately to 2016, the multiple is 1.85 for equities, 1.83 for commodities and 1.74 for Treasuries. No difference is significant, and using another class's multiple changed 2017--2025 tail loss by at most 1.0\%. The intervals are wide, so the classes cannot be distinguished; that is weaker than showing they are equal.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[paper, scale only axis, width=\columnwidth-2.9cm, height=7.0cm, xmin=1.2, xmax=3.0, ymin=-0.8, ymax=18.8,
+  xlabel={95th percentile of $Y=R/Q$ (block-bootstrap 95\% interval)},
+  ytick={18,17,16,15,14,13,12,11,10,9,7,6,5,4,3,1,0},
+  yticklabels from table={data/q95.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  xmajorgrids, clip=false]
+\draw[sea,dashed,line width=0.9pt] (axis cs:1.785,-0.8) -- (axis cs:1.785,18.8);
+\node[font=\scriptsize,text=sea,anchor=south west] at (axis cs:1.79,18.4) {frozen 1.785};
+\begin{scope}\clip (axis cs:1.2,-0.8) rectangle (axis cs:3.0,18.8);
+\errdots{navy}{data/q95_us.dat}{q}{y}{x}
+\errdots{sea}{data/q95_intl.dat}{q}{y}{x}
+\errdots{copper}{data/q95_crypto.dat}{q}{y}{x}
+\end{scope}
+\node[font=\tiny,text=gry,anchor=south east] at (axis cs:3.0,3.1) {upper bound 8.9 $\rightarrow$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{One tail, many markets.} Each market's own 95th percentile of $Y$ over all its origins (descriptive): U.S.-listed series 2005--2026 (navy), non-U.S. equity indices (teal) and crypto (copper). Intervals use a circular block bootstrap with 126-day blocks. The Japan interval is clipped.}
+\label{fig:q95}
+\end{figure}
+
+\subsection{Across time}
+Figure~\ref{fig:coverage} applies the frozen limit, never re-estimated, to every sample:
+\begin{itemize}
+\item \textbf{U.S. ETFs, 2017--2025:} coverage of 92.7--97.3\% per series.
+\item \textbf{Ten U.S. series, 2026:} 92.6\%.
+\item \textbf{S\&P~500, 1990--2004,} a period before all training data: 98.5\%, conservative and close to rejection (Kupiec $p=0.056$).
+\item \textbf{Euro area, Germany, India, Australia and Japan:} no Kupiec rejection, and a pooled exceedance rate of 5.2\% over 997 independent months ($p=0.76$).
+\end{itemize}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[paper, scale only axis, width=\columnwidth-3.1cm, height=7.4cm, xmin=80, xmax=100, ymin=1.4, ymax=23.6,
+  xlabel={Months with $R_t\le 1.785\,Q_t$ (\%)},
+  ytick={23,22,21,20,19,18,17,16,15,14,12,11,10,8,7,6,5,4,3,2},
+  yticklabels from table={data/coverage.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  xmajorgrids, clip=true]
+\addplot[draw=ink,dotted,line width=0.8pt] coordinates {(95,1.4) (95,23.6)};
+\errdots{navy}{data/coverage_us.dat}{p}{y}{x}
+\errdots{ink}{data/coverage_hold.dat}{p}{y}{x}
+\errdots{sea}{data/coverage_intl.dat}{p}{y}{x}
+\errdots{copper}{data/coverage_crypto.dat}{p}{y}{x}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{A frozen limit, out of sample.} Coverage of $1.785\,Q_t$ in U.S. ETFs 2017--2025 (navy), three later, earlier or new samples (dark), non-U.S. equity markets (teal) and crypto (copper). Dotted line: the 95\% target. Lines are Wilson 95\% intervals with one independent month per 30 days.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{In markets that have just appeared}
+The hypothesis matters most where local data are thin. We treated each U.S. ETF as if it had launched on sixteen dates in 2017--2024 with $k$ months of history (Figure~\ref{fig:launch}a):
+\begin{itemize}
+\item \textbf{Up to twelve months of history:} the fixed multiplier beat the market's own history in all nine ETFs, lowering tail loss by 16.8\% [7.3, 36.5] at three months and 11.8\% [2.8, 32.5] at twelve.
+\item \textbf{A real new market:} SMH, whose index began in September 2025, was covered 91.4\% by the fixed limit and 78.7\% by its own expanding history.
+\item \textbf{Abroad:} in every non-U.S. market's first two years, the fixed limit beat the market's own history (Figure~\ref{fig:launch}b).
+\end{itemize}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[paper, name=a, scale only axis, width=\columnwidth-1.6cm, height=3.4cm, xmin=-0.5, xmax=4.5, ymin=-3, ymax=48,
+  xtick={0,...,4}, xticklabels={3,6,12,24,36}, xlabel={Months of own history},
+  ylabel={Tail loss reduction (\%)}, ymajorgrids, title={(a) U.S.-listed ETFs, 2017--2025},
+  legend pos=north east, legend cell align=left]
+\addplot[forget plot,only marks,mark=none,navy,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.9pt,navy!55},error mark=none] table[x expr=\thisrow{x}-0.12,y=g,y error minus=em,y error plus=ep] {data/launch_pool.dat};
+\addplot[forget plot,only marks,mark=none,sea,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.9pt,sea!55},error mark=none] table[x expr=\thisrow{x}+0.12,y=g,y error minus=em,y error plus=ep] {data/launch_fixed.dat};
+\addplot[only marks,mark=*,mark size=1.8pt,navy,mark options={draw=navy}] table[x expr=\thisrow{x}-0.12,y=g] {data/launch_pool.dat};
+\addlegendentry{rolling pool}
+\addplot[only marks,mark=*,mark size=1.8pt,sea,mark options={draw=sea}] table[x expr=\thisrow{x}+0.12,y=g] {data/launch_fixed.dat};
+\addlegendentry{fixed multiplier}
+\addplot[gry,line width=0.5pt,forget plot] coordinates {(-0.5,0) (4.5,0)};
+\end{axis}
+\begin{axis}[paper, at={(a.south west)}, anchor=north west, yshift=-1.55cm, scale only axis, width=\columnwidth-1.9cm, height=3.0cm,
+  xbar, bar width=6pt, xmin=0, xmax=30, ymin=-0.6, ymax=6.6, ytick={6,5,4,3,2,1,0},
+  yticklabels from table={data/launch_intl.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  xlabel={Tail loss reduction vs own expanding history (\%)}, xmajorgrids,
+  title={(b) First two years of each non-U.S. and crypto market}]
+\addplot[fill=sea!80,draw=none,mark=none,bar shift=0pt,restrict y to domain=1.5:6.5] table[x=g,y=y] {data/launch_intl.dat};
+\addplot[fill=copper!80,draw=none,mark=none,bar shift=0pt,restrict y to domain=-0.5:1.5] table[x=g,y=y] {data/launch_intl.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Borrowing beats short history.} (a) Tail (90th and 95th percentile) pinball-loss reduction relative to a market's own $k$ months; mean over nine ETFs, joint 95\% block-bootstrap intervals. (b) Fixed multiplier against each market's own expanding history over its first 24 months.}
+\label{fig:launch}
+\end{figure}
+
+\subsection{Against more elaborate rules}
+On 2017--2025, nothing beat the fixed limit (Table~\ref{tab:rules} in the appendix):
+\begin{itemize}
+\item Against a rolling 60-month pool of other markets, the fixed multiplier was 1.4\% [0.1, 5.3] better.
+\item Generalized Pareto tails were slightly worse than the pool.
+\item Regime-conditioned pools, five years of local data, a tuned shrinkage blend, and quantile regressions with HAR terms \citep{corsi,kb} were no better.
+\end{itemize}
+With expected shortfall included, the fixed (VaR, ES) pair scored best on the FZ0 loss \citep{fz,pzc}. It beat the pool by 0.37 [0.14, 0.71] and twelve months of local data by 0.74 [0.15, 1.56].
+
+\section{Why would the tail be shared?}\label{sec:why}
+Three explanations are compatible with the evidence. They make different predictions.
+
+\begin{hypo}{The Rough Volatility Hypothesis}
+\itshape The multiplier is what volatility with rough, long-memory dynamics and occasional upward jumps produces, once its dispersion and persistence match the data.
+\end{hypo}
+
+We calibrated each model to two moments of the pooled data only: the standard deviation of $\log R$ (0.819) and its 21-session autocorrelation (0.608). Implied variance is the model's own forecast of $R$ times a constant premium matching the median of $Y$ (0.674). Figure~\ref{fig:models} shows the results:
+\begin{itemize}
+\item Heston \citep{heston} and a log-normal model give 1.52 and 1.53, outside the data's interval.
+\item A rough log-volatility model with Hurst index 0.1 \citep{gjr,bfg} gives 1.69.
+\item Adding about four upward variance jumps a year gives 1.82 at the 95th percentile and 1.44 at the 90th. The data give 1.83 and 1.39.
+\item Self-exciting jumps \citep{hawkes} did not help (1.64).
+\end{itemize}
+The jump parameters were chosen by hand, so this is a calibration, not an estimate.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[paper, scale only axis, width=\columnwidth-3.0cm, height=3.0cm, xmin=1.35, xmax=2.25, ymin=-0.6, ymax=4.8,
+  ytick={0,...,4}, yticklabels from table={data/models.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  xlabel={Model-implied 95th percentile of $Y$}, xmajorgrids, clip=false]
+\fill[sea,opacity=0.12] (axis cs:\EmpLo,-0.6) rectangle (axis cs:\EmpHi,4.8);
+\draw[sea,line width=1pt] (axis cs:\EmpQ,-0.6) -- (axis cs:\EmpQ,4.8) node[above,font=\scriptsize,text=sea] {data, 1.83};
+\addplot[only marks,mark=*,mark size=2.2pt,navy,mark options={draw=navy},nodes near coords,point meta=explicit symbolic,
+  every node near coord/.style={font=\scriptsize,text=gry,anchor=east,xshift=-4pt}] table[x=q95,y=y,meta=txt] {data/models.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Which dynamics give 1.8?} Models calibrated to the dispersion and persistence of $\log R$ only. Band: 95\% interval of the pooled empirical 95th percentile (ten U.S. series, 2005--2025). Jump parameters are illustrative.}
+\label{fig:models}
+\end{figure}
+
+\begin{hypo}{The Scale Invariance Hypothesis}
+\itshape Relative to implied variance, the tail does not depend on whether volatility is currently high or low.
+\end{hypo}
+
+Log-normal and rough models are scale invariant and predict a flat tail across volatility states. Heston does not: its volatility of variance scales with $\sqrt v$, so it predicts a heavier tail in calm states. In sample, the data pointed the other way, towards a heavier tail when implied variance was high relative to its past year. Out of sample, that pattern did not replicate: separate limits by state improved tail loss by only 0.4\% [$-0.3$, $+1.2$]. The evidence favours scale invariance over Heston, though coverage does fall to 92.6\% in the high-volatility state.
+
+\begin{hypo}{The Common Shock Hypothesis}
+\itshape Markets share the tail because they share the same crashes: 2008, 2020 and 2022 hit them all at once.
+\end{hypo}
+
+This deflationary reading cannot be dismissed. It predicts that the multiplier should fail where shocks are not shared. Crypto, whose large moves are partly its own, is the one place where the rule broke (Section~\ref{sec:limits}). It also predicts a thinner tail in a long sample without global crashes, and the S\&P~500 in 1990--2004 was indeed covered too often (98.5\%). The two readings are not exclusive: rough dynamics may set the shape, and shared shocks its realization.
+
+\section{What the hypothesis implies}\label{sec:implications}
+\begin{itemize}
+\item \textbf{One number for limits.} A desk can set a 95\% one-month limit at about $1.8\,Q_t$ without estimating anything. The frozen expected shortfall implies that a month beyond the limit costs on average 2.2 times the strike.
+\item \textbf{New markets get a usable limit on day one.} Positions sized from twelve months of their own data breached a 95\% risk budget in 7.4\% of months, and in some months were about sixteen times larger than the pooled rule allows.
+\item \textbf{Margins for new volatility products.} An exchange listing options on a new underlying can start from the shared multiplier rather than a short, noisy local estimate.
+\item \textbf{A target for models.} A volatility model that does not produce a 95th percentile of $Y$ near 1.8 misses a robust feature of the data, as plain Heston does.
+\end{itemize}
+
+\section{Counterexamples and limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{The 90\% multiple drifts across decades.} It covered only 83.9\% in 2026 and 95.8\% for the S\&P~500 in 1990--2004; both reject.
+\item \textbf{Borrowing does not always win.} In 2026 each U.S. series' own twelve months beat the fixed limit by 11.2\% [2.0, 18.5].
+\item \textbf{Crypto falls outside the rule.} Ether exceeded the 95\% limit in 13\% of months ($p=0.01$). The 90\% limit covered only 83\% of bitcoin and 78\% of ether outcomes.
+\item \textbf{Severity was underestimated in 2020.} Realized $Y$ beyond the limit averaged 1.52 times the frozen expected shortfall in 2017--2025. Origins from 15~January to 31~March 2020 carry 60\% of the excess.
+\item \textbf{Evidence is not independent.} The markets share shocks, U.S. ETF volatility indices only approximate variance-swap strikes \citep{ddkz}, and several price series come from Yahoo Finance.
+\end{itemize}
+
+\section{Conclusion}
+Across asset classes, countries, decades and newly opened markets, one multiple of implied variance, about 1.8, bounds next month's realized variance nineteen months in twenty. It is simpler than and as accurate as every adaptive alternative we tested, and it is what rough volatility with occasional jumps predicts. Whether the multiplier reflects the shape of volatility itself or the shocks markets happen to share is the open question this hypothesis poses.
+
+\section*{Data, code and disclosures}
+\raggedright
+Code, pre-registrations, run manifests (seeds, hashes, environments) and processed outputs are in \texttt{research/short\_history\_pooling}. All figures are drawn in \LaTeX{} (TikZ/pgfplots) from tables written by \texttt{paper/multiplier/make\_data.py}. Vendor data are not redistributed. The authors used Claude (Anthropic) to assist with code, data collection, statistical checks, figures and drafting. Working draft.
+
+\justifying
+\begin{thebibliography}{99}\setlength\itemsep{0pt}\footnotesize
+\bibitem[Bayer et~al.(2016)]{bfg} Bayer, C., Friz, P., and Gatheral, J. Pricing under rough volatility. \emph{Quantitative Finance}, 16(6):887--904, 2016.
+\bibitem[Bekaert and Hoerova(2014)]{bh} Bekaert, G. and Hoerova, M. The VIX, the variance premium and stock market volatility. \emph{Journal of Econometrics}, 183:181--192, 2014.
+\bibitem[Bollerslev et~al.(2018)]{bhhp} Bollerslev, T., Hood, B., Huss, J., and Pedersen, L.~H. Risk everywhere: Modeling and managing volatility. \emph{Review of Financial Studies}, 31(7):2729--2773, 2018.
+\bibitem[Bollerslev et~al.(2009)]{btz} Bollerslev, T., Tauchen, G., and Zhou, H. Expected stock returns and variance risk premia. \emph{Review of Financial Studies}, 22:4463--4492, 2009.
+\bibitem[Carr and Wu(2009)]{carrwu} Carr, P. and Wu, L. Variance risk premiums. \emph{Review of Financial Studies}, 22:1311--1341, 2009.
+\bibitem[Cboe(n.d.)]{cboe} Cboe Global Markets. Cboe Volatility Index (VIX) methodology. White paper.
+\bibitem[Christoffersen(1998)]{christoffersen} Christoffersen, P. Evaluating interval forecasts. \emph{International Economic Review}, 39(4):841--862, 1998.
+\bibitem[Corsi(2009)]{corsi} Corsi, F. A simple approximate long-memory model of realized volatility. \emph{Journal of Financial Econometrics}, 7(2):174--196, 2009.
+\bibitem[Dashti~Moghaddam et~al.(2019)]{dms} Dashti Moghaddam, M., Liu, Z., and Serota, R.~A. Distributions of historic market data: Implied and realized volatility. \emph{Applied Economics and Finance}, 6(5):104--130, 2019.
+\bibitem[Demeterfi et~al.(1999)]{ddkz} Demeterfi, K., Derman, E., Kamal, M., and Zou, J. A guide to volatility and variance swaps. \emph{Journal of Derivatives}, 6(4):9--32, 1999.
+\bibitem[Fissler and Ziegel(2016)]{fz} Fissler, T. and Ziegel, J.~F. Higher order elicitability and Osband's principle. \emph{Annals of Statistics}, 44(4):1680--1707, 2016.
+\bibitem[Gatheral et~al.(2018)]{gjr} Gatheral, J., Jaisson, T., and Rosenbaum, M. Volatility is rough. \emph{Quantitative Finance}, 18(6):933--949, 2018.
+\bibitem[Hawkes(1971)]{hawkes} Hawkes, A.~G. Spectra of some self-exciting and mutually exciting point processes. \emph{Biometrika}, 58(1):83--90, 1971.
+\bibitem[Heston(1993)]{heston} Heston, S.~L. A closed-form solution for options with stochastic volatility with applications to bond and currency options. \emph{Review of Financial Studies}, 6(2):327--343, 1993.
+\bibitem[Heston and Todorov(2024)]{ht} Heston, S.~L. and Todorov, K. Exploring the variance risk premium across assets. Working paper, AEA annual meeting, 2024.
+\bibitem[Koenker and Bassett(1978)]{kb} Koenker, R. and Bassett, G. Regression quantiles. \emph{Econometrica}, 46(1):33--50, 1978.
+\bibitem[Kupiec(1995)]{kupiec} Kupiec, P.~H. Techniques for verifying the accuracy of risk measurement models. \emph{Journal of Derivatives}, 3(2):73--84, 1995.
+\bibitem[Mirchev and Slavov(2026)]{ewz} Mirchev, V. and Slavov, A. Transferring an S\&P~500 variance calibration to EWZ. Working paper, 2026.
+\bibitem[Patton et~al.(2019)]{pzc} Patton, A.~J., Ziegel, J.~F., and Chen, R. Dynamic semiparametric models for expected shortfall (and value-at-risk). \emph{Journal of Econometrics}, 211(2):388--413, 2019.
+\bibitem[Politis and Romano(1992)]{pr} Politis, D.~N. and Romano, J.~P. A circular block-resampling procedure for stationary data. In \emph{Exploring the Limits of Bootstrap}, pp.~263--270. Wiley, 1992.
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendix
+\section{Methods}\label{app:methods}
+\paragraph{Data.} Table~\ref{tab:data} lists the series. U.S. data are Cboe index closes and unadjusted ETF closes, built with the function used in the companion EWZ study \citep{ewz}. VSTOXX and VDAX-NEW come from STOXX, Nikkei VI from Nikkei, India VIX and the S\&P/ASX~200 VIX from Yahoo Finance, and crypto DVOL from Deribit. Underlying closes come from Yahoo Finance. For origin $t$, $R_t=\frac{365}{30}\sum r_d^2$ over daily log returns in $(t,t+30]$ calendar days, and a forecast at $t$ uses only origins $s$ with $s+30<t$.
+
+\begin{table}[h]\centering\small
+\caption{Series. U.S. ETFs and the S\&P~500 form the estimation sample (to November 2016) and the main test (2017--2025); all other rows are holdouts. U.S. ETF volatility indices are Cboe's.}\label{tab:data}
 \begin{tabular}{llrl}\toprule
 Group & Series (volatility index / underlying) & Origins & Period\\\midrule
 U.S. estimation and test & S\&P~500 (VIX / SPX) & 5,499 & 2005--2026\\
@@ -84,56 +323,21 @@ Non-U.S. equity & VSTOXX / EURO STOXX 50 & 4,904 & 2007--2026\\
 Crypto & DVOL / BTC, ETH & 2,059 each & 2021--2026\\\bottomrule
 \end{tabular}\end{table}
 
-\paragraph{Rules.} FIXED sets the $q$-limit at $c_q Q_t$, with $c_q$ the pooled empirical quantile of $Y$ over the S\&P~500 and nine ETFs, origins up to 30~November 2016. Its frozen values are $c_{0.90}=1.371$ and $c_{0.95}=1.785$. We compare it with:
-\begin{itemize}\setlength\itemsep{1pt}
-\item LOCAL($L$): the market's own empirical quantile over $L$ months.
-\item POOL: the rolling 60-month empirical quantile pooled over the other markets.
-\item A shrinkage blend of LOCAL and POOL, with its weight tuned before 2017.
-\item Generalized Pareto (EVT) tails fitted locally or to the pool.
-\item A pool conditioned on whether implied variance is high relative to its past year.
-\item Quantile regressions of $\log R$ on $\log Q$ and HAR-type realized-variance terms \cite{corsi,kb}.
-\end{itemize}
-
-\paragraph{Evaluation.}
-\begin{itemize}\setlength\itemsep{1pt}
+\paragraph{Rules and evaluation.}
+\begin{itemize}
+\item \textbf{Rules compared:} LOCAL($L$), the market's own empirical quantile over $L$ months; POOL, the rolling 60-month quantile pooled over the other markets; a shrinkage blend tuned before 2017; generalized Pareto tails; a pool conditioned on the volatility state; and quantile regressions with HAR terms.
 \item \textbf{Accuracy:} pinball loss.
-\item \textbf{Coverage:} the Kupiec unconditional test \cite{kupiec} and the Christoffersen independence test \cite{christoffersen}, on nonoverlapping 30-day windows.
-\item \textbf{Joint value-at-risk and expected shortfall:} the FZ0 score \cite{fz,pzc}.
-\item \textbf{Uncertainty:} a circular block bootstrap \cite{pr} with 126-session blocks on the shared calendar, so that cross-market dependence carries into joint statistics. Holdouts shorter than two years use 63-session blocks.
+\item \textbf{Coverage:} Kupiec \citep{kupiec} and Christoffersen \citep{christoffersen} tests on nonoverlapping 30-day windows.
+\item \textbf{Joint VaR and expected shortfall:} the FZ0 score.
+\item \textbf{Uncertainty:} a circular block bootstrap \citep{pr} with 126-session blocks on the shared calendar, so cross-market dependence carries into joint statistics; 63-session blocks for holdouts shorter than two years.
+\item \textbf{Model check:} Heston, log-normal OU and rough log-volatility (Hurst 0.1) models calibrated to the standard deviation and 21-session autocorrelation of $\log R$, with a constant premium matching the median of $Y$; variance jumps added to the rough model. Settings are in PREREG9 and PREREG10.
+\item \textbf{Figure~\ref{fig:q95}:} descriptive quantiles over all origins, 1,999 block-bootstrap draws, seed 20261231, from \texttt{make\_data.py}. It is the only figure computed for this draft rather than taken from a pre-registered run.
 \end{itemize}
 
-\section{Results}\label{sec:results}
-\subsection{Short local history is a poor basis for a tail limit}
-We treat each U.S. ETF as if it had launched on sixteen dates between 2017 and 2024 with $k$ months of history, and score the following year. Figure~\ref{fig:launch}A shows the result. With three to twelve months of history, both the pool and the fixed multiplier beat the market's own history in all nine ETFs. The fixed multiplier lowers tail pinball loss by 16.8\% [7.3, 36.5] at three months, 17.2\% [3.7, 44.3] at six and 11.8\% [2.8, 32.5] at twelve. The advantage falls to 3.3\% [1.5, 8.4] at three years.
-
-The cost of short history shows up directly in money. We size a short variance swap so that its 95\% value-at-risk equals one unit of risk budget, and measure over 2017--2025:
-\begin{itemize}\setlength\itemsep{1pt}
-\item One year of local data breached the budget in 7.4\% of months, against a 5\% target.
-\item Its limits fell below $1.05\,Q_t$ in 8.3\% of windows. In those windows positions were about sixteen times the size the pooled rule gives.
-\item The fixed multiplier breached in 4.1\% of months.
-\end{itemize}
-
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/launch.pdf}
-\caption{Borrowing against short local history. A: tail (90th and 95th percentile) pinball-loss reduction relative to the market's own $k$ months, mean over nine U.S.-listed ETFs, launches every six months 2017--2024, joint 95\% block-bootstrap intervals. B: the same comparison for each non-U.S. and crypto market in its first two years, against its own expanding history.}
-\label{fig:launch}\end{figure}
-
-\subsection{A fixed multiplier is as good as any adaptive rule tested}
-Table~\ref{tab:rules} compares tail forecasts with the rolling pool on 2017--2025. Several rules do not improve on the pool:
-\begin{itemize}\setlength\itemsep{1pt}
-\item fitting a generalized Pareto tail;
-\item conditioning on the volatility regime;
-\item using five years of local data;
-\item a blend whose weight was tuned on pre-2017 data, which tied the pool ($-0.1\%$ [$-2.0$, $+1.0$]).
-\end{itemize}
-Regressions do not improve on the simple ratio either. With five years of history, a quantile regression on implied variance and recent realized variance was worse than the simple ratio quantile at the 95th percentile in all nine ETFs, significantly in four.
-
-A fixed multiplier learned before 2017 was slightly better than the pool, by 1.4\% [0.1, 5.3]. Multipliers learned on 2005--2010 and on 2011--2016 separately were each within 1.4\% of the pool on 2017--2025, with intervals including zero. The pool lags around regime changes: scored backward on 2006--2010, the constant learned on 2011--2016 beat it by 12.3\% [7.0, 18.1].
-
-\begin{table}[htbp]\centering
-\caption{Tail forecasts against the rolling 60-month pool, 2017--2025. Mean over nine ETFs of $1-\text{loss}/\text{loss}_{\text{POOL}}$ at the 90th and 95th percentiles; positive is better than the pool. Joint 95\% intervals in brackets.}\label{tab:rules}
-\small
+\begin{table}[h]\centering\small
+\caption{Tail forecasts against the rolling 60-month pool, 2017--2025: mean over nine ETFs of $1-\text{loss}/\text{loss}_{\text{POOL}}$; positive is better. Joint 95\% intervals.}\label{tab:rules}
 \begin{tabular}{lrr}\toprule
-Rule & Tails (90th and 95th) & 95th only\\\midrule
+Rule & 90th and 95th & 95th only\\\midrule
 Fixed multiplier learned to 2016 & $+1.4\%$ [$+0.1$, $+5.3$] & $+2.1\%$ [$+0.3$, $+7.2$]\\
 EVT tail on the pool & $-0.5\%$ [$-1.9$, $-0.1$] & $-0.9\%$ [$-3.6$, $-0.1$]\\
 Regime-conditioned pool & $-0.7\%$ [$-3.3$, $+0.4$] & $-1.0\%$ [$-5.0$, $+0.4$]\\
@@ -142,88 +346,10 @@ EVT tail on own five years & $-1.3\%$ [$-5.1$, $+0.0$] & $-2.0\%$ [$-7.1$, $-0.4
 Own twelve months & $-15.1\%$ [$-73.8$, $-1.5$] & $-23.3\%$ [$-117$, $-3.2$]\\\bottomrule
 \end{tabular}\end{table}
 
-\subsection{The frozen limit out of sample in time, in a new market and abroad}
-Figure~\ref{fig:coverage} applies the frozen multiplier, unchanged, to every sample:
-\begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{U.S. ETFs, 2017--2025:} per-series coverage of the 95\% limit was 92.7--97.3\%.
-\item \textbf{Ten U.S. series in 2026:} 92.6\%.
-\item \textbf{SMH,} whose volatility index began in September 2025: 91.4\%, against 78.7\% for its own expanding history.
-\item \textbf{S\&P~500 in 1990--2004:} 98.5\%, conservative and close to rejection (Kupiec $p=0.056$).
-\item \textbf{Five non-U.S. equity markets:} no Kupiec rejection, and a pooled exceedance rate of 5.2\% over 997 nonoverlapping months ($p=0.76$). Each market's own 95th percentile, between 1.70 and 2.13, has a bootstrap interval containing 1.785.
-\item \textbf{New markets abroad:} in every non-U.S. market's first two years, the fixed limit beat the market's own expanding history (Figure~\ref{fig:launch}B).
-\end{itemize}
-
-\begin{figure}[htbp]\centering\includegraphics[width=.86\linewidth]{figures/coverage.pdf}
-\caption{Coverage of one frozen 95\% limit, $1.785\,Q_t$, learned on U.S. data through November 2016 and never re-estimated. Points are daily coverage rates. Lines are Wilson 95\% intervals using one independent month per 30 days (approximately 21 sessions for U.S. series).}
-\label{fig:coverage}\end{figure}
-
-\subsection{The same multiplier across asset classes}
-Estimated separately to 2016, the 95\% multiple is:
-\begin{itemize}\setlength\itemsep{1pt}
-\item 1.85 for equities (S\&P~500, EWZ, EEM, EFA, FXI);
-\item 1.83 for commodities (GLD, SLV, USO, GDX);
-\item 1.74 for Treasuries (TLT).
-\end{itemize}
-No pairwise difference is significant, though the intervals are wide (for example equities minus Treasuries $+0.11$ [$-0.26$, $+0.70$]). Using another class's multiple changed 2017--2025 tail loss by at most 1.0\%, never significantly. With ten series and one Treasury fund the test has little power: the classes cannot be distinguished, which is weaker than showing they are equal.
-
-\subsection{Severity beyond the limit}
-For short-volatility risk the size of losses beyond the limit matters as much as their frequency. The fixed rule's pair (VaR 1.82, expected shortfall 3.20 times implied variance, both learned to 2016) scores better on FZ0 than every rolling alternative:
-\begin{itemize}\setlength\itemsep{1pt}
-\item the pool, by 0.37 [0.14, 0.71];
-\item own twelve months, by 0.74 [0.15, 1.56];
-\item own five years, by 0.45 [0.19, 0.84].
-\end{itemize}
-In money terms, the fixed rule expects a month beyond the 95\% limit to cost 2.2 times the strike. All rules, however, underestimated severity in 2017--2025: realized $Y$ beyond the limit averaged 1.52 times the fixed shortfall forecast. Origins from 15 January to 31 March 2020 account for 60\% of the excess; without them the realized mean is 2.74, below the forecast. In the four long non-U.S. equity series, realized severity was 1.06--1.16 times the frozen forecast.
-
-\section{Why about 1.8? A model check}\label{sec:mechanism}
-Which volatility dynamics produce this tail? We calibrate four models to two moments of the pooled data:
-\begin{itemize}\setlength\itemsep{1pt}
-\item Heston \cite{heston};
-\item a log-normal Ornstein--Uhlenbeck model;
-\item a rough log-volatility model with Hurst index 0.1 \cite{gjr,bfg};
-\item the rough model plus upward jumps in log variance, either Poisson or self-exciting \cite{hawkes}.
-\end{itemize}
-The two moments are the standard deviation of $\log R$ (0.819) and its autocorrelation at 21 sessions (0.608). Implied variance is the model's own physical expectation of $R$ scaled by a constant premium, set so that the median of $Y$ equals the data's 0.674. The tail is then a prediction, not a fit.
-
-Figure~\ref{fig:models} shows the results:
-\begin{itemize}\setlength\itemsep{1pt}
-\item Heston and the log-normal model give 95th percentiles of 1.52 and 1.53, outside the data's interval [1.61, 2.19].
-\item The rough model gives 1.69.
-\item Adding occasional variance jumps gives 1.82 at the 95th percentile and 1.44 at the 90th, against 1.83 and 1.39 in the data. The jumps occur about four times a year, multiply variance by about 1.4 for the median jump, and halve in ten sessions.
-\item Making the jumps self-exciting did not help (1.64).
-\end{itemize}
-Heston also predicts that the tail of $Y$ is heavier when volatility is low, because its volatility of variance scales with $\sqrt{v}$. The scale-invariant models predict a tail that does not depend on the volatility state. Out of sample, conditioning on the state did not improve forecasts (+0.4\% [$-0.3$, $+1.2$]). This is consistent with a constant multiplier. With dynamics calibrated to the data, Heston's standard $\lambda v$ risk premium could not produce a median ratio below 0.742.
-
-These are calibration exercises on hand-chosen jump parameters, not estimates. They show that the empirical multiplier is what a rough-volatility world with occasional spikes would produce. They do not show that it must be.
-
-\begin{figure}[htbp]\centering\includegraphics[width=.8\linewidth]{figures/models.pdf}
-\caption{95th percentile of $Y=R/Q$ implied by volatility models calibrated to the standard deviation and 21-session autocorrelation of $\log R$, with a constant premium matching the median of $Y$. The shaded band is the 95\% interval of the pooled empirical quantile (ten U.S. series, 2005--2025). Jump parameters are illustrative.}
-\label{fig:models}\end{figure}
-
-\section{Limits of the rule}\label{sec:limits}
-Five results bound the claim.
-\begin{enumerate}\setlength\itemsep{1pt}
-\item \textbf{The 90\% multiple drifts across decades.} It covered only 83.9\% in 2026 and 95.8\% for the S\&P~500 in 1990--2004; both reject. The S\&P~500's tail-to-median spread was widest in 2017--2025.
-\item \textbf{Borrowing does not always win.} In 2026 each U.S. series' own twelve months beat the fixed limit by 11.2\% [2.0, 18.5].
-\item \textbf{Coverage depends on the volatility state.} It falls to 92.6\% when implied variance is high relative to its past year, and rises to 96.9\% when it is low. The apparent extra tail in stressed states was not significant out of sample.
-\item \textbf{The rule is a limit, not a survival bound.} In the March~2020 crash, positions sized to the 95\% limit lost several budgets; users need stress tests on top of it.
-\item \textbf{Crypto falls outside the rule.} Ether exceeded the 95\% limit in 13\% of months (Kupiec $p=0.01$), and the 90\% limit covered only 83\% of bitcoin and 78\% of ether outcomes.
-\end{enumerate}
-The markets share shock episodes (2008, 2020, 2022), so they are not independent confirmations. The ETF volatility indices only approximate traded variance-swap strikes \cite{ddkz}.
-
-\section{Conclusion}
-A desk, fund or clearing house that needs a one-month 95\% limit on realized variance can use about 1.8 times current implied variance. The evidence covers equities, commodities, Treasuries, five non-U.S. equity markets, thirty-five years of S\&P~500 data and a newly launched index. This is especially useful when a market's own history is short, where local estimates are unreliable and breach budgets too often. The rule should be paired with a stress add-on for severity, and it should not be applied to crypto volatility indices or at the 90\% level without local evidence.
-
-\section*{Data, code and disclosures}
-Code, pre-registrations, run manifests (seeds, hashes, environments) and processed outputs are in \texttt{research/short\_history\_pooling} of the project repository. Vendor data are not redistributed; download scripts and file hashes are provided. The authors used Claude (Anthropic) to assist with code, data collection, statistical checks, figures and drafting. This manuscript is a working draft.
-
-\appendix
-\clearpage
 \section{Research log}\label{app:log}
-\begin{center}
-\captionof{table}{Pre-registered tests in order. Each design was written before its statistics were computed. Deviations are recorded in the corresponding PREREG file.}
-\footnotesize
-\begin{tabular}{@{}p{1.6cm}p{6.6cm}p{6.4cm}@{}}\toprule
+\noindent\begin{minipage}{\textwidth}\centering\small
+\captionof{table}{Pre-registered tests in order. Each design was written before its statistics were computed; deviations are recorded in the corresponding PREREG file.}
+\begin{tabular}{@{}p{1.7cm}p{8.2cm}p{6.6cm}@{}}\toprule
 Test & Question & Pre-registered verdict\\\midrule
 Pilots 1--2 & Does pooling beat short local history in the tail? & Pass (4/6; 6/9 ETFs)\\
 3--4 & Is the S\&P~500 tail shape the same as the ETFs'? & Inconclusive (both)\\
@@ -238,29 +364,6 @@ Pilots 1--2 & Does pooling beat short local history in the tail? & Pass (4/6; 6/
 13 & Expected shortfall & Pass; severity underestimated in 2020\\
 14 & Same multiplier across asset classes? & Not distinguishable (low power)\\
 15 & Non-U.S. equity markets and crypto & Equity general; crypto not\\\bottomrule
-\end{tabular}\end{center}
-\FloatBarrier
-
-\begin{thebibliography}{99}\setlength\itemsep{1pt}\small
-\bibitem{bh} Bekaert, G., and M. Hoerova (2014). The VIX, the variance premium and stock market volatility. \emph{Journal of Econometrics} 183, 181--192.
-\bibitem{bfg} Bayer, C., P. Friz, and J. Gatheral (2016). Pricing under rough volatility. \emph{Quantitative Finance} 16(6), 887--904.
-\bibitem{bhhp} Bollerslev, T., B. Hood, J. Huss, and L.~H. Pedersen (2018). Risk everywhere: Modeling and managing volatility. \emph{Review of Financial Studies} 31(7), 2729--2773.
-\bibitem{btz} Bollerslev, T., G. Tauchen, and H. Zhou (2009). Expected stock returns and variance risk premia. \emph{Review of Financial Studies} 22, 4463--4492.
-\bibitem{carrwu} Carr, P., and L. Wu (2009). Variance risk premiums. \emph{Review of Financial Studies} 22, 1311--1341.
-\bibitem{cboe} Cboe Global Markets. Cboe Volatility Index (VIX) methodology. White paper.
-\bibitem{christoffersen} Christoffersen, P. (1998). Evaluating interval forecasts. \emph{International Economic Review} 39(4), 841--862.
-\bibitem{corsi} Corsi, F. (2009). A simple approximate long-memory model of realized volatility. \emph{Journal of Financial Econometrics} 7(2), 174--196.
-\bibitem{dms} Dashti Moghaddam, M., Z. Liu, and R.~A. Serota (2019). Distributions of historic market data: Implied and realized volatility. \emph{Applied Economics and Finance} 6(5), 104--130.
-\bibitem{ddkz} Demeterfi, K., E. Derman, M. Kamal, and J. Zou (1999). A guide to volatility and variance swaps. \emph{Journal of Derivatives} 6(4), 9--32.
-\bibitem{fz} Fissler, T., and J.~F. Ziegel (2016). Higher order elicitability and Osband's principle. \emph{Annals of Statistics} 44(4), 1680--1707.
-\bibitem{gjr} Gatheral, J., T. Jaisson, and M. Rosenbaum (2018). Volatility is rough. \emph{Quantitative Finance} 18(6), 933--949.
-\bibitem{hawkes} Hawkes, A.~G. (1971). Spectra of some self-exciting and mutually exciting point processes. \emph{Biometrika} 58(1), 83--90.
-\bibitem{heston} Heston, S.~L. (1993). A closed-form solution for options with stochastic volatility with applications to bond and currency options. \emph{Review of Financial Studies} 6(2), 327--343.
-\bibitem{ht} Heston, S.~L., and K. Todorov (2024). Exploring the variance risk premium across assets. Working paper, American Economic Association annual meeting.
-\bibitem{kb} Koenker, R., and G. Bassett (1978). Regression quantiles. \emph{Econometrica} 46(1), 33--50.
-\bibitem{kupiec} Kupiec, P.~H. (1995). Techniques for verifying the accuracy of risk measurement models. \emph{Journal of Derivatives} 3(2), 73--84.
-\bibitem{ewz} Mirchev, V., and A. Slavov (2026). Transferring an S\&P~500 variance calibration to EWZ. Working paper.
-\bibitem{pzc} Patton, A.~J., J.~F. Ziegel, and R. Chen (2019). Dynamic semiparametric models for expected shortfall (and value-at-risk). \emph{Journal of Econometrics} 211(2), 388--413.
-\bibitem{pr} Politis, D.~N., and J.~P. Romano (1992). A circular block-resampling procedure for stationary data. In \emph{Exploring the Limits of Bootstrap}, 263--270. Wiley.
-\end{thebibliography}
+\end{tabular}
+\end{minipage}
 \end{document}
