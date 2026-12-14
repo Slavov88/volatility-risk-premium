@@ -1,0 +1,72 @@
+{
+ "command": "python.exe research/short_history_pooling/stability8.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-14T15:28:20.962247+00:00",
+ "seed": 20261223,
+ "draws": 1999,
+ "block": 126,
+ "min_obs": 20,
+ "taus": [
+  0.5,
+  0.9,
+  0.95
+ ],
+ "pool_months": 60,
+ "train": {
+  "CONST_A": [
+   "2005-01-01",
+   "2010-11-30"
+  ],
+  "CONST_B": [
+   "2011-01-01",
+   "2016-11-30"
+  ],
+  "CONST_AB": [
+   "2005-01-01",
+   "2016-11-30"
+  ]
+ },
+ "periods": {
+  "P0": [
+   "2006-01-01",
+   "2010-12-31"
+  ],
+  "P1": [
+   "2011-01-01",
+   "2016-12-31"
+  ],
+  "P2": [
+   "2017-01-01",
+   "2025-12-31"
+  ]
+ },
+ "p0_targets": [
+  "TLT",
+  "EFA",
+  "GLD",
+  "USO"
+ ],
+ "targets": [
+  "EWZ",
+  "EEM",
+  "EFA",
+  "FXI",
+  "GDX",
+  "GLD",
+  "USO",
+  "SLV",
+  "TLT"
+ ],
+ "weighting_note": "bootstrap constants use an inverted empirical CDF with integer block-bootstrap date counts as weights; point constants use numpy linear interpolation",
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "prereg8_sha256": "7807c1d5776bf7f6cf4f37b1be7c5dd9188f79e6e6cb4662ec5b8e0a410e8954",
+ "script_sha256": "12193e0732fa102d5a747bd79579c0579e32dd32c7718b901a78862343d293e9",
+ "pilot_sha256": "b06a8ad66f52c9b78051d77043f8154966a9e2694c32e875fa05d431b659dfed",
+ "pilot2_sha256": "b0e3895d0da1863a3c5a38aa249548bf16be75e40039ba5e4fd59adf0c61f400"
+}

@@ -1,0 +1,11 @@
+{
+ "markets_passing": [
+  "EWZ",
+  "dow",
+  "nasdaq",
+  "russell"
+ ],
+ "n_passing": 4,
+ "required": 3,
+ "survives": true
+}

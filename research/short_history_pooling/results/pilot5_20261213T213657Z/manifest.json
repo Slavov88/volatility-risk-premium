@@ -1,0 +1,114 @@
+{
+ "command": "python.exe research/short_history_pooling/pilot5.py --workers 1",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-13T22:22:55.303878+00:00",
+ "seed": 20261220,
+ "draws": 1999,
+ "block": 126,
+ "thin": 5,
+ "min_rows": 60,
+ "models": {
+  "QRIV": [
+   "logQ"
+  ],
+  "HAR": [
+   "logRVw",
+   "logRVm"
+  ],
+  "HARIV": [
+   "logQ",
+   "logRVw",
+   "logRVm"
+  ]
+ },
+ "taus": [
+  0.5,
+  0.9,
+  0.95
+ ],
+ "dates_used": {
+  "EWZ 2017-2025": [
+   2258,
+   2258
+  ],
+  "EWZ 2026": [
+   216,
+   216
+  ],
+  "EEM 2017-2025": [
+   2258,
+   2258
+  ],
+  "EEM 2026": [
+   216,
+   216
+  ],
+  "EFA 2017-2025": [
+   2258,
+   2258
+  ],
+  "EFA 2026": [
+   216,
+   216
+  ],
+  "FXI 2017-2025": [
+   1284,
+   1359
+  ],
+  "FXI 2026": [
+   196,
+   216
+  ],
+  "GDX 2017-2025": [
+   1284,
+   1359
+  ],
+  "GDX 2026": [
+   196,
+   216
+  ],
+  "GLD 2017-2025": [
+   2258,
+   2258
+  ],
+  "GLD 2026": [
+   216,
+   216
+  ],
+  "USO 2017-2025": [
+   2258,
+   2258
+  ],
+  "USO 2026": [
+   216,
+   216
+  ],
+  "SLV 2017-2025": [
+   1348,
+   1443
+  ],
+  "SLV 2026": [
+   216,
+   216
+  ],
+  "TLT 2017-2025": [
+   2258,
+   2258
+  ],
+  "TLT 2026": [
+   216,
+   216
+  ]
+ },
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "scipy": "1.15.3",
+ "features_sha256": "6e40a3659e6ffe8c8e7a6b33b9d5109bf0d6e52f9e7c0b18e8305950f6643ffc",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "prereg5_sha256": "8b2775a6ddea5f1a01bd713f26b8a5a503d361f000e80c5cf6721ecdcf2ac023",
+ "script_sha256": "1ee1574e9a5499b8ce5d3749de1db459ecd977de8cf7beafb18dbc29d27eeabb"
+}

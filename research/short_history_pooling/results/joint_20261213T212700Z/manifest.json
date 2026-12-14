@@ -1,0 +1,36 @@
+{
+ "command": "python.exe research/short_history_pooling/joint_tail.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-13T21:27:19.734088+00:00",
+ "seed": 20261219,
+ "draws": 1999,
+ "block": 126,
+ "taus": [
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "targets": [
+  "EWZ",
+  "EEM",
+  "EFA",
+  "FXI",
+  "GDX",
+  "GLD",
+  "USO",
+  "SLV",
+  "TLT"
+ ],
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "spx_csv_sha256": "c94f0f6930fdd84cc0d2de41231536186fd600753d8e70eb27422fcf74deba47",
+ "vix_csv_sha256": "78d57dbee431ece410b33312b85854152107f072e2ccf743a3a12abe3112eb06",
+ "prereg4_sha256": "cf1959aa9c5999b27010e467f94c991185558e3cfba32c8017f44d7ebca67152",
+ "script_sha256": "3045328d3b6e372a6c6cbc2339b6a36eb80ba62b34dfba50c47be1474052fff1"
+}

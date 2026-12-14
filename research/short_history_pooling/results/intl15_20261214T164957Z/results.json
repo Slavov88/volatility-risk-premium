@@ -1,0 +1,22 @@
+{
+ "equity": {
+  "rejections_95": 0,
+  "pooled_exceed_rate_95": 0.052156469408224715,
+  "n_windows": 997,
+  "pooled_kupiec_p_95": 0.756306926524518,
+  "pooled_exceed_rate_90": 0.10230692076228687,
+  "verdict": "GENERAL"
+ },
+ "crypto": {
+  "rejections_95": 1,
+  "pooled_exceed_rate_95": 0.08695652173913049,
+  "n_windows": 138,
+  "pooled_kupiec_p_95": 0.07003209839055519,
+  "pooled_exceed_rate_90": 0.2028985507246377,
+  "verdict": "NOT GENERAL"
+ },
+ "fixed": {
+  "0.9": 1.3708400829660639,
+  "0.95": 1.7847582164158555
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "command": "python.exe research/short_history_pooling/tune_n0.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-14T01:22:49.817366+00:00",
+ "seed": 20261221,
+ "draws": 1999,
+ "block": 126,
+ "min_obs": 20,
+ "taus": [
+  0.5,
+  0.9,
+  0.95
+ ],
+ "grid": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "6",
+  "12",
+  "24",
+  "48",
+  "96",
+  "192",
+  "inf"
+ ],
+ "tune_end": "2016-11-30",
+ "tune_L": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "min_tune": 252,
+ "borrow_months": 60,
+ "targets": [
+  "EWZ",
+  "EEM",
+  "EFA",
+  "FXI",
+  "GDX",
+  "GLD",
+  "USO",
+  "SLV",
+  "TLT"
+ ],
+ "tune_counts": {
+  "EWZ": {
+   "6": 1398,
+   "12": 1398,
+   "24": 1398,
+   "36": 1398
+  },
+  "EEM": {
+   "6": 1398,
+   "12": 1398,
+   "24": 1398,
+   "36": 1398
+  },
+  "EFA": {
+   "6": 2205,
+   "12": 2205,
+   "24": 2205,
+   "36": 2205
+  },
+  "FXI": {
+   "6": 1398,
+   "12": 1398,
+   "24": 1398,
+   "36": 1398
+  },
+  "GDX": {
+   "6": 1398,
+   "12": 1398,
+   "24": 1398,
+   "36": 1398
+  },
+  "GLD": {
+   "6": 1773,
+   "12": 1773,
+   "24": 1773,
+   "36": 1773
+  },
+  "USO": {
+   "6": 1773,
+   "12": 1773,
+   "24": 1773,
+   "36": 1773
+  },
+  "SLV": {
+   "6": 1398,
+   "12": 1398,
+   "24": 1398,
+   "36": 1398
+  },
+  "TLT": {
+   "6": 2951,
+   "12": 2951,
+   "24": 2951,
+   "36": 2951
+  }
+ },
+ "calendar_days": 2258,
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "prereg6_sha256": "774943ce268391a24cccf38f28994cbc6912cbf5a327c1ee361d6769fcd4a489",
+ "script_sha256": "acda34e45bbb07b1714eb2cbe5e95284374f3f9d001c24a618cbdb74a3e6e54e",
+ "pilot_sha256": "b06a8ad66f52c9b78051d77043f8154966a9e2694c32e875fa05d431b659dfed",
+ "pilot2_sha256": "b0e3895d0da1863a3c5a38aa249548bf16be75e40039ba5e4fd59adf0c61f400"
+}

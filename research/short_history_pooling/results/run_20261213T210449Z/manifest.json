@@ -1,0 +1,36 @@
+{
+ "command": "python.exe research/short_history_pooling/pilot.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-13T21:06:09.231099+00:00",
+ "seed": 20261213,
+ "draws": 1999,
+ "block": 126,
+ "n0": 12,
+ "min_obs": 20,
+ "taus": [
+  0.5,
+  0.9,
+  0.95
+ ],
+ "local_months": [
+  6,
+  12,
+  24,
+  36,
+  60
+ ],
+ "borrow_months": 60,
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "scipy": "1.15.3",
+ "inputs": {
+  "original_median_inputs.csv.gz": "3e06caacda5a09715bd52aff5e400ea801a75bb4c79ba27f53ed1345823741f3",
+  "calibration_history.csv.gz": "f7062f61f12fd4b0f11bc774befef4208880fa921f8424220c4d90b6e09c7af2"
+ },
+ "prereg_sha256": "5fcc5b7ab5c56637c3e6ef8eea9843187827327e69352f7cdec1c6b29c331c7d",
+ "pilot_sha256": "b06a8ad66f52c9b78051d77043f8154966a9e2694c32e875fa05d431b659dfed"
+}

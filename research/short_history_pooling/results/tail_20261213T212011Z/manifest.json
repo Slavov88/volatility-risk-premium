@@ -1,0 +1,36 @@
+{
+ "command": "python.exe research/short_history_pooling/tail_similarity.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-13T21:20:18.241866+00:00",
+ "seed": 20261217,
+ "draws": 1999,
+ "block": 126,
+ "margin": 0.1,
+ "taus": [
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975,
+  0.99
+ ],
+ "targets": [
+  "EWZ",
+  "EEM",
+  "EFA",
+  "FXI",
+  "GDX",
+  "GLD",
+  "USO",
+  "SLV",
+  "TLT"
+ ],
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "prereg3_sha256": "d1f620a9076741e347c9a3e09e404144620deadfde32bd9ec3d7cfbb91865574",
+ "script_sha256": "2f08128e36ea39aed409e1698d43671c85d5d1798e1dc207569a63ab89d8b1f1"
+}

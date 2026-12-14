@@ -1,0 +1,16 @@
+{
+ "command": "python.exe research/short_history_pooling/holdout12.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-14T16:32:18.683715+00:00",
+ "seed": 20261227,
+ "draws": 1999,
+ "block": 63,
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "prereg12_sha256": "ae71b18a8bb521bfa6d6e8524638e32b37b983bad3ef4d5fcf589bf0e98099c3",
+ "script_sha256": "017b8b6e2fba35e44cadb147dd0175caddc0e962b66f518656a53c55a8e10679",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2"
+}

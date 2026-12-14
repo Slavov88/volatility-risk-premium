@@ -1,0 +1,390 @@
+{
+ "command": "python.exe research/short_history_pooling/pilot2.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-13T21:15:50.035465+00:00",
+ "seed": 20261213,
+ "draws": 1999,
+ "block": 126,
+ "n0": 12,
+ "min_obs": 20,
+ "taus": [
+  0.5,
+  0.9,
+  0.95
+ ],
+ "local_months": [
+  6,
+  12,
+  24,
+  36,
+  60
+ ],
+ "borrow_months": 60,
+ "targets": [
+  "EWZ",
+  "EEM",
+  "EFA",
+  "FXI",
+  "GDX",
+  "GLD",
+  "USO",
+  "SLV",
+  "TLT"
+ ],
+ "dates_used": {
+  "EWZ 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "EWZ 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "EEM 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "EEM 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "EFA 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "EFA 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "FXI 2017-2025": [
+   1317,
+   1359,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "FXI 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "GDX 2017-2025": [
+   1317,
+   1359,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "GDX 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "GLD 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "GLD 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "USO 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "USO 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "SLV 2017-2025": [
+   1404,
+   1443,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "SLV 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ],
+  "TLT 2017-2025": [
+   2258,
+   2258,
+   "2017-01-03",
+   "2025-12-31"
+  ],
+  "TLT 2026": [
+   216,
+   216,
+   "2026-01-02",
+   "2026-11-10"
+  ]
+ },
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "scipy": "1.15.3",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2",
+ "panel_manifest": {
+  "missing_series": [
+   "XLE/VXXLE",
+   "FXE/EVZ"
+  ],
+  "source_sha256": {
+   "SPX.csv": "c94f0f6930fdd84cc0d2de41231536186fd600753d8e70eb27422fcf74deba47",
+   "VIX.csv": "78d57dbee431ece410b33312b85854152107f072e2ccf743a3a12abe3112eb06",
+   "VXEWZ.csv": "3dfbb2e0f833c8469b437bdc6caac73c983ca29ae626150bad043eb7b307b506",
+   "VXEEM.csv": "01f6d06d8ea61b6444b3d8b627059955f544b6850aa2c9974a27b91886231a79",
+   "VXEFA.csv": "007710f473b5ee07322907251238fcb6738171ee76623f6ddafa58a646e9b331",
+   "VXFXI.csv": "802ecb79e0741e8d2f77fc9885f8731982605bc525fb4e0d235aceda9b1deba7",
+   "VXGDX.csv": "1b54ec8e667e2dbdcfd2e49b4a8fb0538e0dea932f4703655c42be99a7e1e673",
+   "GVZ.csv": "47dff3789ec2f503532ef2608fbc1c18765b5ab3cdc4e8252997d41313f949a4",
+   "OVX.csv": "e633d80c81557bff78e9f1db23c8245e15055b72eb370380495ad1ef0869d134",
+   "VXSLV.csv": "f72addcae80bd69a91ec1f7e9492bf2e58578b02b39e809811ca92edcd828843",
+   "VXTLT.csv": "fbba42777684278d1f8307ab3bda8ef9c331138b0742ff68b0e5c79abd1d271b",
+   "VXSMH.csv": "f9e048a24cf0538d97bd6f24b0d36bd7f19398ee54320af966583d922723860c",
+   "EWZ.json": "fca89418319f69140a76a92556da2ba2ba1d7bb6b689ee0b17056a06654778d6",
+   "EEM.json": "922218e7f7452bbebb41eebe7956496db014da12fcbfaf0afc4c4178b66ad4fc",
+   "EFA.json": "3f22b09573aefc8ef1fddf22257ab62eb85f8cac53207d290f1bf99a64506341",
+   "FXI.json": "4d6fc94f9b6b7c798702842147c2ceacde19a40c694dc9dd91d811d411e66f65",
+   "GDX.json": "05d637c7d52723cb5c05d88c54b2de7996c91d29e03d52a5841a96480879616d",
+   "XLE.json": "e593e7ef6683d7407d148bc218b459e807996438997dc85bb6a6c54c92389f58",
+   "GLD.json": "1d3eb5b66b77d33a5ca2652d941a92397d19552e8bf2722c4ebf930b6b27243c",
+   "USO.json": "a1df9c832b1c0d1cf88f686c221e7425bdb4e2d62c39f7d9621a711dd1c7cd18",
+   "FXE.json": "1e5b52a469ca06f1bdaadbd801bf93170acc2ab929f4320ca9f360d4599551fa",
+   "SLV.json": "04949790077d5a79ee6f25860927d4eff266aa6c38ff2cf07ebec812bcac0c83",
+   "TLT.json": "ae597fd9168b37b390aed6ef9657300f6e4a52a96b0482e85c68bc89acdfd70d",
+   "SMH.json": "958a6ba95f984af399e447b99c8ae3f57e09f6d28768eef7556483eccd8bb6ea"
+  },
+  "first_last": {
+   "SPX": [
+    "2005-01-03",
+    "2026-11-10",
+    5499
+   ],
+   "EWZ": [
+    "2011-03-16",
+    "2026-11-10",
+    3934
+   ],
+   "EEM": [
+    "2011-03-16",
+    "2026-11-10",
+    3934
+   ],
+   "EFA": [
+    "2008-01-02",
+    "2026-11-10",
+    4741
+   ],
+   "FXI": [
+    "2011-03-16",
+    "2026-11-10",
+    3035
+   ],
+   "GDX": [
+    "2011-03-16",
+    "2026-11-10",
+    3035
+   ],
+   "GLD": [
+    "2009-09-18",
+    "2026-11-10",
+    4309
+   ],
+   "USO": [
+    "2009-09-18",
+    "2026-11-10",
+    4309
+   ],
+   "SLV": [
+    "2011-03-16",
+    "2026-11-10",
+    3119
+   ],
+   "TLT": [
+    "2005-01-03",
+    "2026-11-10",
+    5487
+   ],
+   "SMH": [
+    "2025-09-16",
+    "2026-11-10",
+    291
+   ]
+  },
+  "median_rule_check": {
+   "EWZ": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 620,
+     "local_hits": 1260,
+     "gap_pp": 28.3437
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 620,
+     "local_hits": 1260,
+     "gap_pp": 28.3437
+    },
+    "identical": true
+   },
+   "EEM": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 736,
+     "local_hits": 1113,
+     "gap_pp": 16.6962
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 736,
+     "local_hits": 1113,
+     "gap_pp": 16.6962
+    },
+    "identical": true
+   },
+   "EFA": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 813,
+     "local_hits": 1142,
+     "gap_pp": 14.5704
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 813,
+     "local_hits": 1142,
+     "gap_pp": 14.5704
+    },
+    "identical": true
+   },
+   "FXI": {
+    "mine": {
+     "n": 1284,
+     "us_hits": 237,
+     "local_hits": 585,
+     "gap_pp": 27.1028
+    },
+    "paper_market_screen": {
+     "n": 1284,
+     "us_hits": 237,
+     "local_hits": 585,
+     "gap_pp": 27.1028
+    },
+    "identical": true
+   },
+   "GDX": {
+    "mine": {
+     "n": 1284,
+     "us_hits": 216,
+     "local_hits": 797,
+     "gap_pp": 45.2492
+    },
+    "paper_market_screen": {
+     "n": 1284,
+     "us_hits": 216,
+     "local_hits": 797,
+     "gap_pp": 45.2492
+    },
+    "identical": true
+   },
+   "GLD": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 591,
+     "local_hits": 1077,
+     "gap_pp": 21.5235
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 591,
+     "local_hits": 1077,
+     "gap_pp": 21.5235
+    },
+    "identical": true
+   },
+   "USO": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 822,
+     "local_hits": 1202,
+     "gap_pp": 16.8291
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 822,
+     "local_hits": 1202,
+     "gap_pp": 16.8291
+    },
+    "identical": true
+   },
+   "SLV": {
+    "mine": {
+     "n": 1284,
+     "us_hits": 394,
+     "local_hits": 712,
+     "gap_pp": 24.7664
+    },
+    "paper_market_screen": {
+     "n": 1284,
+     "us_hits": 394,
+     "local_hits": 712,
+     "gap_pp": 24.7664
+    },
+    "identical": true
+   },
+   "TLT": {
+    "mine": {
+     "n": 2258,
+     "us_hits": 523,
+     "local_hits": 1251,
+     "gap_pp": 32.2409
+    },
+    "paper_market_screen": {
+     "n": 2258,
+     "us_hits": 523,
+     "local_hits": 1251,
+     "gap_pp": 32.2409
+    },
+    "identical": true
+   },
+   "SMH": {
+    "mine": {
+     "n": 0
+    },
+    "paper_market_screen": {
+     "n": 0
+    },
+    "identical": true
+   }
+  }
+ },
+ "prereg2_sha256": "3568594c96536100acc8a19ffd4280336df8fcbb0595a7ec969c5fec938b49a4",
+ "pilot2_sha256": "b0e3895d0da1863a3c5a38aa249548bf16be75e40039ba5e4fd59adf0c61f400",
+ "pilot_sha256": "b06a8ad66f52c9b78051d77043f8154966a9e2694c32e875fa05d431b659dfed"
+}

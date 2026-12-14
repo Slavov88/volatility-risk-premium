@@ -1,0 +1,14 @@
+{
+ "markets_passing": [
+  "EFA",
+  "EWZ",
+  "FXI",
+  "GDX",
+  "TLT",
+  "USO"
+ ],
+ "n_passing": 6,
+ "n_targets": 9,
+ "required": 5,
+ "survives": true
+}

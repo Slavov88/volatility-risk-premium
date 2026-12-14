@@ -1,0 +1,234 @@
+{
+ "command": "python.exe research/short_history_pooling/intl15.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-14T16:50:00.765092+00:00",
+ "seed": 20261230,
+ "draws": 1999,
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "panel_sha256": "5bed68ebf84b06747eae6e5c330516c556412b199e15c3e363c265d7d5188bdd",
+ "intl_manifest": {
+  "markets": {
+   "VSTOXX": {
+    "price_days": 4940,
+    "index_days": 7115,
+    "origins": 4904,
+    "dropped_gaps": 8,
+    "first": "2007-03-30",
+    "last": "2026-11-10"
+   },
+   "VDAX": {
+    "price_days": 5552,
+    "index_days": 5554,
+    "origins": 5520,
+    "dropped_gaps": 6,
+    "first": "2005-02-01",
+    "last": "2026-11-10"
+   },
+   "INDIAVIX": {
+    "price_days": 4602,
+    "index_days": 4599,
+    "origins": 4562,
+    "dropped_gaps": 0,
+    "first": "2008-03-03",
+    "last": "2026-11-09"
+   },
+   "ASXVIX": {
+    "price_days": 4787,
+    "index_days": 4793,
+    "origins": 4764,
+    "dropped_gaps": 0,
+    "first": "2008-01-02",
+    "last": "2026-11-11"
+   },
+   "NIKKEIVI": {
+    "price_days": 963,
+    "index_days": 964,
+    "origins": 935,
+    "dropped_gaps": 7,
+    "first": "2023-01-04",
+    "last": "2026-11-11"
+   },
+   "BTC": {
+    "price_days": 2089,
+    "index_days": 2091,
+    "origins": 2059,
+    "dropped_gaps": 0,
+    "first": "2021-03-24",
+    "last": "2026-11-11"
+   },
+   "ETH": {
+    "price_days": 2089,
+    "index_days": 2091,
+    "origins": 2059,
+    "dropped_gaps": 0,
+    "first": "2021-03-24",
+    "last": "2026-11-11"
+   }
+  },
+  "raw": {
+   "yahoo_INDIAVIX.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EINDIAVIX?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 479600,
+    "sha256": "c65433aafb3bfcd4f72fffa8636d3ef491a8a64ff5b43765f7c738056b9f70d6",
+    "utc": "2026-12-14T16:47:37.379170+00:00"
+   },
+   "yahoo_NSEI.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 423345,
+    "sha256": "41e774d39bb3550626e19b416658f9683f80ad477c5e6090d4f41bfbf997825c",
+    "utc": "2026-12-14T16:47:38.558709+00:00"
+   },
+   "yahoo_AXVI.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EAXVI?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 498439,
+    "sha256": "2a3879443656acd54a45b8c2a8848b0b57694081bc10859c50c784e2b53f94bf",
+    "utc": "2026-12-14T16:47:40.721570+00:00"
+   },
+   "yahoo_AXJO.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EAXJO?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 607028,
+    "sha256": "2fdf542f82dbf28de1941221933a8742e93f336cb7683d6bd608b73451b8dae7",
+    "utc": "2026-12-14T16:47:43.225851+00:00"
+   },
+   "yahoo_STOXX50E.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX50E?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 497254,
+    "sha256": "c967271d2d853ea76f1141e44bc07e5380c9d161514df7c4a118d36b06c93030",
+    "utc": "2026-12-14T16:47:44.565718+00:00"
+   },
+   "yahoo_GDAXI.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 680279,
+    "sha256": "2ea221410d48e4cafd60d1d5ee4e5c17ad65c9573937c113a250f2f750a092e0",
+    "utc": "2026-12-14T16:47:45.900396+00:00"
+   },
+   "yahoo_N225.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 635564,
+    "sha256": "83716bf17ccaa5fda74ef9b1ba54ac61eac7156332d19fce85d7e2202008a6e6",
+    "utc": "2026-12-14T16:47:48.270099+00:00"
+   },
+   "yahoo_BTC-USD.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 444578,
+    "sha256": "3725a5a405ab3b5291102b5ae139fe0de7ee02b0588b29a1d92b939be1db995f",
+    "utc": "2026-12-14T16:47:49.554684+00:00"
+   },
+   "yahoo_ETH-USD.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?period1=946684800&period2=1796947200&interval=1d",
+    "bytes": 368656,
+    "sha256": "61aee3a42ad91f02151eb0a5a1818201c2d8da78a47431003f22ee21ae87fe02",
+    "utc": "2026-12-14T16:47:50.756883+00:00"
+   },
+   "stoxx_h_v2tx.txt": {
+    "url": "https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v2tx.txt",
+    "bytes": 169990,
+    "sha256": "d857b2db8fbca0122551f565595ea0d9a27016a41f83f23f8bcbe582402d6461",
+    "utc": "2026-12-14T16:47:51.535898+00:00"
+   },
+   "stoxx_h_v1x.txt": {
+    "url": "https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v1x.txt",
+    "bytes": 115970,
+    "sha256": "ed9b4d9d996c25d84f6ff7b2b35f312c1774936285b3453702051c4e90fd0749",
+    "utc": "2026-12-14T16:47:52.280677+00:00"
+   },
+   "nikkei_vi_daily.csv": {
+    "url": "https://indexes.nikkei.co.jp/en/nkave/historical/nikkei_stock_average_vi_daily_en.csv",
+    "bytes": 44560,
+    "sha256": "340b26e1e9cbf7181c8e0a2e06b11072ea7930b24542ce154d54da2b0f8cd15c",
+    "utc": "2026-12-14T16:47:52.976691+00:00"
+   },
+   "deribit_dvol_BTC_00.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1753920000000&end_timestamp=1797120000000&resolution=86400",
+    "bytes": 19998,
+    "sha256": "9200b45f1bef282788c9859f865e28a7f008b86923f11b059b2dbc189c5b20b3",
+    "utc": "2026-12-14T16:47:53.725908+00:00"
+   },
+   "deribit_dvol_BTC_01.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1710720000000&end_timestamp=1753920000000&resolution=86400",
+    "bytes": 19984,
+    "sha256": "109678d5905291ac1a1241e8802936fcebe1492d2d4c61fe419996b93bd4b96b",
+    "utc": "2026-12-14T16:47:54.979360+00:00"
+   },
+   "deribit_dvol_BTC_02.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1667520000000&end_timestamp=1710720000000&resolution=86400",
+    "bytes": 20020,
+    "sha256": "a33b5cac982e2444f147bd4516fe9aba64d065f9353e30415d10e5f5d2af5c8d",
+    "utc": "2026-12-14T16:47:56.356915+00:00"
+   },
+   "deribit_dvol_BTC_03.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1624320000000&end_timestamp=1667520000000&resolution=86400",
+    "bytes": 20061,
+    "sha256": "f988aebb9f3504c5937d32620e6db0ea7ad5799537ef3c64bd1cdce57c076921",
+    "utc": "2026-12-14T16:47:57.554649+00:00"
+   },
+   "deribit_dvol_BTC_04.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1581120000000&end_timestamp=1624320000000&resolution=86400",
+    "bytes": 3847,
+    "sha256": "7d752dee7ec21a31e856322c7dacd23d608f02d53c774eeb04d24961147ac4ba",
+    "utc": "2026-12-14T16:47:58.717042+00:00"
+   },
+   "deribit_dvol_BTC_05.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1537920000000&end_timestamp=1581120000000&resolution=86400",
+    "bytes": 136,
+    "sha256": "0c0b44a6886b60675022cb7a1c1fcb09e8f147e88f45d3b2d08bb5a8028a55ee",
+    "utc": "2026-12-14T16:47:59.893353+00:00"
+   },
+   "deribit_dvol_BTC_06.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1494720000000&end_timestamp=1537920000000&resolution=86400",
+    "bytes": 136,
+    "sha256": "1f222efb16fa8d2f91b46bbc11181069892ab2034bf2f86bf560591a2bc7ef00",
+    "utc": "2026-12-14T16:48:01.076440+00:00"
+   },
+   "deribit_dvol_ETH_00.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1753920000000&end_timestamp=1797120000000&resolution=86400",
+    "bytes": 19989,
+    "sha256": "746b610e0640e1ef5df694e6a6ab6204a00281302799a7f8d0fd12789130de0c",
+    "utc": "2026-12-14T16:48:02.284903+00:00"
+   },
+   "deribit_dvol_ETH_01.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1710720000000&end_timestamp=1753920000000&resolution=86400",
+    "bytes": 19963,
+    "sha256": "2844c2c2bc30598c7bfa5e640d67a1285f90a23e6455f84acfa3cdc26ae8f60c",
+    "utc": "2026-12-14T16:48:03.493193+00:00"
+   },
+   "deribit_dvol_ETH_02.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1667520000000&end_timestamp=1710720000000&resolution=86400",
+    "bytes": 20039,
+    "sha256": "23efc52f905f6ef054e1d7faec71025474d8564797c61d19fafa09333d8e48e8",
+    "utc": "2026-12-14T16:48:04.690447+00:00"
+   },
+   "deribit_dvol_ETH_03.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1624320000000&end_timestamp=1667520000000&resolution=86400",
+    "bytes": 21026,
+    "sha256": "e51dd57e0e1e56b6b3836919b1c1fcc9e00aa867fd013b49838eeab38a782b67",
+    "utc": "2026-12-14T16:48:05.892048+00:00"
+   },
+   "deribit_dvol_ETH_04.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1581120000000&end_timestamp=1624320000000&resolution=86400",
+    "bytes": 3968,
+    "sha256": "5cb8c7f5ffaf5148c9c18fb77ce38d37c3025cdb025c092d7cef7b640fa9b030",
+    "utc": "2026-12-14T16:48:07.067234+00:00"
+   },
+   "deribit_dvol_ETH_05.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1537920000000&end_timestamp=1581120000000&resolution=86400",
+    "bytes": 136,
+    "sha256": "c766907f53136dbac502ecd254c4573b084b872c329b8e0d59ca2809b7af56f1",
+    "utc": "2026-12-14T16:48:08.255656+00:00"
+   },
+   "deribit_dvol_ETH_06.json": {
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp=1494720000000&end_timestamp=1537920000000&resolution=86400",
+    "bytes": 136,
+    "sha256": "dfcea26c79da8216824e45df6ef53bebe104c623aaaf8ba6fb480c14c6b502d8",
+    "utc": "2026-12-14T16:48:09.407481+00:00"
+   }
+  },
+  "build_sha256": "a49e864bb037f9bfd5d9b20a77778e08110b235d242d3823fae69cd61f46db81"
+ },
+ "prereg15_sha256": "159fcf4cfa29b23ca5c18b628a30298a87cc2a3e2abb579a7817c4be9388c9fe",
+ "script_sha256": "c7bcc30487219122dffe97ac180ed2821db18414583c9284e593609fd0180882"
+}

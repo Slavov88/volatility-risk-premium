@@ -1,0 +1,34 @@
+{
+ "Q1": {
+  "markets": [
+   "EEM",
+   "EFA",
+   "EWZ",
+   "FXI",
+   "GDX",
+   "GLD",
+   "SLV",
+   "TLT",
+   "USO"
+  ],
+  "n": 9,
+  "required": 5,
+  "survives": true
+ },
+ "Q2": {
+  "markets": [
+   "EEM",
+   "EFA",
+   "EWZ",
+   "FXI",
+   "GDX",
+   "GLD",
+   "SLV",
+   "TLT",
+   "USO"
+  ],
+  "n": 9,
+  "required": 5,
+  "survives": true
+ }
+}

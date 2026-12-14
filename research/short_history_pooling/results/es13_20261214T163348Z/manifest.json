@@ -1,0 +1,19 @@
+{
+ "command": "python.exe research/short_history_pooling/es13.py",
+ "commit": "a3d92ada9b075cc3cab9cbfb4252298c6f762476",
+ "worktree_dirty": true,
+ "utc": "2026-12-14T16:34:25.224437+00:00",
+ "seeds": [
+  20261228,
+  20261229
+ ],
+ "draws": 1999,
+ "block": 126,
+ "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "numpy": "2.1.2",
+ "pandas": "2.3.3",
+ "prereg13_sha256": "f3c0c25c11590016e8bd0c182952d1d64069e5e76ef4bc5abbe9856fda92567c",
+ "script_sha256": "1206b9fcc857e5ba9ad1958ba965ad6668019ff00eee56ed6193a83fe80727e6",
+ "panel_sha256": "1d579da3ba9cf1c24bc52442d7ca22a7b1b27c72f2e8fdfd0f94d9ce34c472a2"
+}

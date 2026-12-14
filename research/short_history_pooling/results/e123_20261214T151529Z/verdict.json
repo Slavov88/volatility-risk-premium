@@ -1,0 +1,13 @@
+{
+ "E1": "PASS",
+ "E1_pool_positive_targets": {
+  "3": 9,
+  "6": 9,
+  "12": 9,
+  "24": 8,
+  "36": 7
+ },
+ "E2": "PASS",
+ "E2_pool95_failing_targets": 1,
+ "E3": "MIXED"
+}
