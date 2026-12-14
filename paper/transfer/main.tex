@@ -1,11 +1,30 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.93in,top=0.80in,bottom=0.80in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
-\usepackage{cite}
-\usepackage[colorlinks=true,linkcolor=teal!55!black,urlcolor=teal!55!black,citecolor=teal!55!black]{hyperref}
-\hypersetup{pdftitle={Transferring an S\&P 500 Variance Calibration to EWZ},pdfauthor={Venelin Mirchev and Aleksandar Slavov}}
+\usepackage{cite,caption,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{213D50}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{wash}{HTML}{EFF5F4}
+\definecolor{rulegray}{HTML}{BDCDCF}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Transferring an S\&P 500 Variance Calibration to EWZ},pdfauthor={Venelin Mirchev and Aleksandar Slavov},bookmarksnumbered=true}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=7pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
 \setlength{\parskip}{2pt plus 1pt}
-\setlength{\belowcaptionskip}{6pt}
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Mirchev \& Slavov}
+\fancyhead[R]{\footnotesize\sffamily\hyperref[sec:design]{Design}\quad
+  \hyperref[sec:coverage]{Coverage}\quad \hyperref[sec:attribution]{Attribution}\quad
+  \hyperref[sec:markets]{Appendices}}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height\headrulewidth\hfill}}
 \setlength{\emergencystretch}{1.5em}
 \newcommand{\repo}{https://github.com/Slavov88/volatility-risk-premium/tree/arxiv-v1/paper/transfer}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
@@ -15,23 +34,43 @@
 \renewcommand{\floatpagefraction}{.86}
 \raggedbottom
 \begin{document}
+\thispagestyle{empty}
 \begin{center}
-{\LARGE\bfseries Transferring an S\&P 500 Variance Calibration to EWZ\par}
-\vspace{10pt}
+{\color{ink}\fontsize{27}{31}\selectfont\bfseries Transferring an S\&P 500\\
+Variance Calibration to EWZ\par}
+\vspace{9pt}
 {\large Venelin Mirchev \qquad Aleksandar Slavov\par}
-\vspace{4pt}
-13 December 2026 \quad$\cdot$\quad \href{\repo}{Code and replication data}
+\vspace{6pt}
+{\small 14 December 2026 \quad$\cdot$\quad
+\href{\repo}{Code and replication data} \quad$\cdot$\quad
+\href{https://github.com/Slavov88/volatility-risk-premium/blob/2210ac78ad20b444872b14e47bd7fb87b5fdc1d0/paper/transfer/replication/figures.py}{Figure source}}
 \end{center}
-\begin{abstract}
+\vspace{5pt}
+\begingroup\setlength{\fboxsep}{12pt}
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\sffamily\bfseries\color{ink}Abstract\par}\vspace{3pt}
+\small\noindent
 Can a risk manager use S\&P 500 history to calibrate a median forecast of 30-day realized variance for EWZ, a U.S.-listed Brazilian equity fund? On 2,262 forecast dates in 2017--2025, the U.S.-trained rule covered 27.5\% of EWZ outcomes and the EWZ-trained rule covered 55.9\%. The gap averaged 39.1 percentage points in 2017--2019 and 17.6 in 2023--2025. It was 8.0 points in 2025 and 7.4 through November 2026. On 1,206 common dates, three-, five- and ten-year calibration windows gave gaps of 16.0, 21.6 and 31.4 points. The same U.S. rule covered 47.1\% on the fund's dollar benchmark over the full historical sample. Attribution to option prices depends on the physical variance baseline. At fixed variance notional, scaling EWZ's fitted baseline by 0.8 or 1.2 moved the option contribution from 26.7 points to 3.7 or 40.6, respectively, with both original forecasts unchanged. At fixed initial risk budget the contribution averaged 7.5 points, with a refitted 95\% block interval of $[-10.1,23.7]$. The calibration difference is observable on the traded share. Its size alone cannot identify a Brazilian variance risk premium.
-\end{abstract}
-\noindent\textit{Keywords.} Implied variance, quantile forecasts, variance risk premium, exchange-traded funds. \quad \textit{JEL.} C53, G13, G15.
+\end{minipage}}\endgroup
 
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/transfer.pdf}
-\caption{Annual coverage and calibration of the two EWZ forecasts. At left, the dashed line marks 50\% coverage. At right, each point is the annual median of the forecast divided by current EWZ implied variance. The same markers identify the two histories in both panels. Shading indicates the partial 2026 sample.}
-\label{fig:transfer}\end{figure}
-
-\section{A forecast that changes only its history}
+\vspace{12pt}
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}
+\centering\includegraphics[width=\linewidth]{figures/transfer.pdf}
+\captionof{figure}{Annual EWZ coverage and forecast multipliers. Both forecasts use the same EWZ option observation each day. The dashed line marks the median forecast's 50\% coverage target. Panel B shows the annual median forecast divided by current EWZ implied variance. Shading marks the partial 2026 sample.}
+\label{fig:transfer}
+\end{minipage}
+\end{center}
+\vfill
+{\small\sffamily\noindent
+\hyperref[tab:years]{Annual estimates (Table~\ref*{tab:years})}\hfill
+\hyperref[fig:attribution]{Attribution (Figure~\ref*{fig:attribution})}\hfill
+\hyperref[sec:contracts]{Contract evidence (Appendix~\ref*{sec:contracts})}\par}
+\vspace{8pt}
+{\small\noindent\textit{Keywords.} Implied variance, quantile forecasts, variance risk premium, exchange-traded funds. \quad \textit{JEL.} C53, G13, G15.\par}
+\newpage
+\section{A forecast that changes only its history}\label{sec:design}
 A desk observing options on EWZ, the U.S.-listed iShares MSCI Brazil ETF, wants a threshold that the fund's realized variance over the next month should exceed half the time. Option prices embed risk compensation as well as expectations about future variance. This makes an unadjusted option indication a natural starting point, but an unlikely physical median. U.S. and international evidence documents variation in variance risk premia \cite{carrwu,btz,bmxz}. Separating expected physical variance from a premium requires a model even for the S\&P 500 \cite{bh}. Cross-market evidence on volatility forecasts \cite{kourtis} and work on Brazilian option prices \cite{astorino} suggest a narrower empirical question. What happens when we keep today's option signal and the future security fixed, and change only the market from which the historical calibration is learned?
 
 Let $Q_{j,t}=(I_{j,t}/100)^2$ denote annualized option-implied variance at the close, from VIX for the S\&P 500 ($U$) and VXEWZ for EWZ ($E$). Both indices target 30 calendar days. With daily close-to-close log return $r_{j,d}$, the outcome and the forecast are
@@ -45,7 +84,7 @@ Each pair uses the same dates in the preceding five calendar years, at least 1,0
 
 \paragraph{Why EWZ?} According to the project's internal record, the \source{original_market_design.txt}{design} named EWZ before the team downloaded the EWZ and VXEWZ histories for this test. The public record dates from the December 2026 revision. The checksum verifies the plan's contents. Its earlier timing rests on an internal log without an independent timestamp. EWZ gave access to a single-country portfolio and a published 30-day option index after discovery work on the Nasdaq, Dow, Russell, EEM and GLD. The design ruled out replacing EWZ if the predictions failed. The original criteria were U.S. coverage below 50\% and lower MAE under local calibration, each judged by a paired-calendar block procedure. The underlying U.S. study estimated that S\&P implied variance exceeded subsequent variance by 0.01135 annualized variance units on average over 1990--2025. Its \href{https://github.com/Slavov88/volatility-risk-premium/tree/arxiv-v1/paper/integration}{companion manuscript and audit} document the historical data limitations. For the present median rule, S\&P self-coverage on the EWZ forecast dates was 50.1\%. Appendix~\ref{sec:markets} reports the other markets, including ones with larger gaps in a subsequent comparison. We chose to investigate the mechanism after seeing EWZ's result.
 
-\section{Coverage on the traded share}
+\section{Coverage on the traded share}\label{sec:coverage}
 Table~\ref{tab:coverage} starts with the unadjusted option indication. It exceeded realized variance on 81.6\% of historical dates, far above the target median. U.S. calibration put the threshold below the local threshold on all 2,262 dates and covered only 623 outcomes. EWZ calibration covered 1,264. The 641 additional hits are the observations between the two thresholds. Absolute error uses distances to those same thresholds and is a related diagnostic. The original design's 63-session block intervals were 21.8--33.4\% for U.S. coverage and 0.0093--0.0577 for the reduction in MAE.
 
 \begin{table}[htbp]\centering
@@ -60,7 +99,9 @@ U.S. calibration & 623 & 27.5 & 0.527 & 67 & 31.0 & 0.498\\
 EWZ calibration & 1,264 & 55.9 & 0.494 & 83 & 38.4 & 0.478\\\bottomrule
 \end{tabular}\end{table}
 
-The historical paired gap of 28.34 percentage points has a 95\% circular-block interval of [22.63, 34.31] at 126 sessions. Changing the block to 21 or 504 sessions gives [24.05, 32.58] or [19.58, 37.36], respectively. These intervals describe the pooled average. At 126 sessions the interval for local coverage in excess of 50\% is $[-0.13,12.12]$ points. On 108 nonoverlapping windows, the numbers of hits were 32 and 65. In 2026 both rules covered four of eleven disjoint windows, and the 63-session interval for the MAE reduction was $[-0.018,0.054]$. This extension includes outcomes observed through December 10 and had already been partly examined during the project.
+The historical paired gap of 28.34 percentage points has a 95\% circular-block interval of [22.63, 34.31] at 126 sessions. Changing the block to 21 or 504 sessions gives [24.05, 32.58] or [19.58, 37.36], respectively. These intervals describe the pooled average. At 126 sessions the interval for local coverage in excess of 50\% is $[-0.13,12.12]$ points.
+
+On 108 nonoverlapping windows, the numbers of hits were 32 and 65. In 2026 both rules covered four of eleven disjoint windows, and the 63-session interval for the MAE reduction was $[-0.018,0.054]$. This extension includes outcomes observed through December 10 and had already been partly examined during the project.
 
 
 
@@ -94,7 +135,7 @@ Period & Dates & U.S. & EWZ & Gap (pp) & Ratio & Fixed notional & Fixed budget\\
 
 The length of the estimation history matters more. Requiring 200 observations per year and a full calendar window gives 1,206 dates eligible for three-, five- and ten-year fits. On those identical dates the gaps are 16.0, 21.6 and 31.4 points, respectively. Shorter windows give the more recent convergence greater weight. These exercises document sensitivity to the information set and provide no test for a structural break.
 
-\section{How much of the difference can be attributed to options?}
+\section{How much of the difference can be attributed to options?}\label{sec:attribution}
 For a positive physical-variance baseline $B$ known at a historical forecast date, write $R/Q=(R/B)(B/Q)$. The first factor measures subsequent realized risk relative to its baseline. The second compares that baseline with the option market's assessment. On each historical day we can take either factor from either market. We then take the median of each series of products, forecast today's EWZ outcome and score each forecast. Averaging the change when a factor is replaced first and when it is replaced second gives its contribution to the coverage gap. We call the contribution attached to $B/Q$ the \emph{option component}. It depends on both the physical model and the option measure.
 
 \paragraph{From cash exposure to weights.} Let $b_s$ be trailing 30-calendar-day variance. Consider a position whose cash exposure per variance unit at inception is $N_s=b_s^{-\alpha}$, up to a constant. Choosing $B_s=kb_s$ to balance mean historical cash forecast errors gives
@@ -107,12 +148,12 @@ For a positive physical-variance baseline $B$ known at a historical forecast dat
 At $\alpha=0$ a unit of variance has the same cash value on every date, giving a ratio of means. At $\alpha=1$ the initial risk budget $N_s b_s$ is constant, giving a mean of ratios. Each historical baseline uses a coefficient fitted only on outcomes that had matured before that date. The mean restriction defines the scale of $B$. The forecast target remains a median, estimated on a second rolling window. Multiplying EWZ's $B$ by a constant leaves its own product $R/Q$ unchanged but moves the two crossed products in opposite directions.
 
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/attribution.pdf}
-\caption{Sensitivity of the option component to the exposure convention and the level of the EWZ baseline. Each curve covers the same 2,262 forecasts. The scale multiplies EWZ's fitted $B$ before crossing factors. The grid uses increments of 0.05 in $\alpha$.}
+\caption{Option contributions to the coverage gap on 2,262 forecast dates. In A, the curves rescale the fitted EWZ baseline by 0.8, 1.0 or 1.2 at each exposure exponent. The dotted line marks the observed 28.3-point gap. In B, markers show the original estimates at the fitted scale. Horizontal intervals cover the central 95\% of 999 block refits using 126-session blocks.}
 \label{fig:attribution}\end{figure}
 
-At the fitted scale the option contribution averages 26.7 points for fixed notional and 7.5 for fixed budget. Their corresponding realized-risk contributions are 1.7 and 20.8. The option component at fixed budget was 16.7 points in 2017--2019, 12.4 in 2020--2022 and $-6.6$ in 2023--2025 (Table~\ref{tab:years}). A negative contribution means that replacing the option factor reduced coverage on average across the two substitution orders. Figure~\ref{fig:attribution} shows the change across intermediate exposures and across baseline scales. With scale 0.8 the two endpoint contributions are 3.7 and $-11.3$ points. With scale 1.2 they are 40.6 and 26.3. Contributions may exceed the total when the other factor offsets them. The 20\% perturbations measure sensitivity and do not estimate the error in $B$.
+At the fitted scale the option contribution averages 26.7 points for fixed notional and 7.5 for fixed budget. Their corresponding realized-risk contributions are 1.7 and 20.8. The option component at fixed budget was 16.7 points in 2017--2019, 12.4 in 2020--2022 and $-6.6$ in 2023--2025 (Table~\ref{tab:years}). A negative contribution means that replacing the option factor reduced coverage on average across the two substitution orders. Figure~\ref{fig:attribution}A shows the change across intermediate exposures and across baseline scales. With scale 0.8 the two endpoint contributions are 3.7 and $-11.3$ points. With scale 1.2 they are 40.6 and 26.3. Contributions may exceed the total when the other factor offsets them. The 20\% perturbations measure sensitivity and do not estimate the error in $B$.
 
-\paragraph{Uncertainty in the fitted histories.} We refit both markets' rolling cash coefficients and all four historical medians in each of 999 draws. Common block weights preserve the calendar alignment of the two markets and are also used to score their forecasts (Appendix~\ref{sec:methods}). The 95\% intervals for the option component are [14.4, 35.6] points for fixed notional and $[-10.1,23.7]$ for fixed budget. Their paired difference is 19.2 points, with interval [5.7, 31.2]. Estimates using the mean of $R/b$ can depend heavily on exceptional observations. Realized variance was at least four times trailing variance on 165 U.S. dates and 57 EWZ dates, corresponding to only six and two disjoint episodes. Inference remains conditional on the specified models and markets.
+\paragraph{Uncertainty in the fitted histories.} We refit both markets' rolling cash coefficients and all four historical medians in each of 999 draws. Common block weights preserve the calendar alignment of the two markets and are also used to score their forecasts (Appendix~\ref{sec:methods}). In Figure~\ref{fig:attribution}B the 95\% intervals for the option component are [14.4, 35.6] points for fixed notional and $[-10.1,23.7]$ for fixed budget. Their paired difference is 19.2 points, with interval [5.7, 31.2]. Estimates using the mean of $R/b$ can depend heavily on exceptional observations. Realized variance was at least four times trailing variance on 165 U.S. dates and 57 EWZ dates, corresponding to only six and two disjoint episodes. Inference remains conditional on the specified models and markets.
 
 
 
@@ -154,7 +195,9 @@ Dow & 2,196 & $-0.05$ & USO (oil) & 404 & 21.3\\
 &&& SLV (silver) & 394 & 24.8\\\bottomrule
 \end{tabular}\end{table}
 
-\paragraph{Fresh daily data.} We downloaded a separate vintage of Cboe SPX, VIX and VXEWZ closes and unadjusted Yahoo Finance EWZ closes, and rebuilt realized variance, rolling coefficients, thresholds and hits. Current VXEWZ history omits four archived dates (December 3, 2018, February 20 and July 5, 2019, and October 16, 2020). On the other 2,258 dates, two U.S. and three local hit decisions change. Historical matched counts move from 622 and 1,263 to 620 and 1,260. The fresh-data gap is 28.34 points. All 216 later dates are available, with unchanged U.S. and local hit counts and decisions. The \source{market_sources.json}{source manifest} gives URLs and file hashes, and the \source{fresh_replay.json}{comparison report} also reports changes for the crossed forecasts. The original acquisition record for the earlier U.S. price archive remains incomplete.
+\paragraph{Fresh daily data.} We downloaded a separate vintage of Cboe SPX, VIX and VXEWZ closes and unadjusted Yahoo Finance EWZ closes, and rebuilt realized variance, rolling coefficients, thresholds and hits. Current VXEWZ history omits four archived dates (December 3, 2018, February 20 and July 5, 2019, and October 16, 2020). On the other 2,258 dates, two U.S. and three local hit decisions change. Historical matched counts move from 622 and 1,263 to 620 and 1,260. The fresh-data gap is 28.34 points. All 216 later dates are available, with unchanged U.S. and local hit counts and decisions.
+
+The \source{market_sources.json}{source manifest} gives URLs and file hashes, and the \source{fresh_replay.json}{comparison report} also reports changes for the crossed forecasts. The original acquisition record for the earlier U.S. price archive remains incomplete.
 
 \section{Factor substitution and sampling uncertainty}\label{sec:methods}
 Let $A_j=R_j/B_j$ and $D_j=B_j/Q_j$. On each dated historical pair form $A_U D_U$, $A_E D_U$, $A_U D_E$ and $A_E D_E$. Match the markets before taking the four historical medians. Let $h_{UU},h_{EU},h_{UE},h_{EE}$ be the corresponding EWZ coverage rates. Expressed in the same units as those rates, the contributions are

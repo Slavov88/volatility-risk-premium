@@ -1,10 +1,10 @@
 # Transferring an S&P 500 Variance Calibration to EWZ
 
-Venelin Mirchev and Aleksandar Slavov, 13 December 2026.
+Venelin Mirchev and Aleksandar Slavov, 14 December 2026.
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Download the arXiv source package](arxiv-source.tar.gz) · [Submission metadata](arxiv-metadata.txt)
 
-The article and technical appendices are in one PDF. The archive contains the manuscript and all three vector figures, with bibliography entries in the TeX source. It builds independently of the research code. All paths below are relative to this directory.
+Annual coverage and calibration appear together on the opening page. Figure 2 pairs baseline sensitivity with the refitted intervals. The data and estimates come from the [13 December edition](https://github.com/Slavov88/volatility-risk-premium/tree/arxiv-v1/paper/transfer). The article and technical appendices are in one PDF. The archive contains the manuscript and all three vector figures, with bibliography entries in the TeX source. It builds independently of the research code. All paths below are relative to this directory.
 
 The [revision and replication notes](REVISION.md) cover the annual results, market selection, refitted intervals, alternative option measures and the independent price replay. The earlier S&P study remains available as a [separate manuscript](../integration/manuscript.md).
 
@@ -48,7 +48,7 @@ Vendor price files and the research team's full source archive are held separate
 
 ## Build the paper and figures
 
-Run `tectonic main.tex` or run `pdflatex main.tex` twice with a standard TeX Live installation. The public PDF and source archive were checked with Tectonic 0.17.0. All bibliography entries and cross-references are inside the manuscript. To draw the figures and reproduce the block intervals, install NumPy and Matplotlib and run the following command. The archived rendering used NumPy 2.5.5 and Matplotlib 3.11.2.
+Run `tectonic main.tex` or run `pdflatex main.tex` twice with a standard TeX Live installation. The public PDF and source archive were checked with Tectonic 0.17.0. All bibliography entries and cross-references are inside the manuscript. To redraw all figures from the archived tables and refit results, install NumPy and Matplotlib and run the following command. The archived rendering used NumPy 2.5.5 and Matplotlib 3.11.2.
 
 ```sh
 python replication/figures.py
