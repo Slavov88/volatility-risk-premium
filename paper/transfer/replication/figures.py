@@ -1,22 +1,30 @@
-"""Generate all manuscript vector figures and report the paired block intervals."""
-from pathlib import Path
+"""Draw the three manuscript figures from the public replication tables."""
+import csv
+import json
 from datetime import date
 from math import sqrt
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
-import csv
 import numpy as np
+
 from verify import read_rows
 
-OUT = Path(__file__).resolve().parents[1] / "figures"
-NAVY, TEAL, GREY = "#243D55", "#007A71", "#525E65"
-plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":10.5, "pdf.fonttype":42,
-                     "axes.spines.top":False, "axes.spines.right":False,
-                     "axes.spines.left":False, "axes.edgecolor":"#b9c3c6",
-                     "axes.labelcolor":NAVY, "text.color":NAVY, "xtick.color":GREY,
-                     "ytick.color":NAVY, "axes.axisbelow":True, "savefig.transparent":True})
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "figures"
+NAVY, TEAL, COPPER = "#284865", "#007267", "#99532C"
+GREY, GRID = "#566771", "#DCE4E6"
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 9.5, "pdf.fonttype": 42,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
+    "axes.edgecolor": "#AAB9BD", "axes.labelcolor": NAVY, "text.color": NAVY,
+    "xtick.color": GREY, "ytick.color": GREY, "axes.axisbelow": True,
+    "ytick.major.size": 0, "xtick.major.size": 3, "savefig.transparent": True,
+})
+
 
 
 def interval(values, block=126):
@@ -32,84 +40,120 @@ def interval(values, block=126):
 
 
 def save(fig, name):
-    fig.savefig(OUT / (name+".pdf"), metadata={"CreationDate":None, "ModDate":None})
+    fig.savefig(OUT / (name + ".pdf"), metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
+def revision_rows(filename):
+    with (HERE / "revision" / filename).open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
+def panel_heading(ax, letter, title, unit):
+    for y, text, weight, size, color in [
+        (1.19, letter + "   " + title, "bold", 10.4, NAVY),
+        (1.055, unit, "normal", 8.8, GREY),
+    ]:
+        ax.text(0, y, text, transform=ax.transAxes, ha="left", va="baseline",
+                weight=weight, size=size, color=color)
+
 
 def transfer():
-    with (OUT.parent / "replication/revision/periods.csv").open() as stream:
-        annual = [row for row in csv.DictReader(stream) if row["period"].isdigit()]
-    years = np.array([int(row["period"]) for row in annual])
-    fig, (coverage, thresholds) = plt.subplots(1, 2, figsize=(7.1, 2.45), layout="constrained")
-    coverage.axhline(50, color=GREY, ls="--", lw=.9)
-    for field, color, marker, label in [("local", TEAL, "D", "EWZ history"), ("us", NAVY, "o", "US history")]:
-        rates = [100 * int(r[field]) / int(r["n"]) for r in annual]
-        coverage.plot(years, rates, color=color, marker=marker, ms=3.8, lw=1.6, label=label)
-        thresholds.plot(years, [float(r["median_" + field]) for r in annual],
-                        color=color, marker=marker, ms=3.8, lw=1.6)
-    coverage.set_title("A   Outcomes below forecast", loc="left", fontsize=10.4, weight="bold")
-    coverage.set_ylabel("Coverage (%)")
-    coverage.set_ylim(0, 83)
-    coverage.legend(ncol=2, loc="lower left", bbox_to_anchor=(-.05, -.39), frameon=False, fontsize=8.4)
-    thresholds.set_title("B   Median forecast multipliers", loc="left", fontsize=10.4, weight="bold")
-    thresholds.set_ylabel("Forecast / implied variance")
+    annual = [r for r in revision_rows("periods.csv") if r["period"].isdigit()]
+    years = [int(r["period"]) for r in annual]
+    fig, (coverage, thresholds) = plt.subplots(1, 2, figsize=(7.1, 2.96))
+    fig.subplots_adjust(left=.065, right=.985, bottom=.26, top=.78, wspace=.28)
+    panel_heading(coverage, "A", "Coverage on the traded share", "Share of outcomes below the forecast (%)")
+    panel_heading(thresholds, "B", "Calibration from each history", "Median forecast / EWZ implied variance")
     for ax in (coverage, thresholds):
-        ax.set_xticks([2017, 2019, 2021, 2023, 2025, 2026], ["17", "19", "21", "23", "25", "26"])
-        ax.set_xlim(2016.6, 2026.45)
-        ax.axvspan(2025.5, 2026.45, color="#f0f3f3", zorder=-1)
-        ax.grid(axis="y", color="#e1e6e6")
+        ax.set_xticks([2017, 2020, 2023, 2026])
+        ax.set_xlim(2016.75, 2026.55)
+        ax.axvspan(2025.5, 2026.55, color="#E9EEEF", zorder=-1)
+        ax.grid(axis="y", color=GRID, lw=.65)
+    coverage.set(ylim=(0, 82), yticks=[0, 25, 50, 75])
+    thresholds.set(ylim=(.40, .80), yticks=[.4, .5, .6, .7, .8])
+    target = coverage.axhline(50, color=GREY, ls=(0, (3, 3)), lw=1.1, label="50% target")
+    for field, color, marker, label in [
+        ("us", NAVY, "o", "S&P 500 history"), ("local", TEAL, "D", "EWZ history"),
+    ]:
+        rates = [100 * int(r[field]) / int(r["n"]) for r in annual]
+        multipliers = [float(r["median_" + field]) for r in annual]
+        for ax, values in ((coverage, rates), (thresholds, multipliers)):
+            ax.plot(years, values, color=color, marker=marker, ms=4.4,
+                    lw=1.75, mfc="white" if field == "us" else color, mew=1, label=label)
+    fig.legend(handles=[*thresholds.lines, target], loc="lower center", ncol=3,
+               bbox_to_anchor=(.5, .002), frameon=False, handlelength=2.1, columnspacing=2.1)
     save(fig, "transfer")
 
 
 def attribution():
-    with (OUT.parent / "replication/revision/exposure_grid.csv").open() as stream:
-        grid = list(csv.DictReader(stream))
-    fig, ax = plt.subplots(figsize=(7.1, 2.65), layout="constrained")
-    ax.axhline(0, lw=.9, color=GREY)
-    ax.axhline(28.3377542, ls=":", lw=1.2, color=GREY, label="Total coverage gap")
-    for scale, color, style in [(1.2, "#a85c27", "--"), (1., TEAL, "-"), (.8, NAVY, "-.")]:
+    grid = revision_rows("exposure_grid.csv")
+    sample = next(r for r in revision_rows("periods.csv") if r["period"] == "2017-25")
+    intervals = json.loads((HERE / "revision/refit_intervals.json").read_text())
+    fig, (sensitivity, refit) = plt.subplots(1, 2, figsize=(7.1, 3.04),
+                                              gridspec_kw={"width_ratios": [1.12, 1]})
+    fig.subplots_adjust(left=.065, right=.977, bottom=.24, top=.77, wspace=.24)
+    panel_heading(sensitivity, "A", "Baseline sensitivity", "Option contribution (percentage points)")
+    panel_heading(refit, "B", "Refitted 95% intervals", "Option contribution (percentage points)")
+    gap = float(sample["gap_pp"])
+    sensitivity.axhline(gap, color=GREY, ls=(0, (1.2, 2.4)), lw=1)
+    sensitivity.axhline(0, color=GREY, lw=.75)
+    for scale, color, style in [(1.2, COPPER, "--"), (1., TEAL, "-"), (.8, NAVY, "-.")]:
         rows = [r for r in grid if float(r["ewz_scale"]) == scale]
-        ax.plot([float(r["alpha"]) for r in rows], [float(r["option_pp"]) for r in rows],
-                lw=2, ls=style, color=color, label=f"EWZ scale {scale:.1f}")
-    ax.set_xticks([0., .25, .5, .75, 1.], ["0 (fixed notional)", "0.25", "0.50", "0.75", "1 (fixed budget)"])
-    ax.set_xlabel(r"Exposure exponent $\alpha$")
-    ax.set_ylabel("Option component (pp)")
-    ax.grid(axis="y", color="#e1e6e6")
-    ax.legend(loc="upper left", bbox_to_anchor=(1, 1), frameon=False, fontsize=8.7)
+        values = [float(r["option_pp"]) for r in rows]
+        sensitivity.plot([float(r["alpha"]) for r in rows], values, color=color, ls=style, lw=1.9)
+        sensitivity.annotate(f"{scale:.1f}×", (1, values[-1]), xytext=(4, -2),
+                             textcoords="offset points", color=color, fontsize=8.8, weight="bold")
+    sensitivity.set(xlim=(-.035, 1.17), ylim=(-15, 45), yticks=[-10, 0, 10, 20, 30, 40],
+                    xticks=[0, .25, .50, .75, 1], xlabel=r"Exposure exponent $\alpha$")
+    sensitivity.grid(axis="y", color=GRID, lw=.65)
+    refit.set(xlim=(-15, 41), ylim=(-.40, 1.57), xticks=[-10, 0, 10, 20, 30, 40], yticks=[])
+    refit.grid(axis="x", color=GRID, lw=.65)
+    refit.axvline(0, color=GREY, ls="--", lw=1.1)
+    for y, key, label, marker in [(1, "fixed_notional_option", "Fixed variance notional", "D"),
+                                  (0, "fixed_budget_option", "Fixed initial risk budget", "o")]:
+        lower, _, upper = intervals[key]
+        estimate = float(sample[key])
+        refit.hlines(y, lower, upper, color=TEAL, lw=2.25)
+        refit.vlines([lower, upper], y-.07, y+.07, color=TEAL, lw=1.3)
+        refit.plot(estimate, y, marker=marker, color=TEAL, mfc="white", mew=1.7, ms=5.8)
+        refit.text(-14.6, y+.19, label, size=9.0, weight="bold", bbox={"facecolor": "white", "edgecolor": "none", "pad": .3})
+        limits = f"{estimate:.1f}  [{lower:.1f}, {upper:.1f}]".replace("-", "−")
+        refit.text(estimate, y-.16, limits, ha="center", va="top", fontsize=8.6, bbox={"facecolor": "white", "edgecolor": "none", "pad": .3})
     save(fig, "attribution")
 
 
 def lifecycle():
     notices = read_rows("ibov_notices.csv")
     starts = [r for r in notices if r["Action type"] == "NEWT"]
-    ends = {r["Original Dissemination Identifier"]:r["day"] for r in notices if r["Action type"] == "TERM"}
-    accrual = {r["effective"]:r for r in read_rows("ibov_accrual.csv")}
-    fig,ax = plt.subplots(figsize=(7.15,2.14))
-    fig.subplots_adjust(left=.14,right=.69,top=.78,bottom=.20)
-    cutoff = date(2026,12,11)
-    for i,r in enumerate(starts):
-        y = 2-i
-        start = date.fromisoformat(r["day"])
-        end = ends.get(r["Dissemination Identifier"])
+    ends = {r["Original Dissemination Identifier"]: r["day"] for r in notices if r["Action type"] == "TERM"}
+    accrual = {r["effective"]: r for r in read_rows("ibov_accrual.csv")}
+    cutoff = date(2026, 12, 11)
+    fig, ax = plt.subplots(figsize=(7.1, 1.94))
+    fig.subplots_adjust(left=.12, right=.685, top=.78, bottom=.19)
+    for i, row in enumerate(starts):
+        y = len(starts) - 1 - i
+        start = date.fromisoformat(row["day"])
+        end = ends.get(row["Dissemination Identifier"])
         stop = date.fromisoformat(end) if end else cutoff
-        ax.hlines(y,start,stop,color=NAVY,lw=2)
-        ax.plot(start,y,"o",color=NAVY,ms=5)
-        ax.plot(stop,y,marker="x" if end else "o",color=TEAL,mfc="white",ms=7)
-        a = accrual[r["day"]]
-        floor = 100*sqrt(252*float(a["sum_squared_log_returns"])/int(a["scheduled_returns"]))
-        for x,value in ((1.14,100*float(r["Strike Price"])),(1.38,floor)):
-            ax.text(x,y,f"{value:.2f}",transform=ax.get_yaxis_transform(),ha="center",va="center")
-    for x,label in ((1.14,"Strike"),(1.38,"Floor")):
-        ax.text(x,1.05,label,transform=ax.transAxes,ha="center",weight="bold")
-    ax.axvline(date(2026,10,26),ls="--",color=GREY,lw=.9)
-    ax.text(mdates.date2num(date(2026,10,26)),2.58,"Oct 26 return",ha="center",size=8.5)
-    ax.set_ylim(-.45,2.52)
-    ax.set_xlim(date(2026,4,1),date(2026,12,22))
-    ticks=[date(2026,m,1) for m in (4,6,8,10,12)]
-    ax.set_xticks(ticks,["Apr","Jun","Aug","Oct","Dec"])
-    ax.set_yticks([2,1,0],["Apr 7","Sep 23","Oct 14"]);ax.tick_params(axis="y",length=0)
-    save(fig,"contracts")
+        ax.hlines(y, start, stop, color=NAVY, lw=2.1)
+        ax.plot(start, y, "o", color=NAVY, ms=4.7)
+        ax.plot(stop, y, marker="x" if end else "o", color=TEAL, mfc="white", mew=1.5, ms=6.5)
+        entry = accrual[row["day"]]
+        floor = 100 * sqrt(252 * float(entry["sum_squared_log_returns"]) / int(entry["scheduled_returns"]))
+        for x, value in [(1.17, 100 * float(row["Strike Price"])), (1.37, floor)]:
+            ax.text(x, y, f"{value:.2f}", transform=ax.get_yaxis_transform(), ha="center", va="center")
+    for x, label in [(1.17, "Strike"), (1.37, "Accrued floor")]:
+        ax.text(x, 1.07, label, transform=ax.transAxes, ha="center", weight="bold", fontsize=9.4)
+    event = date(2026, 10, 26)
+    ax.axvline(event, ls=(0, (3, 3)), color=GREY, lw=.95)
+    ax.text(event, 1.07, "Oct 26 return", transform=ax.get_xaxis_transform(), ha="center", fontsize=8.7)
+    ax.set_ylim(-.45, len(starts)-.55)
+    ax.set_xlim(date(2026, 4, 1), date(2026, 12, 22))
+    ax.set_xticks([date(2026, m, 1) for m in (4, 6, 8, 10, 12)], ["Apr", "Jun", "Aug", "Oct", "Dec"])
+    ax.set_yticks(range(len(starts)-1, -1, -1), [date.fromisoformat(r["day"]).strftime("%b %d").replace(" 0", " ") for r in starts])
+    ax.grid(axis="y", color=GRID, lw=.65)
+    save(fig, "contracts")
 
 
 if __name__ == "__main__":
