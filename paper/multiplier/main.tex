@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
 \renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=0.92]{helvet}
 \usepackage{amsmath,booktabs,graphicx,xcolor,microtype,array}
 \usepackage[round,authoryear]{natbib}
 \usepackage{tikz,pgfplots,pgfplotstable}
@@ -17,6 +18,18 @@
 \definecolor{gry}{HTML}{566771}
 \definecolor{grid}{HTML}{DCE4E6}
 \definecolor{wash}{HTML}{EFF5F4}
+% Pastel block palette in the manner of the Transformer diagram (Vaswani et al., 2017)
+\definecolor{tfpink}{HTML}{FCE0E1}   % embeddings / inputs
+\definecolor{tforange}{HTML}{FCE3C4} % attention
+\definecolor{tfyellow}{HTML}{F4F7C6} % add & norm
+\definecolor{tfblue}{HTML}{C9E8F7}   % feed forward
+\definecolor{tfpurple}{HTML}{DEDDF2} % linear
+\definecolor{tfgreen}{HTML}{D3EDCB}  % softmax
+\definecolor{tfgrey}{HTML}{EFEFEF}   % stacked layer container
+\definecolor{mkblue}{HTML}{8CC4E8}
+\definecolor{mkorange}{HTML}{F6B76B}
+\definecolor{mkpink}{HTML}{EE9A9A}
+\definecolor{mkpurple}{HTML}{B3B0E0}
 \usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
 \hypersetup{pdftitle={The Shared Variance Multiplier Hypothesis},pdfauthor={Venelin Mirchev and Aleksandar Slavov}}
 \titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
@@ -30,24 +43,30 @@
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\emergencystretch}{1.5em}
+\raggedbottom
 
 % Hypothesis boxes, in the manner of position papers
 \newtcolorbox{hypo}[1]{enhanced,colback=wash,colframe=sea!70!black,boxrule=0.6pt,arc=1.5pt,
   left=6pt,right=6pt,top=4pt,bottom=5pt,fonttitle=\bfseries\small,coltitle=white,
   colbacktitle=sea!80!black,title={#1},before skip=6pt,after skip=6pt}
 
-% Common plot style
-\newcommand{\errdots}[5]{% color, file, x, y, dir
-\addplot[only marks,mark=none,#1,error bars/.cd,#5 dir=both,#5 explicit,error bar style={line width=0.9pt,#1!55},error mark=none]
+% Common styles: thin black outlines, black arrows, pastel fills, sans-serif labels
+\tikzset{every picture/.style={font=\sffamily},
+  blk/.style={draw=black,line width=0.55pt,rounded corners=3pt,font=\sffamily\scriptsize,align=center,
+    minimum width=2.55cm,minimum height=0.5cm,inner sep=2pt},
+  stack/.style={draw=black!70,line width=0.55pt,rounded corners=6pt,fill=tfgrey},
+  arr/.style={-{Latex[length=3.2pt,width=2.6pt]},draw=black,line width=0.55pt},
+  lbl/.style={font=\sffamily\scriptsize,align=center}}
+\newcommand{\errdots}[5]{% fill colour, file, x, y, dir
+\addplot[forget plot,only marks,mark=none,black,error bars/.cd,#5 dir=both,#5 explicit,error bar style={line width=0.5pt,black},error mark=|,error mark options={rotate=0,mark size=1.4pt,line width=0.5pt}]
   table[x=#3,y=#4,#5 error minus=em,#5 error plus=ep] {#2};
-\addplot[only marks,mark=*,mark size=1.7pt,#1,mark options={fill=#1,draw=#1}] table[x=#3,y=#4] {#2};}
+\addplot[only marks,mark=*,mark size=2.1pt,mark options={fill=#1,draw=black,line width=0.45pt}] table[x=#3,y=#4] {#2};}
 \pgfplotsset{paper/.style={
-  axis line style={draw=gry!60}, tick style={draw=gry!60}, ticklabel style={font=\scriptsize,text=gry},
-  label style={font=\scriptsize,text=ink}, title style={font=\small\bfseries,text=ink},
-  major grid style={draw=grid}, legend style={font=\scriptsize,draw=none,fill=none},
-  axis x line*=bottom, axis y line*=left, every axis plot/.append style={line width=0.8pt}},
-  dot/.style={only marks,mark=*,mark size=1.6pt,error bars/error bar style={line width=0.9pt,opacity=.6},
-  error bars/error mark=none}}
+  axis line style={draw=black,line width=0.5pt}, tick style={draw=black,line width=0.45pt}, tick align=inside,
+  ticklabel style={font=\sffamily\scriptsize,text=black}, label style={font=\sffamily\scriptsize,text=black},
+  title style={font=\sffamily\small,text=black}, major grid style={draw=black!12,line width=0.3pt},
+  legend style={font=\sffamily\scriptsize,draw=black,line width=0.4pt,fill=white,rounded corners=2pt,inner sep=3pt,row sep=1pt},
+  every axis plot/.append style={line width=0.6pt}, xtick pos=lower, ytick pos=left, /pgf/number format/assume math mode=true}}
 
 \input{data/hist_stats.tex}
 \input{data/models_empirical.tex}
@@ -63,33 +82,55 @@
 {\small Working draft, 14 December 2026. Not for circulation.}\par\vspace{10pt}
 \end{center}
 \begin{center}
-\begin{tikzpicture}[
-  mk/.style={draw=navy!60,fill=white,rounded corners=2pt,font=\scriptsize,minimum width=2.7cm,minimum height=0.52cm,inner sep=2pt,align=center},
-  hub/.style={draw=sea,fill=wash,rounded corners=3pt,line width=0.9pt,font=\small,align=center,inner sep=6pt},
-  flow/.style={-{Stealth[length=4pt]},draw=gry!70,line width=0.6pt}]
-\node[font=\scriptsize\bfseries,text=ink] at (0,2.9) {Markets with a VIX-style index};
-\node[mk] (m1) at (0,2.25) {S\&P~500, 1990--2026};
-\node[mk] (m2) at (0,1.5) {Treasuries, gold, oil, silver};
-\node[mk] (m3) at (0,0.75) {Brazil, China, EM ETFs};
-\node[mk] (m4) at (0,0) {Euro area, Germany};
-\node[mk] (m5) at (0,-0.75) {India, Australia, Japan};
-\node[mk] (m6) at (0,-1.5) {SMH, launched 2025};
-\node[hub] (h) at (5.0,0.4) {$\displaystyle \Pr\!\left[\,R_{t\to t+30} \le 1.8\,Q_t\,\right]\approx 0.95$\\[3pt]
-{\scriptsize realized variance over the next month}\\[-1pt]{\scriptsize versus today's implied variance $Q_t$}};
-\foreach \i in {1,...,6} {\draw[flow] (m\i.east) to[out=0,in=180] (h.west);}
-\begin{axis}[paper, at={(7.9cm,-1.95cm)}, scale only axis, width=7.8cm, height=4.1cm, xmin=0, xmax=4, ymin=0, ymax=1.9,
-  xlabel={Realized / implied variance, $Y=R/Q$}, axis y line=none,
-  title={Pooled ratio, ten U.S. series, 2005--2026}, title style={font=\scriptsize\bfseries},
-  xtick={0,1,1.785,3,4}, xticklabels={0,1,{1.785},3,{$\ge$4}}]
-\addplot[ybar interval, fill=navy!25, draw=navy!45, line width=0.3pt] table[x=x,y=d] {data/hist.dat};
-\addplot[ybar interval, fill=copper!75, draw=copper, line width=0.3pt, restrict x to domain=1.79:4] table[x=x,y=d] {data/hist.dat};
-\draw[sea,line width=1pt,dashed] (axis cs:1.785,0) -- (axis cs:1.785,1.5) node[above,font=\scriptsize,text=sea] {frozen 1.785};
-\node[font=\scriptsize,text=copper,anchor=west,align=left] at (axis cs:2.05,0.45) {$Y>1.785$ in \HistAbove\% of\\ \HistN{} outcomes};
-\draw[gry,line width=0.6pt] (axis cs:0.674,0) -- (axis cs:0.674,1.5) node[above,font=\scriptsize,text=gry] {median 0.67};
+\begin{tikzpicture}
+% ---- (a) the rule, drawn as a stack of blocks
+\begin{scope}[shift={(0,0)}]
+\node[lbl] at (0,-0.55) {30-day option prices};
+\node[blk,fill=tfpink] (vix) at (0,0.35) {Model-free variance index};
+\draw[arr] (0,-0.35) -- (vix.south);
+\draw[stack] (-1.6,0.95) rectangle (1.6,3.55);
+\node[blk,fill=tforange] (q) at (0,1.4) {Implied variance $Q_t$};
+\node[blk,fill=tfyellow] (c) at (0,2.25) {Scale: $\times\,c_{0.95}=1.785$};
+\node[blk,fill=tfblue] (lim) at (0,3.1) {95\% limit $L_t=c_{0.95}Q_t$};
+\draw[arr] (vix.north) -- (q.south); \draw[arr] (q.north) -- (c.south); \draw[arr] (c.north) -- (lim.south);
+\node[lbl,anchor=west] at (1.68,2.25) {$20\times$};
+\node[blk,fill=tfpurple] (pos) at (0,4.15) {Position size, margin};
+\draw[arr] (lim.north) -- (pos.south);
+\node[lbl] at (0,4.85) {\textbf{(a)} Fixed-multiplier rule};
+\end{scope}
+% frozen constant feeding the scale block
+\node[blk,fill=tfgreen,minimum width=1.9cm] (pool) at (-2.75,2.25) {Pooled $Y$ quantile\\[-1pt]U.S., to Nov 2016};
+\draw[arr] (pool.east) -- (c.west);
+% ---- (b) the evaluation
+\begin{scope}[shift={(4.55,0)}]
+\node[lbl] at (-0.95,-0.55) {Realized $R_{t\to t+30}$};
+\node[lbl] at (0.95,-0.55) {Limit $L_t$};
+\node[blk,fill=tfpink,minimum width=1.6cm] (r) at (-0.95,0.35) {Realized variance};
+\node[blk,fill=tfblue,minimum width=1.6cm] (l) at (0.95,0.35) {Frozen limit};
+\draw[arr] (-0.95,-0.35) -- (r.south); \draw[arr] (0.95,-0.35) -- (l.south);
+\node[blk,fill=tfpurple] (ratio) at (0,1.4) {Ratio $Y=R/Q$};
+\node[blk,fill=tfgreen] (hit) at (0,2.25) {Exceed? $\;\mathbb 1[R>L]$};
+\node[blk,fill=tfyellow] (score) at (0,3.1) {Coverage, pinball, FZ0};
+\draw[arr] (r.north) -- (ratio.south -| r.north); \draw[arr] (l.north) -- (ratio.south -| l.north);
+\draw[arr] (ratio.north) -- (hit.south); \draw[arr] (hit.north) -- (score.south);
+\node[blk,fill=tforange] (out) at (0,4.15) {Out of sample: 2017--2026,\\[-1pt]1990--2004, new markets};
+\draw[arr] (score.north) -- (out.south);
+\node[lbl] at (0,4.85) {\textbf{(b)} Evaluation};
+\end{scope}
+% ---- (c) the pooled distribution
+\begin{axis}[paper, at={(7.0cm,-0.25cm)}, scale only axis, width=6.1cm, height=4.15cm, xmin=0, xmax=4, ymin=0, ymax=1.75,
+  xlabel={Realized / implied variance, $Y=R/Q$}, ylabel={Density},
+  title={\textbf{(c)} Pooled ratio, ten U.S. series, 2005--2026}, title style={font=\sffamily\scriptsize},
+  xtick={0,1,1.785,3,4}, xticklabels={0,1,{1.785},3,{$\ge$4}}, ytick={0,0.5,1,1.5}]
+\addplot[ybar interval, fill=tfblue, draw=black, line width=0.35pt] table[x=x,y=d] {data/hist.dat};
+\addplot[ybar interval, fill=mkorange, draw=black, line width=0.35pt, restrict x to domain=1.79:4] table[x=x,y=d] {data/hist.dat};
+\draw[black,line width=0.7pt,dashed] (axis cs:1.785,0) -- (axis cs:1.785,1.45) node[above,font=\sffamily\scriptsize] {frozen 1.785};
+\draw[black!60,line width=0.5pt] (axis cs:0.674,0) -- (axis cs:0.674,1.45) node[above,font=\sffamily\scriptsize,text=black!70] {median 0.67};
+\node[font=\sffamily\scriptsize,anchor=west,align=left] at (axis cs:2.05,0.45) {$Y>1.785$ in \HistAbove\% of\\ \HistN{} outcomes};
 \end{axis}
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{\textbf{The hypothesis in one picture.} Left: very different markets, each with an options-implied 30-day variance $Q_t$. Centre: the claim that one multiplier bounds next month's realized variance $R$ nineteen months in twenty in all of them. Right: the pooled distribution of $Y=R/Q$ for the S\&P~500 and nine U.S.-listed ETFs (0.1-wide bins; values of 4 and above in the last bin). The dashed line is the multiplier learned on data through November 2016 and frozen thereafter. The median is the variance risk premium; the tail beyond 1.785 is the loss of a short variance swap.}
+\captionof{figure}{\textbf{The hypothesis in one picture.} (a) The rule: each market's VIX-style index gives implied variance $Q_t$, which is scaled by one multiplier learned on pooled U.S. data through November 2016 and never re-estimated; the same block is applied to all twenty samples. (b) The evaluation: next month's realized variance $R$ is compared with the frozen limit, out of sample. (c) The pooled distribution of $Y=R/Q$ for the S\&P~500 and nine U.S.-listed ETFs (0.1-wide bins; values of 4 and above in the last bin). The dashed line is the multiplier learned on data through November 2016 and frozen thereafter. The median is the variance risk premium; the tail beyond 1.785 is the loss of a short variance swap.}
 \label{fig:teaser}
 \vspace{10pt}
 }]
@@ -119,22 +160,22 @@ Figure~\ref{fig:q95} shows each market's own 95th percentile of $Y$. The point e
 
 \begin{figure}[t]\centering
 \begin{tikzpicture}
-\begin{axis}[paper, scale only axis, width=\columnwidth-2.9cm, height=7.0cm, xmin=1.2, xmax=3.0, ymin=-0.8, ymax=18.8,
+\begin{axis}[paper, scale only axis, width=\columnwidth-2.9cm, height=7.0cm, xmin=1.2, xmax=3.0, ymin=-0.8, ymax=19.8,
   xlabel={95th percentile of $Y=R/Q$ (block-bootstrap 95\% interval)},
   ytick={18,17,16,15,14,13,12,11,10,9,7,6,5,4,3,1,0},
-  yticklabels from table={data/q95.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  yticklabels from table={data/q95.dat}{label}, yticklabel style={font=\sffamily\scriptsize,text=black},
   xmajorgrids, clip=false]
-\draw[sea,dashed,line width=0.9pt] (axis cs:1.785,-0.8) -- (axis cs:1.785,18.8);
-\node[font=\scriptsize,text=sea,anchor=south west] at (axis cs:1.79,18.4) {frozen 1.785};
-\begin{scope}\clip (axis cs:1.2,-0.8) rectangle (axis cs:3.0,18.8);
-\errdots{navy}{data/q95_us.dat}{q}{y}{x}
-\errdots{sea}{data/q95_intl.dat}{q}{y}{x}
-\errdots{copper}{data/q95_crypto.dat}{q}{y}{x}
+\draw[black,dashed,line width=0.6pt] (axis cs:1.785,-0.8) -- (axis cs:1.785,19.8);
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:1.81,19.0) {frozen 1.785};
+\begin{scope}\clip (axis cs:1.2,-0.8) rectangle (axis cs:3.0,19.8);
+\errdots{mkblue}{data/q95_us.dat}{q}{y}{x}
+\errdots{mkorange}{data/q95_intl.dat}{q}{y}{x}
+\errdots{mkpink}{data/q95_crypto.dat}{q}{y}{x}
 \end{scope}
-\node[font=\tiny,text=gry,anchor=south east] at (axis cs:3.0,3.1) {upper bound 8.9 $\rightarrow$};
+\node[font=\sffamily\tiny,anchor=south east] at (axis cs:3.0,3.1) {upper bound 8.9 $\rightarrow$};
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{One tail, many markets.} Each market's own 95th percentile of $Y$ over all its origins (descriptive): U.S.-listed series 2005--2026 (navy), non-U.S. equity indices (teal) and crypto (copper). Intervals use a circular block bootstrap with 126-day blocks. The Japan interval is clipped.}
+\caption{\textbf{One tail, many markets.} Each market's own 95th percentile of $Y$ over all its origins (descriptive): U.S.-listed series 2005--2026 (blue), non-U.S. equity indices (orange) and crypto (pink). Intervals use a circular block bootstrap with 126-day blocks. The Japan interval is clipped.}
 \label{fig:q95}
 \end{figure}
 
@@ -152,16 +193,16 @@ Figure~\ref{fig:coverage} applies the frozen limit, never re-estimated, to every
 \begin{axis}[paper, scale only axis, width=\columnwidth-3.1cm, height=7.4cm, xmin=80, xmax=100, ymin=1.4, ymax=23.6,
   xlabel={Months with $R_t\le 1.785\,Q_t$ (\%)},
   ytick={23,22,21,20,19,18,17,16,15,14,12,11,10,8,7,6,5,4,3,2},
-  yticklabels from table={data/coverage.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  yticklabels from table={data/coverage.dat}{label}, yticklabel style={font=\sffamily\scriptsize,text=black},
   xmajorgrids, clip=true]
-\addplot[draw=ink,dotted,line width=0.8pt] coordinates {(95,1.4) (95,23.6)};
-\errdots{navy}{data/coverage_us.dat}{p}{y}{x}
-\errdots{ink}{data/coverage_hold.dat}{p}{y}{x}
-\errdots{sea}{data/coverage_intl.dat}{p}{y}{x}
-\errdots{copper}{data/coverage_crypto.dat}{p}{y}{x}
+\addplot[draw=black,dashed,line width=0.6pt] coordinates {(95,1.4) (95,23.6)};
+\errdots{mkblue}{data/coverage_us.dat}{p}{y}{x}
+\errdots{mkpurple}{data/coverage_hold.dat}{p}{y}{x}
+\errdots{mkorange}{data/coverage_intl.dat}{p}{y}{x}
+\errdots{mkpink}{data/coverage_crypto.dat}{p}{y}{x}
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{A frozen limit, out of sample.} Coverage of $1.785\,Q_t$ in U.S. ETFs 2017--2025 (navy), three later, earlier or new samples (dark), non-U.S. equity markets (teal) and crypto (copper). Dotted line: the 95\% target. Lines are Wilson 95\% intervals with one independent month per 30 days.}
+\caption{\textbf{A frozen limit, out of sample.} Coverage of $1.785\,Q_t$ in U.S. ETFs 2017--2025 (blue), three later, earlier or new samples (purple), non-U.S. equity markets (orange) and crypto (pink). Dashed line: the 95\% target. Lines are Wilson 95\% intervals with one independent month per 30 days.}
 \label{fig:coverage}
 \end{figure}
 
@@ -177,23 +218,23 @@ The hypothesis matters most where local data are thin. We treated each U.S. ETF 
 \begin{tikzpicture}
 \begin{axis}[paper, name=a, scale only axis, width=\columnwidth-1.6cm, height=3.4cm, xmin=-0.5, xmax=4.5, ymin=-3, ymax=48,
   xtick={0,...,4}, xticklabels={3,6,12,24,36}, xlabel={Months of own history},
-  ylabel={Tail loss reduction (\%)}, ymajorgrids, title={(a) U.S.-listed ETFs, 2017--2025},
+  ylabel={Tail loss reduction (\%)}, ymajorgrids, title={\textbf{(a)} U.S.-listed ETFs, 2017--2025}, title style={font=\sffamily\scriptsize},
   legend pos=north east, legend cell align=left]
-\addplot[forget plot,only marks,mark=none,navy,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.9pt,navy!55},error mark=none] table[x expr=\thisrow{x}-0.12,y=g,y error minus=em,y error plus=ep] {data/launch_pool.dat};
-\addplot[forget plot,only marks,mark=none,sea,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.9pt,sea!55},error mark=none] table[x expr=\thisrow{x}+0.12,y=g,y error minus=em,y error plus=ep] {data/launch_fixed.dat};
-\addplot[only marks,mark=*,mark size=1.8pt,navy,mark options={draw=navy}] table[x expr=\thisrow{x}-0.12,y=g] {data/launch_pool.dat};
+\addplot[forget plot,only marks,mark=none,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.5pt,black},error mark=-,error mark options={mark size=1.4pt,line width=0.5pt}] table[x expr=\thisrow{x}-0.12,y=g,y error minus=em,y error plus=ep] {data/launch_pool.dat};
+\addplot[forget plot,only marks,mark=none,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.5pt,black},error mark=-,error mark options={mark size=1.4pt,line width=0.5pt}] table[x expr=\thisrow{x}+0.12,y=g,y error minus=em,y error plus=ep] {data/launch_fixed.dat};
+\addplot[only marks,mark=square*,mark size=1.9pt,mark options={fill=mkpurple,draw=black,line width=0.45pt}] table[x expr=\thisrow{x}-0.12,y=g] {data/launch_pool.dat};
 \addlegendentry{rolling pool}
-\addplot[only marks,mark=*,mark size=1.8pt,sea,mark options={draw=sea}] table[x expr=\thisrow{x}+0.12,y=g] {data/launch_fixed.dat};
+\addplot[only marks,mark=*,mark size=2.1pt,mark options={fill=mkblue,draw=black,line width=0.45pt}] table[x expr=\thisrow{x}+0.12,y=g] {data/launch_fixed.dat};
 \addlegendentry{fixed multiplier}
-\addplot[gry,line width=0.5pt,forget plot] coordinates {(-0.5,0) (4.5,0)};
+\addplot[black!50,line width=0.4pt,forget plot] coordinates {(-0.5,0) (4.5,0)};
 \end{axis}
 \begin{axis}[paper, at={(a.south west)}, anchor=north west, yshift=-1.55cm, scale only axis, width=\columnwidth-1.9cm, height=3.0cm,
   xbar, bar width=6pt, xmin=0, xmax=30, ymin=-0.6, ymax=6.6, ytick={6,5,4,3,2,1,0},
-  yticklabels from table={data/launch_intl.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
+  yticklabels from table={data/launch_intl.dat}{label}, yticklabel style={font=\sffamily\scriptsize,text=black},
   xlabel={Tail loss reduction vs own expanding history (\%)}, xmajorgrids,
-  title={(b) First two years of each non-U.S. and crypto market}]
-\addplot[fill=sea!80,draw=none,mark=none,bar shift=0pt,restrict y to domain=1.5:6.5] table[x=g,y=y] {data/launch_intl.dat};
-\addplot[fill=copper!80,draw=none,mark=none,bar shift=0pt,restrict y to domain=-0.5:1.5] table[x=g,y=y] {data/launch_intl.dat};
+  title={\textbf{(b)} First two years of each non-U.S. and crypto market}, title style={font=\sffamily\scriptsize}]
+\addplot[fill=mkorange,draw=black,line width=0.45pt,mark=none,bar shift=0pt,restrict y to domain=1.5:6.5] table[x=g,y=y] {data/launch_intl.dat};
+\addplot[fill=mkpink,draw=black,line width=0.45pt,mark=none,bar shift=0pt,restrict y to domain=-0.5:1.5] table[x=g,y=y] {data/launch_intl.dat};
 \end{axis}
 \end{tikzpicture}
 \caption{\textbf{Borrowing beats short history.} (a) Tail (90th and 95th percentile) pinball-loss reduction relative to a market's own $k$ months; mean over nine ETFs, joint 95\% block-bootstrap intervals. (b) Fixed multiplier against each market's own expanding history over its first 24 months.}
@@ -228,15 +269,16 @@ The jump parameters were chosen by hand, so this is a calibration, not an estima
 \begin{figure}[t]\centering
 \begin{tikzpicture}
 \begin{axis}[paper, scale only axis, width=\columnwidth-3.0cm, height=3.0cm, xmin=1.35, xmax=2.25, ymin=-0.6, ymax=4.8,
-  ytick={0,...,4}, yticklabels from table={data/models.dat}{label}, yticklabel style={font=\scriptsize,text=ink},
-  xlabel={Model-implied 95th percentile of $Y$}, xmajorgrids, clip=false]
-\fill[sea,opacity=0.12] (axis cs:\EmpLo,-0.6) rectangle (axis cs:\EmpHi,4.8);
-\draw[sea,line width=1pt] (axis cs:\EmpQ,-0.6) -- (axis cs:\EmpQ,4.8) node[above,font=\scriptsize,text=sea] {data, 1.83};
-\addplot[only marks,mark=*,mark size=2.2pt,navy,mark options={draw=navy},nodes near coords,point meta=explicit symbolic,
-  every node near coord/.style={font=\scriptsize,text=gry,anchor=east,xshift=-4pt}] table[x=q95,y=y,meta=txt] {data/models.dat};
+  ytick={0,...,4}, yticklabels from table={data/models.dat}{label}, yticklabel style={font=\sffamily\scriptsize,text=black},
+  xlabel={Model-implied 95th percentile of $Y$}, xmajorgrids, clip=false, axis x line*=bottom, axis y line*=left]
+\addplot[fill=tfgreen,draw=none,forget plot] coordinates {(\EmpLo,-0.6) (\EmpHi,-0.6) (\EmpHi,4.8) (\EmpLo,4.8)} \closedcycle; % (axis cs:\EmpLo,-0.6) rectangle (axis cs:\EmpHi,4.8);
+\node[font=\sffamily\scriptsize,anchor=south] at (axis cs:\EmpQ,4.8) {data, 1.83};
+\addplot[only marks,mark=*,mark size=2.3pt,mark options={fill=mkblue,draw=black,line width=0.45pt},nodes near coords,point meta=explicit symbolic,
+  every node near coord/.style={font=\sffamily\scriptsize,anchor=east,xshift=-4pt}] table[x=q95,y=y,meta=txt] {data/models.dat};
+\draw[black,line width=0.7pt,dash pattern=on 3pt off 2pt] (axis cs:\EmpQ,-0.6) -- (axis cs:\EmpQ,4.8);
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{Which dynamics give 1.8?} Models calibrated to the dispersion and persistence of $\log R$ only. Band: 95\% interval of the pooled empirical 95th percentile (ten U.S. series, 2005--2025). Jump parameters are illustrative.}
+\caption{\textbf{Which dynamics give 1.8?} Models calibrated to the dispersion and persistence of $\log R$ only. Green band: 95\% interval of the pooled empirical 95th percentile (ten U.S. series, 2005--2025). Jump parameters are illustrative.}
 \label{fig:models}
 \end{figure}
 
