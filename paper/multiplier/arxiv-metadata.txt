@@ -1,0 +1,17 @@
+Title
+The Shared Variance Multiplier Hypothesis
+
+Authors
+Venelin Mirchev, Aleksandar Slavov
+
+Primary category
+q-fin.RM
+
+Cross-list
+q-fin.ST
+
+Comments
+6 pages, 5 figures, 4 tables. Replication code and data at https://github.com/Slavov88/volatility-risk-premium/blob/f4d79b0575016f29dba6a3062acabb6aaf35e276/paper/multiplier/replay.py
+
+Abstract
+How much local history does a market need to forecast unusually high realized variance? We estimate the 95th percentile of 30-day realized variance divided by option-implied variance on ten U.S.-listed series through November 2016. A fixed multiplier of 1.785 covered 92.7-97.3% of outcomes per series in 2017-2025. In simulated launches of nine ETFs, fixed forecasts lowered average loss across the 90th and 95th percentiles by 16.9% with three months of local history and 11.9% with twelve. Across five foreign equity indices from 2017 onward, the 95th-percentile threshold was exceeded in 26 of 523 market windows (5.0%, joint block interval 2.3-8.3%). Recent local history performed better on average in the 2026 U.S. sample. The rule also understated the severity of extreme outcomes, particularly in 2020. A shared multiplier provides a benchmark for short histories, with substantial uncertainty about its stability across markets and time.
