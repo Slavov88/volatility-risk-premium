@@ -10,6 +10,8 @@ The paper tests a fixed forecast of the upper tail of 30-day realized variance. 
 
 From this directory in a checkout of the repository, run the following commands. The replay was checked with Python 3.13, NumPy 2.5.5, pandas 2.3.3 and SciPy 1.18.1.
 
+The archived run used one OpenBLAS thread. Set `OPENBLAS_NUM_THREADS=1` before starting Python to reproduce the stored decimal precision on this build. A multithreaded rerun changed 17 floating-point values by at most 1.2e-16. All plotted values and manuscript rounding agreed.
+
 ```sh
 python replay.py
 python make_data.py
