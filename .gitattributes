@@ -1,5 +1,7 @@
 # Preserve byte-reproducible tracked scientific metadata across Windows/Linux.
 paper/transfer/main.tex text eol=lf
+paper/multiplier/main.tex text eol=lf
+paper/multiplier/data/* text eol=lf
 paper/transfer/replication/revision/original_market_design.txt text eol=lf
 # Keep the originally recorded Windows receipt bytes and SHA-256.
 paper/transfer/replication/revision/original_download_receipts.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

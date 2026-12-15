@@ -1,10 +1,4 @@
-"""Write the pgfplots data tables for the manuscript (figures are drawn in LaTeX from data/*.dat).
-
-Reads the archived runs in research/short_history_pooling/results. The per-market 95th percentiles in
-data/q95.dat are descriptive (all origins of each series, circular block bootstrap, block 126, 1,999 draws,
-seed 20261231); they are recomputed here from the derived panels in research/short_history_pooling/data_build.
-Usage: python paper/multiplier/make_data.py
-"""
+"""Write the manuscript figure tables from replay.py outputs and archived simulations."""
 import json
 import sys
 from pathlib import Path
@@ -27,10 +21,8 @@ INTL = [("VSTOXX", "Euro area"), ("VDAX", "Germany"), ("INDIAVIX", "India"), ("A
         ("NIKKEIVI", "Japan"), ("BTC", "Bitcoin"), ("ETH", "Ether")]
 
 
-def wilson(p, n, z=1.96):
-    c = (p + z * z / (2 * n)) / (1 + z * z / n)
-    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return c - h, c + h
+PANEL = pd.read_csv(HERE / "ratios.csv.gz", float_precision="round_trip")
+RESULTS = json.loads((HERE / "estimates.json").read_text())
 
 
 def boot_q(y, q, rng, draws=1999):
@@ -46,12 +38,9 @@ def write(name, df):
 
 def q95_table():
     rng = np.random.default_rng(20261231)
-    us = pd.read_csv(RS / "data_build/etf_panel.csv.gz")
-    intl = pd.read_csv(RS / "data_build/intl_panel.csv")
     rows = []
     for code, lab in US + INTL:
-        src = us if code in dict(US) else intl
-        y = src[src.market == code].sort_values("origin").rv_iv.values
+        y = PANEL[PANEL.market == code].sort_values("origin").rv_iv.values
         y = y[np.isfinite(y)]
         b = boot_q(y, 0.95, rng)
         grp = "crypto" if code in ("BTC", "ETH") else ("intl" if code in dict(INTL) else "us")
@@ -68,28 +57,21 @@ def q95_table():
 
 
 def coverage_table():
-    s11 = pd.read_csv(RES / "state11_20261214T163038Z/per_series.csv")
-    s11 = s11[s11.tau == 0.95].set_index("market")
-    h12 = {h["holdout"]: h for h in json.loads((RES / "holdout12_20261214T163213Z/results.json").read_text())["holdouts"]}
-    i15 = pd.read_csv(RES / "intl15_20261214T164957Z/per_market.csv").set_index("market")
-    rows = []
-    for code, lab in US:
-        r = s11.loc[code]
-        rows.append(("us", lab, r.cov_const, r.n / 21.0))
-    for k, lab in (("H1_2026", "Ten U.S. series, 2026"), ("H2_SMH", "SMH, launched 2025"),
-                   ("H3_SPX_1990_2004", "S\\&P 500, 1990--2004")):
-        rows.append(("hold", lab, h12[k]["cov_0.95"], h12[k]["n_nov_0.95"]))
+    coverage = RESULTS["coverage"]
+    rows = [("us", lab, *coverage[code]) for code, lab in US]
+    for code, label in [("h1_2026", "Ten U.S. series, 2026"), ("h2_smh", "SMH, 2025--26"),
+                        ("h3_spx_1990_2004", "S\\&P 500, 1990--2004")]:
+        rows.append(("hold", label, *coverage[code]))
     for code, lab in INTL:
-        r = i15.loc[code]
-        rows.append(("crypto" if code in ("BTC", "ETH") else "intl", lab, r["cov_0.95"], r.n_nov))
+        group = "crypto" if code in ("BTC", "ETH") else "intl"
+        rows.append((group, lab, *coverage[code]))
     out = []
     y = len(rows) + 3
     last = None
-    for g, lab, p, n in rows:
+    for g, lab, p, lo, hi in rows:
         if last is not None and g != last and not (last == "intl" and g == "crypto"):
             y -= 1
-        lo, hi = wilson(p, n)
-        out.append(dict(y=y, p=100 * p, em=100 * (p - lo), ep=100 * (hi - p), group=g, label="{" + lab + "}"))
+        out.append(dict(y=y, p=100*p, em=100*(p-lo), ep=100*(hi-p), group=g, label="{"+lab+"}"))
         y -= 1; last = g
     out = pd.DataFrame(out)
     write("coverage.dat", out)
@@ -98,28 +80,28 @@ def coverage_table():
 
 
 def launch_table():
-    e1 = pd.read_csv(RES / "e123_20261214T151529Z/e1_joint.csv")
-    e1 = e1[e1.taus == "tail"]
-    for rule, name in (("POOL", "launch_pool.dat"), ("CONST", "launch_fixed.dat")):
-        d = e1[e1.rule == rule].sort_values("k").reset_index(drop=True)
-        write(name, pd.DataFrame(dict(x=np.arange(len(d)), k=d.k, g=100 * d.G, em=100 * (d.G - d.lo),
-                                      ep=100 * (d.hi - d.G))))
-    i15 = pd.read_csv(RES / "intl15_20261214T164957Z/per_market.csv").set_index("market")
-    write("launch_intl.dat", pd.DataFrame([dict(y=len(INTL) - 1 - i, g=100 * i15.loc[c].launch_G_tail,
-                                                group="crypto" if c in ("BTC", "ETH") else "intl", label="{" + l + "}")
-                                           for i, (c, l) in enumerate(INTL)]))
+    for rule, name in [("POOL", "launch_pool.dat"), ("FIXED", "launch_fixed.dat")]:
+        rows = []
+        for x, (k, stats) in enumerate(RESULTS["etfs"]["launch"].items()):
+            g, lo, hi = stats[rule]["tail"]
+            rows.append(dict(x=x, k=int(k), g=100*g, em=100*(g-lo), ep=100*(hi-g)))
+        write(name, pd.DataFrame(rows))
+    resets = RESULTS["international"]["resets"]
+    write("launch_intl.dat", pd.DataFrame([
+        dict(y=len(INTL)-1-i, g=100*resets[code]["gain"],
+             group="crypto" if code in ("BTC", "ETH") else "intl", label="{"+label+"}")
+        for i, (code, label) in enumerate(INTL)]))
 
 
 def hist_table():
-    us = pd.read_csv(RS / "data_build/etf_panel.csv.gz")
-    y = us[us.market.isin([c for c, _ in US])].rv_iv.values
+    y = PANEL[PANEL.market.isin([c for c, _ in US])].rv_iv.values
     y = y[np.isfinite(y)]
     edges = np.arange(0, 4.0001, 0.1)
     h, _ = np.histogram(np.clip(y, 0, 3.999), bins=edges)
     dens = h / len(y) / 0.1
-    write("hist.dat", pd.DataFrame(dict(x=edges[:-1], d=dens)))
+    write("hist.dat", pd.DataFrame(dict(x=edges, d=np.r_[dens, 0.])))
     (OUT / "hist_stats.tex").write_text("\\def\\HistN{%d}\\def\\HistAbove{%.1f}\\def\\HistTail{%.1f}\n"
-                                         % (len(y), 100 * (y > 1.7847582164158555).mean(), 100 * (y >= 4).mean()))
+                                         % (len(y), 100 * (y > RESULTS["calibration"]["fixed"]["0.95"]).mean(), 100 * (y >= 4).mean()))
 
 
 def model_table():
@@ -136,5 +118,9 @@ def model_table():
 
 
 if __name__ == "__main__":
-    q95_table(); coverage_table(); launch_table(); model_table(); hist_table()
+    q95_table()
+    coverage_table()
+    launch_table()
+    model_table()
+    hist_table()
     print("tables written to", OUT)
